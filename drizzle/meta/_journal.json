@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1787214233547,
+      "tag": "0000_brief_starhawk",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1787244806668,
+      "tag": "0001_open_klaw",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1787244884324,
+      "tag": "0002_nebulous_dexter_bennett",
+      "breakpoints": true
+    }
+  ]
 }

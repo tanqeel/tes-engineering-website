@@ -1,0 +1,53 @@
+# Project TODO
+
+- [x] Keep website design and implementation locked until the complete client archive exploration report is delivered and the user explicitly approves moving forward.
+- [x] Create a complete audit register for all 55 archive project roots across USA, Australia, UK, New Zealand, and Practice.
+- [x] Classify every project root’s PDFs, DWG/DXF, IFC, images, takeoff/estimate outputs, shop drawings, GA drawings, fabrication drawings, assembly lists, marking plans, parts sheets, review packages, and internal-only files.
+- [x] Extract a project narrative, market, TES role, deliverables, outputs, revision signals, and evidence classes for every project root.
+- [x] Complete the representative visual-review register for all 55 project roots, documenting the 41 roots with reviewed PDFs and the 14 roots that have no PDF evidence.
+- [x] Analyze all 62 IFC models for structural entity counts and rank interactive 3D viewer candidates.
+- [x] Build the complete service-to-project coverage matrix for Structural Steel Detailing, 3D Modeling, Quantity Takeoff and Estimation, Shop Drawing Production, IFC/BIM Coordination, and Fabrication-Ready Output.
+- [x] Score every project for hero readiness, case-study readiness, supporting-evidence suitability, or internal-only handling with recommended website use.
+- [x] Produce the locked exploration report with project catalog, asset map, ranked shortlist, 3D candidate ranking, before/after candidates, and evidence-based content/navigation recommendations.
+- [x] Obtain explicit user approval of the locked exploration report before starting any website structure, layout, design, asset upload, database work, or implementation.
+- [x] Document alternative asset evidence or the internal-only/no-PDF rationale for each of the 14 project roots without representative PDF pages.
+- [x] Write the production architecture decision record, asset-publication governance, data model, content status taxonomy, and implementation acceptance criteria.
+- [ ] Curate and generate approved public web derivatives from the complete source library without exposing raw engineering source files.
+- [x] Add database schema, tRPC procedures, and validated content/quote contracts for public project evidence and secure enquiries.
+- [x] Implement the original TES design system, responsive public navigation, semantic route shell, and reusable evidence components.
+- [x] Extract reusable evidence hero, card, and metadata primitives from the landing page implementation.
+- [x] Validate reusable evidence primitives against each seeded featured project, including loading and no-evidence states.
+- [x] Add reusable evidence-primitive tests for normal, loading, and no-evidence states, then record the results.
+- [x] Build the The Place Tukwila case-study route from published catalogue data and controlled drawing derivatives.
+- [x] Add an accessible drawing-to-fabrication evidence comparison that does not mislabel distinct technical outputs as before-and-after evidence.
+- [x] Connect the secure validated quote form, including the bounded optional private-attachment flow, to the public tRPC mutation.
+- [x] Build and verify one evidence-led production vertical slice using real TES project material, controlled public derivatives, and a secure quote path.
+- [ ] Expand the homepage, services, project index, case studies, capabilities, method, about, contact, legal, and accessibility content from approved evidence.
+- [ ] Implement optimized interactive 2D comparisons and selected GLB/GLTF 3D viewers with accessible static and no-WebGL fallbacks.
+- [ ] Add metadata, sitemap, robots rules, structured data where verified, analytics boundaries, rate limits, security headers, and privacy-aware form handling.
+- [ ] Add Vitest coverage, browser journeys, responsive screenshots, keyboard/reduced-motion checks, type checks, formatting, and production-build validation.
+- [ ] Save the completed production checkpoint and provide deployment handoff instructions without publishing automatically.
+- [x] Define the phase-three catalogue schema for services, projects, evidence assets, model references, and project-service relationships.
+- [x] Seed only verified initial TES services, project metadata, and managed public-derivative references from the archive audit.
+- [x] Expose typed public catalogue/evidence procedures and a validated, rate-conscious quote-intake contract through tRPC.
+- [x] Add a private, allowlisted optional quote-attachment upload flow that records storage metadata without exposing applicant engineering files publicly.
+- [x] Make quote request, consent, and attachment-metadata persistence failure-safe, with explicit rollback behavior for failed uploads.
+- [x] Add attachment success/failure tests proving only storage metadata is persisted and failed uploads leave no partial enquiry records.
+- [x] Enforce and verify the tRPC attachment-transport limit for base64 uploads before enabling multi-file quote attachments.
+- [x] Add an aggregate-size attachment contract test for two individually valid files that exceed the total submission limit.
+- [x] Add a quote mutation test proving aggregate-size attachment failures are rejected before any persistence path is invoked.
+- [x] Select Tukwila comparison assets by evidence role so the public fabrication derivative is explicitly included.
+- [x] Add a role-based comparison assertion and re-verify the Tukwila vertical slice on desktop and mobile.
+- [x] Build a public project index with published and selected evidence states clearly distinguished.
+- [x] Add individual service capability routes grounded in verified TES deliverable categories rather than unsupported performance claims.
+- [x] Prepare and connect the next reviewed public derivative set for St Andrews Church ECC and a named BRAYSE subproject.
+- [x] Add a public-safe selected-project index state that never returns unpublished derivative metadata or URLs.
+- [x] Add contract coverage proving published and selected project index states are visually and data-wise distinct.
+- [x] Add an automated project-index rendering assertion for selected-only cards, including no CTA or derivative URL.
+- [x] Publish the reviewed Tukwila GLB derivative through a minimal public model contract that never returns IFC provenance.
+- [ ] Add a click-to-load Tukwila 3D viewer with orbit, reset, loading, parse-failure, and static-drawing fallback states.
+- [x] Implement a true camera-and-target reset for the Tukwila viewer rather than remounting controls alone.
+- [ ] Verify successful GLB load, orbit, reset, loading, and parse-failure behavior in a WebGL-capable runtime.
+- [x] Add route-specific browser metadata, canonical URLs, and safe social-preview defaults for all current public TES routes.
+- [x] Add an evidence-consistent Organization JSON-LD block plus crawler-facing sitemap and robots directives with private routes excluded.
+- [ ] Evaluate and implement SSR or an equivalent crawler-visible delivery path for public catalogue and case-study routes.
