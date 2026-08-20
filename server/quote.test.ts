@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { consentRecords, quoteAttachments, quoteRequests } from "../drizzle/schema";
+import {
+  consentRecords,
+  quoteAttachments,
+  quoteRequests,
+} from "../drizzle/schema";
 
 const mocks = vi.hoisted(() => ({
   getDb: vi.fn(),
@@ -19,7 +23,8 @@ const quoteInput = {
   country: "Pakistan",
   projectType: "Commercial steel canopy",
   service: "Structural Steel Detailing",
-  projectScope: "A coordinated detailing package is required for a small commercial steel canopy scope.",
+  projectScope:
+    "A coordinated detailing package is required for a small commercial steel canopy scope.",
   projectSize: "Under 100 tonnes",
   timeline: "Within four weeks",
   notes: "Please contact us by email first.",
@@ -36,7 +41,9 @@ const quoteInput = {
 };
 
 function buildFakeDb() {
-  const quoteValues = vi.fn(() => ({ $returningId: vi.fn().mockResolvedValue([{ id: 42 }]) }));
+  const quoteValues = vi.fn(() => ({
+    $returningId: vi.fn().mockResolvedValue([{ id: 42 }]),
+  }));
   const consentValues = vi.fn().mockResolvedValue([]);
   const attachmentValues = vi.fn().mockResolvedValue([]);
   const tx = {
@@ -57,12 +64,17 @@ describe("createQuoteRequest", () => {
   it("uploads first and then commits enquiry, consent, and metadata-only attachment rows atomically", async () => {
     const fake = buildFakeDb();
     mocks.getDb.mockResolvedValue(fake.db);
-    mocks.storagePut.mockResolvedValue({ key: "private-quote-attachments/key.pdf", url: "/manus-storage/private" });
+    mocks.storagePut.mockResolvedValue({
+      key: "private-quote-attachments/key.pdf",
+      url: "/manus-storage/private",
+    });
 
     await expect(createQuoteRequest(quoteInput)).resolves.toEqual({ id: 42 });
     expect(mocks.storagePut).toHaveBeenCalledTimes(1);
     expect(fake.db.transaction).toHaveBeenCalledTimes(1);
-    expect(JSON.stringify(fake.quoteValues.mock.calls[0][0])).not.toContain("base64Data");
+    expect(JSON.stringify(fake.quoteValues.mock.calls[0][0])).not.toContain(
+      "base64Data"
+    );
     expect(fake.attachmentValues).toHaveBeenCalledWith([
       expect.objectContaining({
         quoteRequestId: 42,
@@ -78,7 +90,9 @@ describe("createQuoteRequest", () => {
     mocks.getDb.mockResolvedValue(fake.db);
     mocks.storagePut.mockRejectedValue(new Error("storage unavailable"));
 
-    await expect(createQuoteRequest(quoteInput)).rejects.toThrow("storage unavailable");
+    await expect(createQuoteRequest(quoteInput)).rejects.toThrow(
+      "storage unavailable"
+    );
     expect(fake.db.transaction).not.toHaveBeenCalled();
     expect(fake.tx.insert).not.toHaveBeenCalled();
   });

@@ -1,5 +1,11 @@
 import { z } from "zod";
-import { getPublishedProjectBySlug, listFeaturedProjects, listProjectIndex, listPublishedProjects, listPublishedServices } from "../catalogue";
+import {
+  getPublishedProjectBySlug,
+  listFeaturedProjects,
+  listProjectIndex,
+  listPublishedProjects,
+  listPublishedServices,
+} from "../catalogue";
 import { publicProcedure, router } from "../_core/trpc";
 
 export const catalogueRouter = router({

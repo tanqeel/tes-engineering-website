@@ -1,0 +1,108 @@
+import { ChevronLeft, ChevronRight, Layers3 } from "lucide-react";
+import { useState } from "react";
+import React from "react";
+
+export type SequenceStep = {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  altText: string;
+};
+
+export default function ProjectSequence({
+  projectTitle,
+  steps,
+}: {
+  projectTitle: string;
+  steps: SequenceStep[];
+}) {
+  const [active, setActive] = useState(0);
+  if (steps.length === 0) return null;
+  const step = steps[active];
+  return (
+    <section className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)] py-14 lg:py-20">
+      <div className="container grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
+        <div>
+          <p className="tes-eyebrow">Stepwise project sequence</p>
+          <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">
+            Move through the selected engineering views.
+          </h2>
+          <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+            This public sequence uses approved static project outputs as an
+            extensible 4D-ready foundation. It does not claim a construction
+            schedule or actual assembly timing where no approved sequence data
+            exists.
+          </p>
+          <div className="mt-8 flex items-center gap-3 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
+            <Layers3 className="size-4" aria-hidden="true" />{" "}
+            {projectTitle.toUpperCase()}
+          </div>
+        </div>
+        <div className="tes-tech-card overflow-hidden">
+          <div className="bg-[var(--tes-paper)] p-2 sm:p-3">
+            <div className="relative aspect-[1.42] overflow-hidden">
+              <img
+                className="size-full object-contain mix-blend-multiply"
+                src={step.imageUrl}
+                alt={step.altText}
+              />
+            </div>
+          </div>
+          <div className="grid gap-5 p-5 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div>
+              <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
+                STEP {String(active + 1).padStart(2, "0")} /{" "}
+                {String(steps.length).padStart(2, "0")}
+              </p>
+              <h3 className="mt-3 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[var(--tes-ice)]">
+                {step.description}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <button
+                className="grid size-10 place-items-center border border-[var(--tes-line)] text-[var(--tes-paper)] disabled:opacity-40"
+                type="button"
+                onClick={() => setActive(index => Math.max(0, index - 1))}
+                disabled={active === 0}
+                aria-label="Previous sequence step"
+              >
+                <ChevronLeft className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                className="grid size-10 place-items-center border border-[var(--tes-line)] text-[var(--tes-paper)] disabled:opacity-40"
+                type="button"
+                onClick={() =>
+                  setActive(index => Math.min(steps.length - 1, index + 1))
+                }
+                disabled={active === steps.length - 1}
+                aria-label="Next sequence step"
+              >
+                <ChevronRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 border-t border-[var(--tes-line)] sm:grid-cols-4">
+            {steps.map((item, index) => (
+              <button
+                type="button"
+                key={item.id}
+                className={`border-r border-[var(--tes-line)] px-3 py-4 text-left text-[0.59rem] font-bold tracking-[0.1em] ${index === active ? "bg-[oklch(0.26_0.045_228)] text-[var(--tes-paper)]" : "text-[var(--tes-ice)] hover:bg-[oklch(0.245_0.032_235)]"}`}
+                onClick={() => setActive(index)}
+                aria-pressed={index === active}
+              >
+                <span className="text-[var(--tes-orange)]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="mt-2 block">{item.title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

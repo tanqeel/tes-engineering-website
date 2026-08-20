@@ -10,6 +10,10 @@ import ContactPage from "./pages/ContactPage";
 import ProjectCaseStudy from "./pages/ProjectCaseStudy";
 import ProjectsIndex from "./pages/ProjectsIndex";
 import ServicePage from "./pages/ServicePage";
+import InformationPage from "./pages/InformationPage";
+import AboutPage from "./pages/AboutPage";
+import ProcessPage from "./pages/ProcessPage";
+import ReviewsPage from "./pages/ReviewsPage";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -19,7 +23,12 @@ function Router() {
       <Route path={"/projects"} component={ProjectsIndex} />
       <Route path={"/projects/:slug"} component={ProjectCaseStudy} />
       <Route path={"/services/:slug"} component={ServicePage} />
+      <Route path={"/process"} component={ProcessPage} />
+      <Route path={"/about"} component={AboutPage} />
+      <Route path={"/reviews"} component={ReviewsPage} />
       <Route path={"/contact"} component={ContactPage} />
+      <Route path={"/privacy"} component={InformationPage} />
+      <Route path={"/accessibility"} component={InformationPage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

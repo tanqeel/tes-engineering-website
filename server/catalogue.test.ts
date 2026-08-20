@@ -16,7 +16,13 @@ function createPublicContext(): TrpcContext {
 describe("catalogue public procedures", () => {
   it("returns seeded published service and project data without archive-source paths", async () => {
     const caller = appRouter.createCaller(createPublicContext());
-    const [services, featuredProjects, publishedProjects, projectIndex, tukwila] = await Promise.all([
+    const [
+      services,
+      featuredProjects,
+      publishedProjects,
+      projectIndex,
+      tukwila,
+    ] = await Promise.all([
       caller.catalogue.services(),
       caller.catalogue.featuredProjects(),
       caller.catalogue.projects(),
@@ -32,19 +38,36 @@ describe("catalogue public procedures", () => {
       "st-andrews-church-ecc",
       "brayse-cerro-coso-community-college",
     ]);
-    expect(publishedProjects.map(project => project.slug)).toEqual(featuredProjects.map(project => project.slug));
-    expect(publishedProjects.every(project => project.hero?.storageUrl?.startsWith("/manus-storage/"))).toBe(true);
-    const selectedProject = projectIndex.find(project => project.publicationState === "selected");
+    expect(publishedProjects.map(project => project.slug)).toEqual(
+      featuredProjects.map(project => project.slug)
+    );
+    expect(
+      publishedProjects.every(project =>
+        project.hero?.storageUrl?.startsWith("/manus-storage/")
+      )
+    ).toBe(true);
+    const selectedProjects = projectIndex.filter(
+      project => project.publicationState === "selected"
+    );
+    const selectedProject = selectedProjects.find(
+      project => project.slug === "brayse-project-library"
+    );
+    expect(selectedProjects).toHaveLength(51);
+    expect(selectedProjects.every(project => project.hero === null)).toBe(true);
     expect(selectedProject?.slug).toBe("brayse-project-library");
     expect(selectedProject?.hero).toBeNull();
     expect(JSON.stringify(selectedProject)).not.toContain("storageUrl");
     expect(tukwila?.evidence).toHaveLength(4);
     expect(tukwila?.evidence[0]?.storageUrl).toMatch(/^\/manus-storage\//);
-    expect(tukwila?.model?.storageUrl).toBe("/manus-storage/tukwila-structural-frame_87d59253.glb");
+    expect(tukwila?.model?.storageUrl).toBe(
+      "/manus-storage/tukwila-structural-frame_87d59253.glb"
+    );
     expect(tukwila?.model?.fallbackReady).toBe(true);
     expect(tukwila).not.toHaveProperty("archiveRoot");
     expect(JSON.stringify(tukwila)).not.toContain("AQEEL_ARIF");
-    expect(JSON.stringify(tukwila)).not.toContain("/home/ubuntu/client-archive");
+    expect(JSON.stringify(tukwila)).not.toContain(
+      "/home/ubuntu/client-archive"
+    );
     expect(JSON.stringify(tukwila)).not.toContain("sourceArchiveReference");
   });
 });

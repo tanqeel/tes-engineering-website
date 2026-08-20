@@ -1,7 +1,11 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { EvidenceCard, EvidenceHero, type FeaturedEvidenceProject } from "./EvidencePrimitives";
+import {
+  EvidenceCard,
+  EvidenceHero,
+  type FeaturedEvidenceProject,
+} from "./EvidencePrimitives";
 
 const featuredProjects: FeaturedEvidenceProject[] = [
   {
@@ -70,7 +74,9 @@ describe("Evidence primitives", () => {
   });
 
   it("renders a clear no-evidence state without a broken image", () => {
-    const markup = renderToStaticMarkup(<EvidenceCard project={{ ...featuredProjects[0], hero: null }} />);
+    const markup = renderToStaticMarkup(
+      <EvidenceCard project={{ ...featuredProjects[0], hero: null }} />
+    );
     expect(markup).toContain("No public derivative connected");
     expect(markup).not.toContain("<img");
   });

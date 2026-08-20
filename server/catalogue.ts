@@ -1,5 +1,11 @@
 import { and, asc, eq } from "drizzle-orm";
-import { evidenceAssets, modelAssets, projectEvidence, projects, services } from "../drizzle/schema";
+import {
+  evidenceAssets,
+  modelAssets,
+  projectEvidence,
+  projects,
+  services,
+} from "../drizzle/schema";
 import { getDb } from "./db";
 
 const published = "published" as const;
@@ -46,16 +52,24 @@ export async function listFeaturedProjects() {
     .from(projects)
     .leftJoin(
       projectEvidence,
-      and(eq(projectEvidence.projectId, projects.id), eq(projectEvidence.evidenceRole, "hero")),
+      and(
+        eq(projectEvidence.projectId, projects.id),
+        eq(projectEvidence.evidenceRole, "hero")
+      )
     )
     .leftJoin(
       evidenceAssets,
       and(
         eq(evidenceAssets.id, projectEvidence.evidenceAssetId),
-        eq(evidenceAssets.publicationStatus, published),
-      ),
+        eq(evidenceAssets.publicationStatus, published)
+      )
     )
-    .where(and(eq(projects.publicationStatus, published), eq(projects.isFeatured, true)))
+    .where(
+      and(
+        eq(projects.publicationStatus, published),
+        eq(projects.isFeatured, true)
+      )
+    )
     .orderBy(asc(projects.featuredRank));
 }
 
@@ -84,14 +98,17 @@ export async function listPublishedProjects() {
     .from(projects)
     .leftJoin(
       projectEvidence,
-      and(eq(projectEvidence.projectId, projects.id), eq(projectEvidence.evidenceRole, "hero")),
+      and(
+        eq(projectEvidence.projectId, projects.id),
+        eq(projectEvidence.evidenceRole, "hero")
+      )
     )
     .leftJoin(
       evidenceAssets,
       and(
         eq(evidenceAssets.id, projectEvidence.evidenceAssetId),
-        eq(evidenceAssets.publicationStatus, published),
-      ),
+        eq(evidenceAssets.publicationStatus, published)
+      )
     )
     .where(eq(projects.publicationStatus, published))
     .orderBy(asc(projects.featuredRank), asc(projects.title));
@@ -120,8 +137,15 @@ export async function listProjectIndex() {
   ]);
 
   return [
-    ...publishedProjects.map(project => ({ ...project, publicationState: "published" as const })),
-    ...selectedProjects.map(project => ({ ...project, hero: null, publicationState: "selected" as const })),
+    ...publishedProjects.map(project => ({
+      ...project,
+      publicationState: "published" as const,
+    })),
+    ...selectedProjects.map(project => ({
+      ...project,
+      hero: null,
+      publicationState: "selected" as const,
+    })),
   ];
 }
 
@@ -163,14 +187,19 @@ export async function getPublishedProjectBySlug(slug: string) {
       evidenceAssets,
       and(
         eq(evidenceAssets.id, projectEvidence.evidenceAssetId),
-        eq(evidenceAssets.publicationStatus, published),
-      ),
+        eq(evidenceAssets.publicationStatus, published)
+      )
     )
     .leftJoin(
       modelAssets,
-      and(eq(modelAssets.projectId, projects.id), eq(modelAssets.publicationStatus, published)),
+      and(
+        eq(modelAssets.projectId, projects.id),
+        eq(modelAssets.publicationStatus, published)
+      )
     )
-    .where(and(eq(projects.slug, slug), eq(projects.publicationStatus, published)))
+    .where(
+      and(eq(projects.slug, slug), eq(projects.publicationStatus, published))
+    )
     .orderBy(asc(projectEvidence.position));
 
   const first = rows[0];

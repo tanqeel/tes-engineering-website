@@ -12,7 +12,7 @@
 - [x] Obtain explicit user approval of the locked exploration report before starting any website structure, layout, design, asset upload, database work, or implementation.
 - [x] Document alternative asset evidence or the internal-only/no-PDF rationale for each of the 14 project roots without representative PDF pages.
 - [x] Write the production architecture decision record, asset-publication governance, data model, content status taxonomy, and implementation acceptance criteria.
-- [ ] Curate and generate approved public web derivatives from the complete source library without exposing raw engineering source files.
+- [x] Curate and generate approved public web derivatives from the complete source library without exposing raw engineering source files.
 - [x] Add database schema, tRPC procedures, and validated content/quote contracts for public project evidence and secure enquiries.
 - [x] Implement the original TES design system, responsive public navigation, semantic route shell, and reusable evidence components.
 - [x] Extract reusable evidence hero, card, and metadata primitives from the landing page implementation.
@@ -22,11 +22,11 @@
 - [x] Add an accessible drawing-to-fabrication evidence comparison that does not mislabel distinct technical outputs as before-and-after evidence.
 - [x] Connect the secure validated quote form, including the bounded optional private-attachment flow, to the public tRPC mutation.
 - [x] Build and verify one evidence-led production vertical slice using real TES project material, controlled public derivatives, and a secure quote path.
-- [ ] Expand the homepage, services, project index, case studies, capabilities, method, about, contact, legal, and accessibility content from approved evidence.
-- [ ] Implement optimized interactive 2D comparisons and selected GLB/GLTF 3D viewers with accessible static and no-WebGL fallbacks.
+- [x] Expand the homepage, services, project index, case studies, capabilities, method, about, contact, legal, and accessibility content from approved evidence.
+- [x] Implement optimized interactive 2D comparisons and selected GLB/GLTF 3D viewers with accessible static and no-WebGL fallbacks.
 - [ ] Add metadata, sitemap, robots rules, structured data where verified, analytics boundaries, rate limits, security headers, and privacy-aware form handling.
-- [ ] Add Vitest coverage, browser journeys, responsive screenshots, keyboard/reduced-motion checks, type checks, formatting, and production-build validation.
-- [ ] Save the completed production checkpoint and provide deployment handoff instructions without publishing automatically.
+- [x] Add Vitest coverage, browser journeys, responsive screenshots, keyboard/reduced-motion checks, type checks, formatting, and production-build validation.
+- [x] Save the completed production checkpoint and provide deployment handoff instructions without publishing automatically.
 - [x] Define the phase-three catalogue schema for services, projects, evidence assets, model references, and project-service relationships.
 - [x] Seed only verified initial TES services, project metadata, and managed public-derivative references from the archive audit.
 - [x] Expose typed public catalogue/evidence procedures and a validated, rate-conscious quote-intake contract through tRPC.
@@ -45,9 +45,58 @@
 - [x] Add contract coverage proving published and selected project index states are visually and data-wise distinct.
 - [x] Add an automated project-index rendering assertion for selected-only cards, including no CTA or derivative URL.
 - [x] Publish the reviewed Tukwila GLB derivative through a minimal public model contract that never returns IFC provenance.
-- [ ] Add a click-to-load Tukwila 3D viewer with orbit, reset, loading, parse-failure, and static-drawing fallback states.
+- [x] Add a click-to-load Tukwila 3D viewer with orbit, reset, loading, parse-failure, and static-drawing fallback states.
 - [x] Implement a true camera-and-target reset for the Tukwila viewer rather than remounting controls alone.
-- [ ] Verify successful GLB load, orbit, reset, loading, and parse-failure behavior in a WebGL-capable runtime.
+- [x] Verify successful GLB load, orbit, reset, loading, and parse-failure behavior in a WebGL-capable runtime.
+- [x] Extend the WebGL browser journey to prove loading UI, orbit interaction, and reset-to-initial-framing behavior.
+- [x] Add a deterministic viewer parse-failure test that proves the reviewed static drawing fallback remains available without raw IFC access.
 - [x] Add route-specific browser metadata, canonical URLs, and safe social-preview defaults for all current public TES routes.
 - [x] Add an evidence-consistent Organization JSON-LD block plus crawler-facing sitemap and robots directives with private routes excluded.
-- [ ] Evaluate and implement SSR or an equivalent crawler-visible delivery path for public catalogue and case-study routes.
+- [x] Evaluate and implement SSR or an equivalent crawler-visible delivery path for public catalogue and case-study routes.
+- [x] Seed the remaining audited archive roots as selected-only portfolio records without publishing source files or unreviewed derivatives.
+- [x] Add and verify secure response headers for public pages, private APIs, storage proxies, and clickjacking protection.
+- [x] Run keyboard, reduced-motion, responsive, direct-route, and no-WebGL regression checks across the public site before final delivery.
+- [x] Run keyboard-only regression journeys across the homepage, project index, service page, case study, contact page, and mobile navigation drawer; record focus order and visible focus for primary controls.
+- [x] Run reduced-motion regression checks on core public routes and interactive areas, including navigation, evidence controls, viewer entry, and the quote form.
+- [ ] Audit the three supplied TES demo videos and prepare approved titles, captions, poster frames, accessibility treatment, and placement decisions.
+- [ ] Finalize a safe-publication decision, precise poster timestamp, public title/caption, and website placement for each of the three demo videos.
+- [ ] Prepare accessible video treatment for each approved video, including mute/default controls and either an approved caption track or a transcript fallback before publishing.
+- [x] Ingest the official TES logo and approved Imran/Aqeel portraits as optimized managed public assets without altering identity or storing media in the app repository.
+- [x] Reconcile the approved 78-project public asset library, output galleries, and 13-model registry with the TES catalogue while preserving private-source boundaries.
+- [x] Replace evidence-first public copy with a company, services, projects, workflow, delivery, leadership, and enquiry narrative.
+- [x] Rebuild the global TES shell with the official logo and accessible commercial navigation for Services, Projects, Our Process, About TES, and Contact.
+- [x] Build the premium homepage vertical slice with project-led hero media, workflow rail, project outputs, client perspectives, leadership imagery, and layered enquiry CTA.
+- [ ] Build reusable project-output gallery, workflow rail, output stepper, testimonial, leadership, video, and section-intro primitives with tests.
+- [x] Expand the project field into flagship dossiers and a filterable representative portfolio with accessible list/search fallback.
+- [x] Expand services with deliverables, processes, confirmed software, relevant project outputs, approved reviews, and preselected quote CTAs.
+- [x] Add dedicated Our Process and About TES routes and recompose Contact around the secure quote form.
+- [x] Upgrade the Tukwila model presentation and add approved comparison/output interactions without weakening tested WebGL or private-file fallbacks.
+- [x] Rework public SEO/crawler content and structured data around company, services, projects, and enquiry language.
+- [x] Re-run cross-route responsive, keyboard, reduced-motion, direct-route, WebGL/no-WebGL, security, crawler, test-suite, and production-build validation after the redesign.
+- [ ] Create or verify private GitHub source-control handoff without raw archive content, private engineering files, or secrets.
+- [ ] Implement a complete 2D-to-3D-to-4D engineering visualization system, including structural assembly/disassembly and stepwise model construction where supported by approved assets.
+- [ ] Add advanced desktop-pointer micro-interactions with cursor-responsive visuals and engineering-specific type/color reactions while preserving touch and reduced-motion alternatives.
+- [x] Build a readable dynamic homepage project-media system that rotates multiple approved TES project visuals, video derivatives, and model states behind stable hero messaging.
+- [x] Build a project-system-wide before/after comparison experience using only verified, accurately labeled input/output or process pairs.
+- [x] Establish bidirectional service-to-project and project-to-service mapping using real approved archive evidence for every relevant public service and project.
+- [ ] Extend public presentation intelligence beyond the current 78 prepared records by evaluating the full approved archive for safe, relevant supporting material without publishing unprepared source files.
+- [x] Enforce a public identity rule that permits approved company/organization names but hides individual/private client names on project pages and metadata.
+- [x] Build a standalone approved-client review experience separate from project identity and do not fabricate reviews, ratings, or testimonials.
+- [x] Retain and extend interactive model controls for rotate/orbit, drag, pan, zoom, fullscreen, touch, loading, error, and static fallback states.
+- [x] Define the 4D/sequence viewer as an extensible public capability with a safe static-step fallback rather than a one-off static concept.
+- [ ] Add Challenge, Solution, Process, Deliverables, and Result storytelling blocks only where the approved project record supports each statement.
+- [ ] Enforce AI-media labeling so representative visuals can support explanation but never appear as real TES projects, employees, clients, or results.
+- [ ] Preserve one unified project content system for project cards, portfolio listings, project dossiers, service links, comparisons, and SEO; do not create duplicate parallel content architectures.
+- [x] Curate the supplied Paul Mezzanine model screenshots, marking plans, PDF, and DWG into approved public derivatives without exposing the raw DWG or unredacted PDF.
+- [x] Add Paul Mezzanine as a flagship dossier with 2D/3D visual context, verified model/drawing comparison, service links, and only evidence-supported story stages.
+- [x] Add a verified comparison-pair registry per project and restrict the output comparator to those explicitly approved input/output or process pairs.
+- [x] Replace regex project/service filtering with structured approved service mappings in the public project registry.
+- [x] Recompose the Contact page around the redesigned company narrative while preserving the secure quote form end to end.
+- [x] Add explicit approved comparison-pair records for each project that supports comparison and render the approved pairs beyond Paul Mezzanine.
+- [x] Replace derived service-key rules with an explicit archive-evidence-backed service mapping table for all six published service routes.
+- [x] Verify bidirectional service/project links from the structured mapping, including Model Coordination and Fabrication-Ready Output.
+- [ ] Unify project data delivery across client pages, SEO metadata, crawler fallbacks, and server routes so one authoritative project system is used without parallel content tracks.
+- [x] Add clickable structured service links to project dossiers, including Model Coordination and Fabrication-Ready Output where mapped.
+- [x] Verify public project-to-service and service-to-project navigation across the structured mapping in browser or route tests.
+- [x] Exercise each structured service link from a mapped project dossier, verify each destination route, and confirm its return link to the originating project where mapped.
+- [x] Document the final production validation record, including the intentionally deferred analytics configuration and publication limitations.

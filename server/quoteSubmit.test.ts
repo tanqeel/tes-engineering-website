@@ -15,7 +15,8 @@ const validQuote = {
   country: "Pakistan",
   projectType: "Commercial steel canopy",
   service: "Structural Steel Detailing",
-  projectScope: "A coordinated detailing package is required for a small commercial steel canopy scope.",
+  projectScope:
+    "A coordinated detailing package is required for a small commercial steel canopy scope.",
   projectSize: "Under 100 tonnes",
   timeline: "Within four weeks",
   notes: "Please contact us by email first.",
@@ -45,7 +46,7 @@ describe("quote.submit attachment boundary", () => {
             base64Data: "A".repeat(2_000_001),
           },
         ],
-      }),
+      })
     ).rejects.toMatchObject({ code: "BAD_REQUEST" });
 
     expect(mocks.createQuoteRequest).not.toHaveBeenCalled();
@@ -67,7 +68,7 @@ describe("quote.submit attachment boundary", () => {
       caller.quote.submit({
         ...validQuote,
         attachments: [attachment("scope-a.pdf"), attachment("scope-b.pdf")],
-      }),
+      })
     ).rejects.toMatchObject({ code: "BAD_REQUEST" });
 
     expect(mocks.createQuoteRequest).not.toHaveBeenCalled();

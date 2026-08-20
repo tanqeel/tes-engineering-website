@@ -54,10 +54,7 @@
       "indexes": {
         "consent_records_quote_idx": {
           "name": "consent_records_quote_idx",
-          "columns": [
-            "quoteRequestId",
-            "recordedAt"
-          ],
+          "columns": ["quoteRequestId", "recordedAt"],
           "isUnique": false
         }
       },
@@ -66,12 +63,8 @@
           "name": "consentRecords_quoteRequestId_quoteRequests_id_fk",
           "tableFrom": "consentRecords",
           "tableTo": "quoteRequests",
-          "columnsFrom": [
-            "quoteRequestId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["quoteRequestId"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -79,9 +72,7 @@
       "compositePrimaryKeys": {
         "consentRecords_id": {
           "name": "consentRecords_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -239,17 +230,12 @@
       "indexes": {
         "evidence_assets_storage_url_unique": {
           "name": "evidence_assets_storage_url_unique",
-          "columns": [
-            "storageUrl"
-          ],
+          "columns": ["storageUrl"],
           "isUnique": true
         },
         "evidence_assets_project_publication_idx": {
           "name": "evidence_assets_project_publication_idx",
-          "columns": [
-            "projectId",
-            "publicationStatus"
-          ],
+          "columns": ["projectId", "publicationStatus"],
           "isUnique": false
         }
       },
@@ -258,12 +244,8 @@
           "name": "evidenceAssets_projectId_projects_id_fk",
           "tableFrom": "evidenceAssets",
           "tableTo": "projects",
-          "columnsFrom": [
-            "projectId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["projectId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -271,9 +253,7 @@
       "compositePrimaryKeys": {
         "evidenceAssets_id": {
           "name": "evidenceAssets_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -375,10 +355,7 @@
       "indexes": {
         "model_assets_project_publication_idx": {
           "name": "model_assets_project_publication_idx",
-          "columns": [
-            "projectId",
-            "publicationStatus"
-          ],
+          "columns": ["projectId", "publicationStatus"],
           "isUnique": false
         }
       },
@@ -387,12 +364,8 @@
           "name": "modelAssets_projectId_projects_id_fk",
           "tableFrom": "modelAssets",
           "tableTo": "projects",
-          "columnsFrom": [
-            "projectId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["projectId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -400,12 +373,8 @@
           "name": "modelAssets_posterEvidenceAssetId_evidenceAssets_id_fk",
           "tableFrom": "modelAssets",
           "tableTo": "evidenceAssets",
-          "columnsFrom": [
-            "posterEvidenceAssetId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["posterEvidenceAssetId"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -413,9 +382,7 @@
       "compositePrimaryKeys": {
         "modelAssets_id": {
           "name": "modelAssets_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -481,19 +448,12 @@
       "indexes": {
         "project_evidence_unique": {
           "name": "project_evidence_unique",
-          "columns": [
-            "projectId",
-            "evidenceAssetId",
-            "evidenceRole"
-          ],
+          "columns": ["projectId", "evidenceAssetId", "evidenceRole"],
           "isUnique": true
         },
         "project_evidence_project_position_idx": {
           "name": "project_evidence_project_position_idx",
-          "columns": [
-            "projectId",
-            "position"
-          ],
+          "columns": ["projectId", "position"],
           "isUnique": false
         }
       },
@@ -502,12 +462,8 @@
           "name": "projectEvidence_projectId_projects_id_fk",
           "tableFrom": "projectEvidence",
           "tableTo": "projects",
-          "columnsFrom": [
-            "projectId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["projectId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -515,12 +471,8 @@
           "name": "projectEvidence_evidenceAssetId_evidenceAssets_id_fk",
           "tableFrom": "projectEvidence",
           "tableTo": "evidenceAssets",
-          "columnsFrom": [
-            "evidenceAssetId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["evidenceAssetId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -528,9 +480,7 @@
       "compositePrimaryKeys": {
         "projectEvidence_id": {
           "name": "projectEvidence_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -580,18 +530,12 @@
       "indexes": {
         "project_services_unique": {
           "name": "project_services_unique",
-          "columns": [
-            "projectId",
-            "serviceId"
-          ],
+          "columns": ["projectId", "serviceId"],
           "isUnique": true
         },
         "project_services_service_idx": {
           "name": "project_services_service_idx",
-          "columns": [
-            "serviceId",
-            "position"
-          ],
+          "columns": ["serviceId", "position"],
           "isUnique": false
         }
       },
@@ -600,12 +544,8 @@
           "name": "projectServices_projectId_projects_id_fk",
           "tableFrom": "projectServices",
           "tableTo": "projects",
-          "columnsFrom": [
-            "projectId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["projectId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -613,12 +553,8 @@
           "name": "projectServices_serviceId_services_id_fk",
           "tableFrom": "projectServices",
           "tableTo": "services",
-          "columnsFrom": [
-            "serviceId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["serviceId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -626,9 +562,7 @@
       "compositePrimaryKeys": {
         "projectServices_id": {
           "name": "projectServices_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -737,25 +671,17 @@
       "indexes": {
         "projects_slug_unique": {
           "name": "projects_slug_unique",
-          "columns": [
-            "slug"
-          ],
+          "columns": ["slug"],
           "isUnique": true
         },
         "projects_archive_root_unique": {
           "name": "projects_archive_root_unique",
-          "columns": [
-            "archiveRoot"
-          ],
+          "columns": ["archiveRoot"],
           "isUnique": true
         },
         "projects_publication_featured_idx": {
           "name": "projects_publication_featured_idx",
-          "columns": [
-            "publicationStatus",
-            "isFeatured",
-            "featuredRank"
-          ],
+          "columns": ["publicationStatus", "isFeatured", "featuredRank"],
           "isUnique": false
         }
       },
@@ -763,9 +689,7 @@
       "compositePrimaryKeys": {
         "projects_id": {
           "name": "projects_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -828,9 +752,7 @@
       "indexes": {
         "quote_attachments_quote_idx": {
           "name": "quote_attachments_quote_idx",
-          "columns": [
-            "quoteRequestId"
-          ],
+          "columns": ["quoteRequestId"],
           "isUnique": false
         }
       },
@@ -839,12 +761,8 @@
           "name": "quoteAttachments_quoteRequestId_quoteRequests_id_fk",
           "tableFrom": "quoteAttachments",
           "tableTo": "quoteRequests",
-          "columnsFrom": [
-            "quoteRequestId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["quoteRequestId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -852,9 +770,7 @@
       "compositePrimaryKeys": {
         "quoteAttachments_id": {
           "name": "quoteAttachments_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -983,10 +899,7 @@
       "indexes": {
         "quote_requests_status_submitted_idx": {
           "name": "quote_requests_status_submitted_idx",
-          "columns": [
-            "status",
-            "submittedAt"
-          ],
+          "columns": ["status", "submittedAt"],
           "isUnique": false
         }
       },
@@ -994,9 +907,7 @@
       "compositePrimaryKeys": {
         "quoteRequests_id": {
           "name": "quoteRequests_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -1070,9 +981,7 @@
       "indexes": {
         "services_slug_unique": {
           "name": "services_slug_unique",
-          "columns": [
-            "slug"
-          ],
+          "columns": ["slug"],
           "isUnique": true
         }
       },
@@ -1080,9 +989,7 @@
       "compositePrimaryKeys": {
         "services_id": {
           "name": "services_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -1165,17 +1072,13 @@
       "compositePrimaryKeys": {
         "users_id": {
           "name": "users_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {
         "users_openId_unique": {
           "name": "users_openId_unique",
-          "columns": [
-            "openId"
-          ]
+          "columns": ["openId"]
         }
       },
       "checkConstraint": {}

@@ -7,12 +7,42 @@ if (!databaseUrl) {
 }
 
 const services = [
-  ["structural-steel-detailing", "Structural Steel Detailing", "Drawing-led steel detailing for coordination and fabrication workflows.", 1],
-  ["3d-modeling", "3D Modeling", "Coordinated steel modelling to support precise technical visualization and detailing.", 2],
-  ["quantity-takeoff-estimation", "Quantity Takeoff & Estimation", "Evidence-led quantity takeoffs and estimation outputs for steelwork scopes.", 3],
-  ["shop-drawing-production", "Shop Drawing Production", "Clear shop-drawing packages to support fabrication and site coordination.", 4],
-  ["ifc-bim-coordination", "IFC/BIM Coordination", "Structured model coordination using IFC/BIM deliverables where project evidence supports it.", 5],
-  ["fabrication-ready-output", "Fabrication-Ready Output", "Production-oriented parts, assemblies, schedules, and drawing evidence for downstream fabrication.", 6],
+  [
+    "structural-steel-detailing",
+    "Structural Steel Detailing",
+    "Drawing-led steel detailing for coordination and fabrication workflows.",
+    1,
+  ],
+  [
+    "3d-modeling",
+    "3D Modeling",
+    "Coordinated steel modelling to support precise technical visualization and detailing.",
+    2,
+  ],
+  [
+    "quantity-takeoff-estimation",
+    "Quantity Takeoff & Estimation",
+    "Evidence-led quantity takeoffs and estimation outputs for steelwork scopes.",
+    3,
+  ],
+  [
+    "shop-drawing-production",
+    "Shop Drawing Production",
+    "Clear shop-drawing packages to support fabrication and site coordination.",
+    4,
+  ],
+  [
+    "ifc-bim-coordination",
+    "IFC/BIM Coordination",
+    "Structured model coordination using IFC/BIM deliverables where project evidence supports it.",
+    5,
+  ],
+  [
+    "fabrication-ready-output",
+    "Fabrication-Ready Output",
+    "Production-oriented parts, assemblies, schedules, and drawing evidence for downstream fabrication.",
+    6,
+  ],
 ];
 
 const projects = [
@@ -23,7 +53,8 @@ const projects = [
     projectType: "Canopy / secondary steel",
     archiveRoot: "USA/D-The Place Tukwila",
     sourceProjectReference: "USA/D-The Place Tukwila|Detailing-Canopy",
-    evidenceSummary: "The archive audit identifies shop drawings, GA/layout drawings, assembly outputs, parts sheets, takeoff evidence, and IFC/BIM source models. Public presentation is limited to reviewed redacted drawing derivatives.",
+    evidenceSummary:
+      "The archive audit identifies shop drawings, GA/layout drawings, assembly outputs, parts sheets, takeoff evidence, and IFC/BIM source models. Public presentation is limited to reviewed redacted drawing derivatives.",
     webReadinessScore: 100,
     featuredRank: 1,
     publicationStatus: "published",
@@ -35,8 +66,10 @@ const projects = [
     market: "Australia",
     projectType: "Steel / structural engineering project",
     archiveRoot: "Australia/Brenton Ferrier",
-    sourceProjectReference: "Australia/Brenton Ferrier|11 FAIRLEIGH STREET WINDSOR QLD",
-    evidenceSummary: "The archive audit identifies GA/layout drawings, fabrication drawings, assembly outputs, takeoff evidence, review/revision signals, and IFC/BIM source models. Public presentation is limited to a reviewed redacted isometric derivative.",
+    sourceProjectReference:
+      "Australia/Brenton Ferrier|11 FAIRLEIGH STREET WINDSOR QLD",
+    evidenceSummary:
+      "The archive audit identifies GA/layout drawings, fabrication drawings, assembly outputs, takeoff evidence, review/revision signals, and IFC/BIM source models. Public presentation is limited to a reviewed redacted isometric derivative.",
     webReadinessScore: 83,
     featuredRank: 2,
     publicationStatus: "published",
@@ -49,7 +82,8 @@ const projects = [
     projectType: "Mezzanine / access structure",
     archiveRoot: "Australia/Paul",
     sourceProjectReference: "Australia/Paul|D-Mezzanine",
-    evidenceSummary: "The archive audit identifies assembly outputs, marking plans, takeoff evidence, and IFC/BIM source models. Public presentation is limited to a reviewed redacted mezzanine isometric derivative.",
+    evidenceSummary:
+      "The archive audit identifies assembly outputs, marking plans, takeoff evidence, and IFC/BIM source models. Public presentation is limited to a reviewed redacted mezzanine isometric derivative.",
     webReadinessScore: 75,
     featuredRank: 3,
     publicationStatus: "published",
@@ -62,7 +96,8 @@ const projects = [
     projectType: "Community / religious building",
     archiveRoot: "NewZealand/NZ-Client",
     sourceProjectReference: "NewZealand/NZ-Client|St Andrews Church ECC",
-    evidenceSummary: "The archive audit identifies shop drawings, GA/layout drawings, fabrication drawings, assemblies, takeoff evidence, and IFC/BIM source models. Public presentation is limited to a reviewed redacted isometric general-arrangement derivative.",
+    evidenceSummary:
+      "The archive audit identifies shop drawings, GA/layout drawings, fabrication drawings, assemblies, takeoff evidence, and IFC/BIM source models. Public presentation is limited to a reviewed redacted isometric general-arrangement derivative.",
     webReadinessScore: 100,
     featuredRank: 4,
     publicationStatus: "published",
@@ -75,7 +110,8 @@ const projects = [
     projectType: "Education / institutional",
     archiveRoot: "USA/BRAYSE",
     sourceProjectReference: "USA/BRAYSE|Archive root portfolio",
-    evidenceSummary: "The archive audit identifies multiple nested institutional projects with GA drawings, assemblies, takeoff evidence, review signals, and IFC/BIM source models. A reviewed public derivative will be selected at the individual-subproject level.",
+    evidenceSummary:
+      "The archive audit identifies multiple nested institutional projects with GA drawings, assemblies, takeoff evidence, review signals, and IFC/BIM source models. A reviewed public derivative will be selected at the individual-subproject level.",
     webReadinessScore: 100,
     featuredRank: 5,
     publicationStatus: "selected",
@@ -88,7 +124,8 @@ const projects = [
     projectType: "Education / institutional structural detail",
     archiveRoot: "USA/BRAYSE",
     sourceProjectReference: "USA/BRAYSE|Cerro Coso Community College Baseb",
-    evidenceSummary: "The archive audit identifies a BRAYSE nested project with plans, detail sheets, takeoff evidence, and related estimation outputs. Public presentation is limited to one reviewed interior footing and connection-detail derivative.",
+    evidenceSummary:
+      "The archive audit identifies a BRAYSE nested project with plans, detail sheets, takeoff evidence, and related estimation outputs. Public presentation is limited to one reviewed interior footing and connection-detail derivative.",
     webReadinessScore: 100,
     featuredRank: 5,
     publicationStatus: "published",
@@ -108,10 +145,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
     width: 2208,
     height: 1600,
-    caption: "Redacted isometric structural drawing presented as detailing evidence.",
-    altText: "Isometric line drawing of a steel canopy frame with repeated beams and support columns.",
+    caption:
+      "Redacted isometric structural drawing presented as detailing evidence.",
+    altText:
+      "Isometric line drawing of a steel canopy frame with repeated beams and support columns.",
     intendedPageUse: "Featured project hero",
-    redactionNotes: "Title block, address, client information, revision metadata, and Autodesk branding are excluded by crop.",
+    redactionNotes:
+      "Title block, address, client information, revision metadata, and Autodesk branding are excluded by crop.",
     evidenceRole: "hero",
     position: 1,
     isFeatured: true,
@@ -127,10 +167,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/tukwila-anchor-plan_598a5422.webp",
     width: 2109,
     height: 1600,
-    caption: "Redacted anchor-plan drawing presented as structural layout evidence.",
-    altText: "Technical line drawing showing a structural anchor layout with dimensions and member callouts.",
+    caption:
+      "Redacted anchor-plan drawing presented as structural layout evidence.",
+    altText:
+      "Technical line drawing showing a structural anchor layout with dimensions and member callouts.",
     intendedPageUse: "Featured project evidence gallery",
-    redactionNotes: "Title block, address, client information, revision metadata, and Autodesk branding are excluded by crop.",
+    redactionNotes:
+      "Title block, address, client information, revision metadata, and Autodesk branding are excluded by crop.",
     evidenceRole: "gallery",
     position: 2,
     isFeatured: false,
@@ -146,10 +189,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/tukwila-beam-plan_cbf12874.webp",
     width: 2134,
     height: 1600,
-    caption: "Redacted beam-plan drawing presented as layout and detailing evidence.",
-    altText: "Technical line drawing showing steel beam layout, dimensions, and reference callouts.",
+    caption:
+      "Redacted beam-plan drawing presented as layout and detailing evidence.",
+    altText:
+      "Technical line drawing showing steel beam layout, dimensions, and reference callouts.",
     intendedPageUse: "Featured project evidence gallery",
-    redactionNotes: "Title block, address, client information, revision metadata, and Autodesk branding are excluded by crop.",
+    redactionNotes:
+      "Title block, address, client information, revision metadata, and Autodesk branding are excluded by crop.",
     evidenceRole: "gallery",
     position: 3,
     isFeatured: false,
@@ -165,10 +211,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/tukwila-fabrication-part_2810ae08.webp",
     width: 2400,
     height: 1439,
-    caption: "Redacted fabrication part drawing presented as production-detail evidence.",
-    altText: "Detailed line drawing of a steel member with repeated hole locations, dimensions, and material callout.",
+    caption:
+      "Redacted fabrication part drawing presented as production-detail evidence.",
+    altText:
+      "Detailed line drawing of a steel member with repeated hole locations, dimensions, and material callout.",
     intendedPageUse: "Featured project fabrication evidence",
-    redactionNotes: "Title block, client information, project metadata, and Autodesk branding are excluded by crop.",
+    redactionNotes:
+      "Title block, client information, project metadata, and Autodesk branding are excluded by crop.",
     evidenceRole: "process",
     position: 4,
     isFeatured: false,
@@ -184,10 +233,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/fairleigh-isometric-frame_f3350106.webp",
     width: 2400,
     height: 1502,
-    caption: "Redacted structural frame isometric presented as general-arrangement evidence.",
-    altText: "Isometric line drawing of a multi-bay steel frame with beams, columns, and grid callouts.",
+    caption:
+      "Redacted structural frame isometric presented as general-arrangement evidence.",
+    altText:
+      "Isometric line drawing of a multi-bay steel frame with beams, columns, and grid callouts.",
     intendedPageUse: "Project index evidence card",
-    redactionNotes: "Lower-right title block, project address, client metadata, and Autodesk branding are excluded by crop.",
+    redactionNotes:
+      "Lower-right title block, project address, client metadata, and Autodesk branding are excluded by crop.",
     evidenceRole: "hero",
     position: 1,
     isFeatured: true,
@@ -203,10 +255,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/paul-mezzanine-isometric_fdb46e74.webp",
     width: 2400,
     height: 1591,
-    caption: "Redacted mezzanine isometric presented as structural coordination evidence.",
-    altText: "Isometric line drawing of a mezzanine frame with closely spaced joists, perimeter beams, and support columns.",
+    caption:
+      "Redacted mezzanine isometric presented as structural coordination evidence.",
+    altText:
+      "Isometric line drawing of a mezzanine frame with closely spaced joists, perimeter beams, and support columns.",
     intendedPageUse: "Project index evidence card",
-    redactionNotes: "Lower-right title block, project metadata, and Autodesk branding are excluded by crop.",
+    redactionNotes:
+      "Lower-right title block, project metadata, and Autodesk branding are excluded by crop.",
     evidenceRole: "hero",
     position: 1,
     isFeatured: true,
@@ -222,10 +277,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/st-andrews-isometric-frame_2cdf1752.webp",
     width: 2400,
     height: 1468,
-    caption: "Redacted isometric structural drawing presented as general-arrangement evidence.",
-    altText: "Isometric line drawing of a structural steel frame with repeated beams, columns, braces, and grid callouts.",
+    caption:
+      "Redacted isometric structural drawing presented as general-arrangement evidence.",
+    altText:
+      "Isometric line drawing of a structural steel frame with repeated beams, columns, braces, and grid callouts.",
     intendedPageUse: "Project index evidence card",
-    redactionNotes: "Lower-right title block, company branding, project identifiers, revision metadata, and Autodesk branding are excluded by crop.",
+    redactionNotes:
+      "Lower-right title block, company branding, project identifiers, revision metadata, and Autodesk branding are excluded by crop.",
     evidenceRole: "hero",
     position: 1,
     isFeatured: true,
@@ -241,10 +299,13 @@ const evidenceAssets = [
     storageUrl: "/manus-storage/brayse-footing-connection-detail_d0ade2ce.webp",
     width: 2240,
     height: 1600,
-    caption: "Redacted interior footing and beam-connection detail presented as structural-detail evidence.",
-    altText: "Close technical line drawing of a steel column, beam, footing plate, bolt, and reinforcing connection detail.",
+    caption:
+      "Redacted interior footing and beam-connection detail presented as structural-detail evidence.",
+    altText:
+      "Close technical line drawing of a steel column, beam, footing plate, bolt, and reinforcing connection detail.",
     intendedPageUse: "Project index evidence card",
-    redactionNotes: "The crop excludes the title column, third-party logos, construction-status language, schedule data, geotechnical note, and page identifiers.",
+    redactionNotes:
+      "The crop excludes the title column, third-party logos, construction-status language, schedule data, geotechnical note, and page identifiers.",
     evidenceRole: "hero",
     position: 1,
     isFeatured: true,
@@ -254,10 +315,12 @@ const evidenceAssets = [
 const modelAssets = [
   {
     projectSlug: "the-place-tukwila",
-    sourceArchiveReference: "USA/D-The Place Tukwila canonical IFC converted privately to stripped triangulated GLB",
+    sourceArchiveReference:
+      "USA/D-The Place Tukwila canonical IFC converted privately to stripped triangulated GLB",
     derivativeFormat: "glb",
     storageUrl: "/manus-storage/tukwila-structural-frame_87d59253.glb",
-    posterStorageUrl: "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
+    posterStorageUrl:
+      "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
     componentCount: 93,
     performanceBudgetKb: 2500,
     publicationStatus: "published",
@@ -270,9 +333,12 @@ async function upsertService(connection, [slug, name, summary, position]) {
     `INSERT INTO services (slug, name, summary, position, publicationStatus)
      VALUES (?, ?, ?, ?, 'published')
      ON DUPLICATE KEY UPDATE name = VALUES(name), summary = VALUES(summary), position = VALUES(position), publicationStatus = 'published'`,
-    [slug, name, summary, position],
+    [slug, name, summary, position]
   );
-  const [rows] = await connection.execute("SELECT id FROM services WHERE slug = ? LIMIT 1", [slug]);
+  const [rows] = await connection.execute(
+    "SELECT id FROM services WHERE slug = ? LIMIT 1",
+    [slug]
+  );
   return rows[0].id;
 }
 
@@ -299,9 +365,12 @@ async function upsertProject(connection, project) {
       project.featuredRank,
       project.publicationStatus,
       project.isFeatured,
-    ],
+    ]
   );
-  const [rows] = await connection.execute("SELECT id FROM projects WHERE slug = ? LIMIT 1", [project.slug]);
+  const [rows] = await connection.execute(
+    "SELECT id FROM projects WHERE slug = ? LIMIT 1",
+    [project.slug]
+  );
   return rows[0].id;
 }
 
@@ -333,18 +402,24 @@ async function upsertEvidence(connection, projectId, evidence) {
       evidence.altText,
       evidence.intendedPageUse,
       evidence.redactionNotes,
-    ],
+    ]
   );
-  const [rows] = await connection.execute("SELECT id FROM evidenceAssets WHERE storageUrl = ? LIMIT 1", [evidence.storageUrl]);
+  const [rows] = await connection.execute(
+    "SELECT id FROM evidenceAssets WHERE storageUrl = ? LIMIT 1",
+    [evidence.storageUrl]
+  );
   return rows[0].id;
 }
 
 async function upsertModel(connection, projectId, model) {
-  const [posterRows] = await connection.execute("SELECT id FROM evidenceAssets WHERE storageUrl = ? LIMIT 1", [model.posterStorageUrl]);
+  const [posterRows] = await connection.execute(
+    "SELECT id FROM evidenceAssets WHERE storageUrl = ? LIMIT 1",
+    [model.posterStorageUrl]
+  );
   const posterEvidenceAssetId = posterRows[0]?.id || null;
   const [existingRows] = await connection.execute(
     "SELECT id FROM modelAssets WHERE projectId = ? AND sourceArchiveReference = ? LIMIT 1",
-    [projectId, model.sourceArchiveReference],
+    [projectId, model.sourceArchiveReference]
   );
   const fields = [
     model.derivativeFormat,
@@ -358,14 +433,14 @@ async function upsertModel(connection, projectId, model) {
   if (existingRows[0]) {
     await connection.execute(
       "UPDATE modelAssets SET derivativeFormat = ?, storageUrl = ?, posterEvidenceAssetId = ?, componentCount = ?, performanceBudgetKb = ?, publicationStatus = ?, fallbackReady = ? WHERE id = ?",
-      [...fields, existingRows[0].id],
+      [...fields, existingRows[0].id]
     );
     return;
   }
   await connection.execute(
     `INSERT INTO modelAssets (projectId, sourceArchiveReference, derivativeFormat, storageUrl, posterEvidenceAssetId, componentCount, performanceBudgetKb, publicationStatus, fallbackReady)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [projectId, model.sourceArchiveReference, ...fields],
+    [projectId, model.sourceArchiveReference, ...fields]
   );
 }
 
@@ -387,31 +462,45 @@ async function main() {
           `INSERT INTO projectServices (projectId, serviceId, position)
            VALUES (?, ?, ?)
            ON DUPLICATE KEY UPDATE position = VALUES(position)`,
-          [projectId, serviceId, 0],
+          [projectId, serviceId, 0]
         );
       }
     }
 
     for (const evidence of evidenceAssets) {
       const projectId = projectIds.get(evidence.projectSlug);
-      if (!projectId) throw new Error(`No project ID found for ${evidence.projectSlug}`);
-      const evidenceAssetId = await upsertEvidence(connection, projectId, evidence);
+      if (!projectId)
+        throw new Error(`No project ID found for ${evidence.projectSlug}`);
+      const evidenceAssetId = await upsertEvidence(
+        connection,
+        projectId,
+        evidence
+      );
       await connection.execute(
         `INSERT INTO projectEvidence (projectId, evidenceAssetId, evidenceRole, position, isFeatured)
          VALUES (?, ?, ?, ?, ?)
          ON DUPLICATE KEY UPDATE position = VALUES(position), isFeatured = VALUES(isFeatured)`,
-        [projectId, evidenceAssetId, evidence.evidenceRole, evidence.position, evidence.isFeatured],
+        [
+          projectId,
+          evidenceAssetId,
+          evidence.evidenceRole,
+          evidence.position,
+          evidence.isFeatured,
+        ]
       );
     }
 
     for (const model of modelAssets) {
       const projectId = projectIds.get(model.projectSlug);
-      if (!projectId) throw new Error(`No project ID found for model ${model.projectSlug}`);
+      if (!projectId)
+        throw new Error(`No project ID found for model ${model.projectSlug}`);
       await upsertModel(connection, projectId, model);
     }
 
     await connection.commit();
-    console.log(`Seeded ${services.length} services, ${projects.length} projects, ${evidenceAssets.length} public derivatives, and ${modelAssets.length} published model derivatives.`);
+    console.log(
+      `Seeded ${services.length} services, ${projects.length} projects, ${evidenceAssets.length} public derivatives, and ${modelAssets.length} published model derivatives.`
+    );
   } catch (error) {
     await connection.rollback();
     throw error;

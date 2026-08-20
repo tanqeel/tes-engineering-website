@@ -1,75 +1,397 @@
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  FileStack,
+  Loader2,
+  MonitorCog,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useRoute } from "wouter";
+import { approvedReviews } from "@/content/reviews";
+import ProjectCard from "@/components/ProjectCard";
+import SectionIntro from "@/components/SectionIntro";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { trpc } from "@/lib/trpc";
-import { ArrowLeft, ArrowUpRight, Check, FileStack, Loader2 } from "lucide-react";
-import { Link, useRoute } from "wouter";
+import {
+  loadPublicProjectLibrary,
+  type PublicLibraryProject,
+} from "@/lib/publicProjectLibrary";
 
-const serviceDetails: Record<string, { overline: string; deliverables: string[]; context: string }> = {
+const serviceDetails: Record<
+  string,
+  {
+    name: string;
+    overline: string;
+    summary: string;
+    deliverables: string[];
+    process: string[];
+    software: string[];
+    reviewId: string;
+  }
+> = {
   "structural-steel-detailing": {
-    overline: "Detail the steel system",
-    deliverables: ["Coordinated structural steel detail", "Connection-detail context", "Erection and shop-drawing support", "Bill-of-material and member information"],
-    context: "Use a clear drawing-led workflow to move steelwork intent toward coordination and fabrication outputs.",
+    name: "Structural Steel Design",
+    overline: "Define and coordinate the steel system",
+    summary:
+      "Structural steel design context and detailed technical coordination for steelwork scopes that require a clear path from project inputs to project-ready outputs.",
+    deliverables: [
+      "Coordinated structural steel detail",
+      "Connection-detail context",
+      "Erection and shop-drawing support",
+      "Member and material information",
+    ],
+    process: [
+      "Review project inputs",
+      "Coordinate the structural steel scope",
+      "Develop detailing context",
+      "Issue agreed technical outputs",
+    ],
+    software: ["Autodesk Advance Steel", "AutoCAD", "Tekla", "Revit"],
+    reviewId: "review-06",
   },
   "3d-modeling": {
+    name: "3D Modeling & Detailing",
     overline: "Coordinate in three dimensions",
-    deliverables: ["3D steel-model deliverables", "Model-led spatial coordination", "Detailing-support geometry", "Reviewed visualization-ready evidence"],
-    context: "Build structured steel-model context to support coordination, technical visualization, and detailing decisions.",
-  },
-  "quantity-takeoff-estimation": {
-    overline: "Measure the scope",
-    deliverables: ["Steel quantity takeoff", "BOQ and MTO support", "Material-list context", "Steel cost-estimation inputs"],
-    context: "Translate drawing and model evidence into traceable quantity and estimating outputs for steelwork scopes.",
+    summary:
+      "Model-led steel coordination and detailing context to help project teams inspect spatial relationships, structural members, and technical decisions before downstream drawing outputs.",
+    deliverables: [
+      "3D steel-model context",
+      "Model-led spatial coordination",
+      "Detailing-support geometry",
+      "Visualization-ready project views",
+    ],
+    process: [
+      "Review project inputs",
+      "Build model context",
+      "Coordinate members and relationships",
+      "Prepare agreed visual or technical outputs",
+    ],
+    software: ["Autodesk Advance Steel", "Tekla", "Revit", "AutoCAD"],
+    reviewId: "review-04",
   },
   "shop-drawing-production": {
+    name: "Fabrication & Shop Drawings",
     overline: "Issue the production package",
-    deliverables: ["Shop drawings", "Erection drawings", "Assembly and marking-plan context", "Revision-aware drawing packages"],
-    context: "Prepare drawing packages intended to help fabrication and site coordination move forward with clear technical context.",
+    summary:
+      "Fabrication and shop-drawing support organized around clear technical communication, project changes, and the information fabricators and site teams need to work from.",
+    deliverables: [
+      "Shop drawings",
+      "Erection drawings",
+      "Assembly and marking-plan context",
+      "Revision-aware drawing packages",
+    ],
+    process: [
+      "Confirm drawing scope",
+      "Develop assembly and part context",
+      "Prepare drawings for review",
+      "Issue agreed drawing package",
+    ],
+    software: ["Autodesk Advance Steel", "AutoCAD", "Bluebeam", "Excel"],
+    reviewId: "review-01",
+  },
+  "quantity-takeoff-estimation": {
+    name: "Full Trade Takeoffs & Cost Estimation",
+    overline: "Measure the scope",
+    summary:
+      "Trade takeoff and estimation support that organizes drawing and model information into structured quantities, material lists, and cost-estimation inputs for steelwork scopes.",
+    deliverables: [
+      "Steel quantity takeoff",
+      "BOQ and MTO support",
+      "Material-list context",
+      "Cost-estimation inputs",
+    ],
+    process: [
+      "Review relevant documents",
+      "Organize quantity information",
+      "Prepare takeoff context",
+      "Deliver agreed estimation support",
+    ],
+    software: ["Bluebeam", "Excel", "Autodesk Advance Steel"],
+    reviewId: "review-08",
   },
   "ifc-bim-coordination": {
+    name: "Model Coordination",
     overline: "Coordinate model evidence",
-    deliverables: ["IFC/BIM coordination context", "Model-structure review", "Cross-discipline deliverable support", "Public 3D derivative readiness review"],
-    context: "Use structured model evidence when available, while keeping source IFC and other raw engineering files private.",
+    summary:
+      "Model coordination context supported by approved public project views; raw IFC source files remain private.",
+    deliverables: [
+      "Model-structure review",
+      "Coordination context",
+      "Public 3D derivative readiness",
+    ],
+    process: [
+      "Review inputs",
+      "Coordinate model context",
+      "Prepare approved output",
+    ],
+    software: ["Tekla", "Revit", "Autodesk Advance Steel"],
+    reviewId: "review-04",
   },
   "fabrication-ready-output": {
+    name: "Fabrication-Ready Output",
     overline: "Support downstream fabrication",
-    deliverables: ["Parts and assembly context", "BOM and material-list support", "CNC or NC file readiness context", "Fabrication-detail evidence"],
-    context: "Connect detailing outputs to the material, part, and drawing information required for downstream fabrication workflows.",
+    summary:
+      "Drawing, parts, assembly, and material-list context organized for fabrication-oriented technical workflows.",
+    deliverables: [
+      "Parts and assembly context",
+      "Material-list support",
+      "Fabrication-detail context",
+    ],
+    process: ["Review scope", "Detail outputs", "Prepare fabrication context"],
+    software: ["Autodesk Advance Steel", "AutoCAD", "Excel"],
+    reviewId: "review-01",
   },
 };
 
+function useProjects() {
+  const [projects, setProjects] = useState<PublicLibraryProject[]>([]);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void loadPublicProjectLibrary()
+      .then(library => active && setProjects(library.projects))
+      .catch(() => active && setFailed(true));
+    return () => {
+      active = false;
+    };
+  }, []);
+  return { projects, loading: projects.length === 0 && !failed, failed };
+}
+
 export default function ServicePage() {
   const [, params] = useRoute("/services/:slug");
-  const servicesQuery = trpc.catalogue.services.useQuery();
-  const service = servicesQuery.data?.find(item => item.slug === params?.slug);
-  const detail = service ? serviceDetails[service.slug] : undefined;
-
-  if (servicesQuery.isLoading) return <Loading />;
-  if (!service || !detail) return <Unavailable />;
-
+  const detail = serviceDetails[params?.slug || ""];
+  const { projects, loading, failed } = useProjects();
+  const relevantProjects = useMemo(
+    () =>
+      detail
+        ? projects
+            .filter(project =>
+              project.serviceSlugs.includes(params?.slug || "")
+            )
+            .slice(0, 6)
+        : [],
+    [detail, params?.slug, projects]
+  );
+  const review = detail
+    ? approvedReviews.find(item => item.id === detail.reviewId)
+    : undefined;
+  if (!detail) return <Unavailable />;
   return (
     <div className="tes-site">
       <SiteHeader />
       <main>
         <section className="border-b border-[var(--tes-line)]">
           <div className="container py-9 lg:py-14">
-            <Link className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-ice)] transition-colors hover:text-[var(--tes-orange)]" href="/"><ArrowLeft className="size-3.5" aria-hidden="true" /> TES capability system</Link>
+            <Link
+              className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-ice)] transition-colors hover:text-[var(--tes-orange)]"
+              href="/"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden="true" /> TES SERVICES
+            </Link>
             <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
-              <div><p className="tes-eyebrow">{detail.overline}</p><h1 className="tes-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.88] text-[var(--tes-paper)] sm:text-7xl">{service.name}</h1><p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-ice)]">{service.summary}</p></div>
-              <div className="tes-tech-card p-5"><p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">EVIDENCE-LED BOUNDARY</p><p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">{detail.context}</p></div>
+              <div>
+                <p className="tes-eyebrow">{detail.overline}</p>
+                <h1 className="tes-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.88] text-[var(--tes-paper)] sm:text-7xl">
+                  {detail.name}
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-ice)]">
+                  {detail.summary}
+                </p>
+              </div>
+              <div className="tes-tech-card p-5">
+                <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
+                  SERVICE DELIVERY
+                </p>
+                <p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">
+                  Each scope is shaped around the agreed deliverables, real
+                  project inputs, and clear boundaries for public or private
+                  material.
+                </p>
+              </div>
             </div>
           </div>
         </section>
         <section className="container grid gap-8 py-14 lg:grid-cols-[0.65fr_1.35fr] lg:py-20">
-          <div><FileStack className="size-7 text-[var(--tes-orange)]" aria-hidden="true" /><p className="tes-eyebrow mt-9">Deliverable context</p><h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-paper)]">What this capability can include.</h2></div>
-          <ul className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-2">{detail.deliverables.map((item, index) => <li className="flex gap-4 bg-[var(--tes-ink)] p-6" key={item}><span className="text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">0{index + 1}</span><span className="font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.045em] text-[var(--tes-paper)]">{item}</span></li>)}</ul>
+          <div>
+            <FileStack
+              className="size-7 text-[var(--tes-orange)]"
+              aria-hidden="true"
+            />
+            <p className="tes-eyebrow mt-9">Main deliverables</p>
+            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-paper)]">
+              What this service can include.
+            </h2>
+          </div>
+          <ul className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-2">
+            {detail.deliverables.map((item, index) => (
+              <li className="flex gap-4 bg-[var(--tes-ink)] p-6" key={item}>
+                <span className="text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.045em] text-[var(--tes-paper)]">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
-        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]"><div className="container grid gap-8 py-12 lg:grid-cols-[1fr_auto] lg:items-end lg:py-18"><div><p className="tes-eyebrow !text-[var(--tes-deep)]">Next step</p><h2 className="tes-display mt-4 max-w-3xl text-4xl font-semibold leading-[0.92]">Discuss the technical scope before selecting the deliverable path.</h2></div><Link className="tes-button-primary w-fit" href="/contact">Start a secure enquiry <ArrowUpRight className="size-4" aria-hidden="true" /></Link></div></section>
-        <section className="container py-14"><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{servicesQuery.data?.filter(item => item.slug !== service.slug).map(item => <Link className="tes-tech-card p-6 transition-colors hover:border-[var(--tes-cyan)]" href={`/services/${item.slug}`} key={item.slug}><p className="text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">RELATED CAPABILITY</p><h3 className="mt-5 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">{item.name}</h3><p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">{item.summary}</p></Link>)}</div></section>
+        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+          <div className="container grid gap-8 py-14 lg:grid-cols-[0.76fr_1.24fr] lg:py-20">
+            <div>
+              <p className="tes-eyebrow !text-[var(--tes-deep)]">
+                Process and tools
+              </p>
+              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93]">
+                A clear technical sequence.
+              </h2>
+              <p className="mt-5 max-w-md text-sm leading-6 text-[oklch(0.31_0.03_246)]">
+                The detailed route depends on the commissioned scope, but TES
+                keeps the core work visible and structured from input to issue.
+              </p>
+            </div>
+            <div className="grid gap-px bg-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2">
+              <div className="bg-[var(--tes-paper)] p-6">
+                <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)]">
+                  PROCESS
+                </p>
+                <ol className="mt-6 space-y-4">
+                  {detail.process.map((item, index) => (
+                    <li className="flex gap-3 text-sm leading-6" key={item}>
+                      <span className="font-bold text-[var(--tes-orange)]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="bg-[var(--tes-paper)] p-6">
+                <MonitorCog
+                  className="size-6 text-[var(--tes-cyan)]"
+                  aria-hidden="true"
+                />
+                <p className="mt-10 text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)]">
+                  CONFIRMED SOFTWARE
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {detail.software.map(item => (
+                    <span
+                      className="border border-[oklch(0.25_0.025_246_/_0.18)] px-3 py-2 text-[0.64rem] font-bold tracking-[0.1em]"
+                      key={item}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="container py-14 lg:py-20">
+          <SectionIntro
+            eyebrow="Relevant projects"
+            title="Real project context for this service."
+            description="The projects below are drawn from the same controlled public library as the project field, using their published service and output tags."
+            action={
+              <Link className="tes-button-secondary" href="/projects">
+                Browse project field{" "}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            }
+          />
+          {loading ? (
+            <div className="mt-10 flex min-h-48 items-center gap-3 text-sm text-[var(--tes-ice)]">
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+              Loading relevant projects…
+            </div>
+          ) : failed ? (
+            <p className="mt-10 text-sm text-[var(--tes-ice)]">
+              Project mapping is temporarily unavailable.
+            </p>
+          ) : (
+            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {relevantProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  priority={index < 2}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+        {review && (
+          <section className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]">
+            <div className="container grid gap-8 py-14 lg:grid-cols-[0.72fr_1.28fr] lg:py-20">
+              <div>
+                <p className="tes-eyebrow">Client perspective</p>
+                <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">
+                  Service experience, independently stated.
+                </h2>
+                <Link
+                  className="mt-7 inline-flex items-center gap-2 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]"
+                  href="/reviews"
+                >
+                  Read all reviews{" "}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <blockquote className="border-l-2 border-[var(--tes-orange)] pl-6 font-['Space_Grotesk'] text-2xl font-medium leading-[1.26] tracking-[-0.04em] text-[var(--tes-paper)] sm:text-3xl">
+                “{review.quote}”
+                <footer className="mt-7 font-['DM_Sans'] text-sm font-semibold tracking-normal text-[var(--tes-ice)]">
+                  {review.name}{" "}
+                  <span className="ml-2 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
+                    {[review.descriptor, review.location]
+                      .filter(Boolean)
+                      .join(" · ")
+                      .toUpperCase()}
+                  </span>
+                </footer>
+              </blockquote>
+            </div>
+          </section>
+        )}
+        <section className="border-t border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+          <div className="container grid gap-8 py-14 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <p className="tes-eyebrow !text-[var(--tes-deep)]">Next step</p>
+              <h2 className="tes-display mt-4 max-w-3xl text-4xl font-semibold leading-[0.92]">
+                Discuss the technical scope before selecting the deliverable
+                path.
+              </h2>
+            </div>
+            <a
+              className="tes-button-primary w-fit"
+              href={`/contact?service=${encodeURIComponent(detail.name)}`}
+            >
+              Request a quote{" "}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>
   );
 }
 
-function Loading() { return <div className="tes-site"><SiteHeader /><main className="container grid min-h-[70vh] place-items-center"><div className="flex gap-3 text-sm text-[var(--tes-ice)]"><Loader2 className="size-5 animate-spin" aria-hidden="true" />Loading capability…</div></main><SiteFooter /></div>; }
-function Unavailable() { return <div className="tes-site"><SiteHeader /><main className="container grid min-h-[70vh] place-items-center"><div className="tes-tech-card max-w-xl p-8"><h1 className="tes-display text-4xl font-semibold text-[var(--tes-paper)]">This capability is not published.</h1><Link className="tes-button-primary mt-6" href="/">Return to TES <ArrowLeft className="size-4" aria-hidden="true" /></Link></div></main><SiteFooter /></div>; }
+function Unavailable() {
+  return (
+    <div className="tes-site">
+      <SiteHeader />
+      <main className="container grid min-h-[70vh] place-items-center">
+        <div className="tes-tech-card max-w-xl p-8">
+          <h1 className="tes-display text-4xl font-semibold text-[var(--tes-paper)]">
+            This service is not published.
+          </h1>
+          <Link className="tes-button-primary mt-6" href="/">
+            Return to TES <ArrowLeft className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

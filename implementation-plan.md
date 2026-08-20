@@ -8,56 +8,56 @@ Build an **original, premium, engineering-focused TES website** that uses the ap
 
 ## Confirmed Foundations
 
-| Area | Decision |
-| --- | --- |
-| Application foundation | Continue with the initialized `tes-engineering-website` React 19, TypeScript, Vite, Tailwind 4, Express, tRPC, Drizzle, and Manus OAuth-ready project. The existing full-stack template is the active production foundation; no migration to a different framework is needed. |
-| Content source | The approved client ZIP archive, its 55 audited roots, the complete asset catalog, the service-to-project matrix, and the duplicate-aware IFC ranking. |
-| Content selection | Use the entire archive as a searchable evidence library while curating high-evidence derivatives for public pages. All relevant material is eligible; raw or unsuitable sources remain private. |
-| Visual direction | Establish an original technical-editorial system: precision-led typography, steel/graphite neutrals, controlled high-contrast accents, spacious technical composition, art-directed model/drawing crops, and disciplined motion. Exact palette, type pairing, and visual tokens will be formalized before page implementation. |
-| Responsive strategy | Desktop-first art direction, with deliberately recomposed tablet and mobile experiences. Desktop receives richer spatial storytelling; mobile preserves hierarchy, conversion, and accessibility without merely shrinking the desktop composition. |
-| 3D strategy | Convert selected IFC sources to optimized, web-safe GLB/GLTF derivatives outside the app. Begin with 3–5 high-evidence models; never serve raw IFC, DWG, DXF, database, backup, or log files to visitors. |
-| Evidence control | Store asset provenance, source root, publication status, redaction decision, derivative location, alt text, and usage scope. The system must make it possible to remove a public asset without deleting the source. |
+| Area                   | Decision                                                                                                                                                                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Application foundation | Continue with the initialized `tes-engineering-website` React 19, TypeScript, Vite, Tailwind 4, Express, tRPC, Drizzle, and Manus OAuth-ready project. The existing full-stack template is the active production foundation; no migration to a different framework is needed.                                                  |
+| Content source         | The approved client ZIP archive, its 55 audited roots, the complete asset catalog, the service-to-project matrix, and the duplicate-aware IFC ranking.                                                                                                                                                                         |
+| Content selection      | Use the entire archive as a searchable evidence library while curating high-evidence derivatives for public pages. All relevant material is eligible; raw or unsuitable sources remain private.                                                                                                                                |
+| Visual direction       | Establish an original technical-editorial system: precision-led typography, steel/graphite neutrals, controlled high-contrast accents, spacious technical composition, art-directed model/drawing crops, and disciplined motion. Exact palette, type pairing, and visual tokens will be formalized before page implementation. |
+| Responsive strategy    | Desktop-first art direction, with deliberately recomposed tablet and mobile experiences. Desktop receives richer spatial storytelling; mobile preserves hierarchy, conversion, and accessibility without merely shrinking the desktop composition.                                                                             |
+| 3D strategy            | Convert selected IFC sources to optimized, web-safe GLB/GLTF derivatives outside the app. Begin with 3–5 high-evidence models; never serve raw IFC, DWG, DXF, database, backup, or log files to visitors.                                                                                                                      |
+| Evidence control       | Store asset provenance, source root, publication status, redaction decision, derivative location, alt text, and usage scope. The system must make it possible to remove a public asset without deleting the source.                                                                                                            |
 
 ## Source-Evidence Strategy
 
 The project archive contains 55 roots, 41 roots with representative PDF visual review, 62 IFC exports, and 57 unique IFC source models after duplicate detection. The public site will not attempt to display every raw file. Instead, it will organize all relevant material into four connected evidence pools: a complete project index, curated case-study dossiers, service-specific proof, and a controlled 3D model library.
 
-| Evidence pool | Source material | Public treatment |
-| --- | --- | --- |
-| Project index | All externally usable project roots with verified titles, market, service tags, and capability summary | Filterable project cards and concise evidence labels; no invented outcomes |
+| Evidence pool     | Source material                                                                                                                                                | Public treatment                                                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project index     | All externally usable project roots with verified titles, market, service tags, and capability summary                                                         | Filterable project cards and concise evidence labels; no invented outcomes                                                                   |
 | Featured dossiers | High-readiness roots such as BRAYSE, The Place Tukwila, NZ-Client / St Andrews, D-Tunstall, 7528 W. North Ave, Brenton Ferrier, Paul, and other selected roots | Long-form project narratives limited to verified context, selected drawings, process evidence, comparison modules, and optional model viewer |
-| Service evidence | Shop drawings, GA drawings, fabrication outputs, assemblies, marking plans, parts sheets, estimates, IFC, and DXF evidence mapped to six TES services | Curated evidence strips and technical explanations linked to the relevant service page |
-| Model library | The 57 unique IFC source models, ranked for structural richness, size, and root readiness | A small initial set of optimized GLB/GLTF interactive models, with static poster/SVG/2D fallbacks and a documented expansion queue |
+| Service evidence  | Shop drawings, GA drawings, fabrication outputs, assemblies, marking plans, parts sheets, estimates, IFC, and DXF evidence mapped to six TES services          | Curated evidence strips and technical explanations linked to the relevant service page                                                       |
+| Model library     | The 57 unique IFC source models, ranked for structural richness, size, and root readiness                                                                      | A small initial set of optimized GLB/GLTF interactive models, with static poster/SVG/2D fallbacks and a documented expansion queue           |
 
 ## Public Information Architecture
 
 The route map below is a production content model, not a copied reference-site structure. It provides a clear visitor path from understanding TES to evaluating evidence and requesting contact.
 
-| Route | Primary purpose | Verified content and interaction scope |
-| --- | --- | --- |
-| `/` | Explain TES, establish technical credibility, guide visitors to services and real work | Premium hero, evidence-led service preview, selected project/model evidence, process summary, trust language without unverified claims, conversion CTAs |
-| `/services` | Present TES capabilities as clear offers | Six evidence-backed service cards and links to detail pages |
-| `/services/:slug` | Explain one capability in depth | Service introduction, process, deliverable types, selected drawings/models/takeoff evidence, project links, quote CTA |
-| `/projects` | Provide a browsable evidence library | Responsive filters for market, project type, service, evidence format, and viewer availability; cards render from structured content data |
-| `/projects/:slug` | Present a curated project dossier | Verified context, TES deliverables, selected technical visuals, model/drawing/takeoff sequence, permitted comparisons, related service links, quote CTA |
-| `/capabilities` | Explain the 2D-to-3D and fabrication-ready production system | Diagrammatic process, output taxonomy, selected technical evidence, controlled model previews |
-| `/method` | Explain the TES workflow | Requirements → model → detail → drawings → fabrication/estimation-ready delivery, using only verified output labels |
-| `/about` | Present verified leadership and operating approach | Leadership information only when approved, evidence standards, markets served only when confirmed |
-| `/request-a-quote` | Convert qualified enquiries safely | React Hook Form + Zod fields, consent, clear response expectation, optional secure supporting-file upload after storage rules are configured |
-| `/contact` | Offer direct contact channels | Approved email, phone/WhatsApp, location/service-area facts, and linked social profiles only when verified |
-| `/privacy`, `/terms`, `/accessibility` | Meet legal and trust needs | Approved legal content, privacy commitments, and accessibility statement |
+| Route                                  | Primary purpose                                                                        | Verified content and interaction scope                                                                                                                  |
+| -------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                    | Explain TES, establish technical credibility, guide visitors to services and real work | Premium hero, evidence-led service preview, selected project/model evidence, process summary, trust language without unverified claims, conversion CTAs |
+| `/services`                            | Present TES capabilities as clear offers                                               | Six evidence-backed service cards and links to detail pages                                                                                             |
+| `/services/:slug`                      | Explain one capability in depth                                                        | Service introduction, process, deliverable types, selected drawings/models/takeoff evidence, project links, quote CTA                                   |
+| `/projects`                            | Provide a browsable evidence library                                                   | Responsive filters for market, project type, service, evidence format, and viewer availability; cards render from structured content data               |
+| `/projects/:slug`                      | Present a curated project dossier                                                      | Verified context, TES deliverables, selected technical visuals, model/drawing/takeoff sequence, permitted comparisons, related service links, quote CTA |
+| `/capabilities`                        | Explain the 2D-to-3D and fabrication-ready production system                           | Diagrammatic process, output taxonomy, selected technical evidence, controlled model previews                                                           |
+| `/method`                              | Explain the TES workflow                                                               | Requirements → model → detail → drawings → fabrication/estimation-ready delivery, using only verified output labels                                     |
+| `/about`                               | Present verified leadership and operating approach                                     | Leadership information only when approved, evidence standards, markets served only when confirmed                                                       |
+| `/request-a-quote`                     | Convert qualified enquiries safely                                                     | React Hook Form + Zod fields, consent, clear response expectation, optional secure supporting-file upload after storage rules are configured            |
+| `/contact`                             | Offer direct contact channels                                                          | Approved email, phone/WhatsApp, location/service-area facts, and linked social profiles only when verified                                              |
+| `/privacy`, `/terms`, `/accessibility` | Meet legal and trust needs                                                             | Approved legal content, privacy commitments, and accessibility statement                                                                                |
 
 ## Mandatory Pre-Build Discovery and Direction Gate
 
 The production blueprint remains **planning-only** until the following discovery work is complete, documented, and explicitly approved by the user. No visual system, route composition, database schema, asset extraction, public derivative, storage upload, 3D conversion, or website code will be created before this gate is cleared.
 
-| Required pre-build decision | Required proof of completion | Approval required |
-| --- | --- | --- |
-| Complete source-library review | Full 55-root project register, evidence inventory, visual-review register, no-PDF register, and nested-project map | Yes |
-| Project and asset mapping | Complete project-to-service matrix, asset-use classification, readiness scoring, and before/after evidence map | Yes |
-| 3D/model assessment | Duplicate-aware IFC review, unique-model ranking, and documented derivative/fallback feasibility | Yes |
-| Final visual and content selection | Curated publishable asset shortlist, selected initial project dossiers, service evidence pools, caption/alt-text direction, and exclusion/redaction list | Yes |
-| Final experience architecture | Approved original visual direction, page hierarchy, conversion flows, responsive composition rules, motion principles, and 3D/2D interaction priority | Yes |
+| Required pre-build decision        | Required proof of completion                                                                                                                             | Approval required |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Complete source-library review     | Full 55-root project register, evidence inventory, visual-review register, no-PDF register, and nested-project map                                       | Yes               |
+| Project and asset mapping          | Complete project-to-service matrix, asset-use classification, readiness scoring, and before/after evidence map                                           | Yes               |
+| 3D/model assessment                | Duplicate-aware IFC review, unique-model ranking, and documented derivative/fallback feasibility                                                         | Yes               |
+| Final visual and content selection | Curated publishable asset shortlist, selected initial project dossiers, service evidence pools, caption/alt-text direction, and exclusion/redaction list | Yes               |
+| Final experience architecture      | Approved original visual direction, page hierarchy, conversion flows, responsive composition rules, motion principles, and 3D/2D interaction priority    | Yes               |
 
 The archive audit has produced the evidence foundation for the first three rows. The remaining selection and final experience-direction decision pack must be completed and signed off before implementation begins. This document must not be interpreted as an authorization to bypass that approval.
 
@@ -111,14 +111,14 @@ Run the complete quality pass, resolve defects, create the initial project check
 
 ## 3D and Performance Guardrails
 
-| Requirement | Implementation rule |
-| --- | --- |
-| Asset size | Use preprocessed GLB/GLTF derivatives, geometry/texture compression where appropriate, texture budgets, and poster images. Raw IFC/DWG/DXF files remain private. |
-| Code loading | Lazy-load scene code and model assets by route and visibility; keep the marketing shell useful before WebGL initializes. |
-| Device adaptation | Use desktop, tablet, and mobile camera frames; cap pixel ratio; select simpler assets or static fallback for constrained devices. |
-| Accessibility | Keep important labels and actions in DOM/HUD controls, provide keyboard navigation and reset controls, and ensure 3D content is not the only way to understand work. |
-| Failure handling | Provide deterministic loading indicators, model parse/load error states, no-WebGL fallback, low-network fallback, and direct project-content access. |
-| Motion | Animate primarily transform and opacity, use scroll effects only for narrative value, disable non-essential movement under `prefers-reduced-motion`, and never block primary actions. |
+| Requirement       | Implementation rule                                                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asset size        | Use preprocessed GLB/GLTF derivatives, geometry/texture compression where appropriate, texture budgets, and poster images. Raw IFC/DWG/DXF files remain private.                      |
+| Code loading      | Lazy-load scene code and model assets by route and visibility; keep the marketing shell useful before WebGL initializes.                                                              |
+| Device adaptation | Use desktop, tablet, and mobile camera frames; cap pixel ratio; select simpler assets or static fallback for constrained devices.                                                     |
+| Accessibility     | Keep important labels and actions in DOM/HUD controls, provide keyboard navigation and reset controls, and ensure 3D content is not the only way to understand work.                  |
+| Failure handling  | Provide deterministic loading indicators, model parse/load error states, no-WebGL fallback, low-network fallback, and direct project-content access.                                  |
+| Motion            | Animate primarily transform and opacity, use scroll effects only for narrative value, disable non-essential movement under `prefers-reduced-motion`, and never block primary actions. |
 
 ## Data, Backend, and Security Contract
 
@@ -128,31 +128,31 @@ No binary file data will be stored in database tables. Object storage will conta
 
 ## Quality and Acceptance Plan
 
-| Area | Acceptance checks |
-| --- | --- |
-| Evidence integrity | Every published asset is traceable to a source root, derivative, publication status, and intended use. Unsupported claims are absent. |
-| Functional quality | Public routes, project filters, service links, quote flow, gallery, comparison modules, 3D viewers, and fallbacks work on direct navigation and refresh. |
-| Responsive behavior | Verify primary routes at desktop 1440×900, tablet 768×1024, and mobile 375×812; validate actual composition changes rather than simple scale-down. |
-| Accessibility | Semantic landmarks, heading order, contrast, visible focus, keyboard navigation, touch targets, screen-reader labels, reduced motion, image alternatives, and no-WebGL fallbacks are verified. |
-| Performance | Audit initial rendering, asset loading, image/video optimization, JavaScript split points, 3D time-to-interactive, and degraded-device behavior. Heavy media must not block primary content or conversion. |
-| Code quality | TypeScript check, Prettier, project linting where available, unit tests for pure data/validation logic, and Vitest server-route tests. |
-| Browser QA | Playwright journeys for navigation, project filtering, a project dossier, quote validation/submission, error/loading states, reduced motion, and viewport screenshots. |
-| SEO | Unique metadata, canonical strategy, semantic page structure, sitemap, robots, suitable structured data, internal links, alt text, and staging noindex behavior. |
-| Security | Server validation, authorization for protected content operations, parameterized queries, secure headers, rate limits, safe storage boundaries, secret hygiene, and dependency review. |
+| Area                | Acceptance checks                                                                                                                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Evidence integrity  | Every published asset is traceable to a source root, derivative, publication status, and intended use. Unsupported claims are absent.                                                                      |
+| Functional quality  | Public routes, project filters, service links, quote flow, gallery, comparison modules, 3D viewers, and fallbacks work on direct navigation and refresh.                                                   |
+| Responsive behavior | Verify primary routes at desktop 1440×900, tablet 768×1024, and mobile 375×812; validate actual composition changes rather than simple scale-down.                                                         |
+| Accessibility       | Semantic landmarks, heading order, contrast, visible focus, keyboard navigation, touch targets, screen-reader labels, reduced motion, image alternatives, and no-WebGL fallbacks are verified.             |
+| Performance         | Audit initial rendering, asset loading, image/video optimization, JavaScript split points, 3D time-to-interactive, and degraded-device behavior. Heavy media must not block primary content or conversion. |
+| Code quality        | TypeScript check, Prettier, project linting where available, unit tests for pure data/validation logic, and Vitest server-route tests.                                                                     |
+| Browser QA          | Playwright journeys for navigation, project filtering, a project dossier, quote validation/submission, error/loading states, reduced motion, and viewport screenshots.                                     |
+| SEO                 | Unique metadata, canonical strategy, semantic page structure, sitemap, robots, suitable structured data, internal links, alt text, and staging noindex behavior.                                           |
+| Security            | Server validation, authorization for protected content operations, parameterized queries, secure headers, rate limits, safe storage boundaries, secret hygiene, and dependency review.                     |
 
 ## Assumptions and Open Dependencies
 
-| Item | Assumption or decision needed |
-| --- | --- |
-| Source material rights | The user has confirmed archive-wide approval for public use. The implementation will still avoid raw-file exposure and preserve a withdrawal mechanism. |
-| Client and outcome claims | Not present in the archive; do not publish until separately supplied and approved. |
-| Leadership, contact, legal details | Use only previously verified material. Missing details remain omitted or clearly marked for approval, never fabricated. |
-| Quote routing | Requires confirmation of final recipient email, response workflow, spam-prevention preference, and any upload requirement. |
-| Email delivery | Requires an approved sender/domain and provider credentials before live sending. |
-| Object storage | Requires managed storage setup for approved derivatives and protected quote attachments. |
-| 3D conversion | IFC-to-GLB/GLTF derivatives require controlled preprocessing, visual verification, and size budgets before public use. |
-| Analytics, Search Console, domain, DNS, CDN | Deferred until account access and privacy decisions are provided; implementation will include ready integration boundaries only. |
-| Style decisions | The plan establishes a technical-editorial direction, but the exact design system will be formalized and reviewed before UI composition. |
+| Item                                        | Assumption or decision needed                                                                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source material rights                      | The user has confirmed archive-wide approval for public use. The implementation will still avoid raw-file exposure and preserve a withdrawal mechanism. |
+| Client and outcome claims                   | Not present in the archive; do not publish until separately supplied and approved.                                                                      |
+| Leadership, contact, legal details          | Use only previously verified material. Missing details remain omitted or clearly marked for approval, never fabricated.                                 |
+| Quote routing                               | Requires confirmation of final recipient email, response workflow, spam-prevention preference, and any upload requirement.                              |
+| Email delivery                              | Requires an approved sender/domain and provider credentials before live sending.                                                                        |
+| Object storage                              | Requires managed storage setup for approved derivatives and protected quote attachments.                                                                |
+| 3D conversion                               | IFC-to-GLB/GLTF derivatives require controlled preprocessing, visual verification, and size budgets before public use.                                  |
+| Analytics, Search Console, domain, DNS, CDN | Deferred until account access and privacy decisions are provided; implementation will include ready integration boundaries only.                        |
+| Style decisions                             | The plan establishes a technical-editorial direction, but the exact design system will be formalized and reviewed before UI composition.                |
 
 ## Explicit Non-Goals and Safeguards
 

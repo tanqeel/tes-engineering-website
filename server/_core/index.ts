@@ -8,6 +8,7 @@ import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { listPublishedProjects, listPublishedServices } from "../catalogue";
 import { buildRobots, buildSitemap, publicOrigin } from "../seo";
+import { applySecurityHeaders } from "../securityHeaders";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 
@@ -33,6 +34,8 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  app.disable("x-powered-by");
+  app.use(applySecurityHeaders);
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
@@ -43,8 +46,13 @@ async function startServer() {
   });
   app.get("/sitemap.xml", async (req, res, next) => {
     try {
-      const [services, projects] = await Promise.all([listPublishedServices(), listPublishedProjects()]);
-      res.type("application/xml").send(buildSitemap(publicOrigin(req), services, projects));
+      const [services, projects] = await Promise.all([
+        listPublishedServices(),
+        listPublishedProjects(),
+      ]);
+      res
+        .type("application/xml")
+        .send(buildSitemap(publicOrigin(req), services, projects));
     } catch (error) {
       next(error);
     }

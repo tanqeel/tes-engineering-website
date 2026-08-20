@@ -1,9 +1,133 @@
+import { FileLock2, ListChecks, ShieldCheck } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
+const preparation = [
+  [
+    "01",
+    "Project context",
+    "Share the type of steelwork scope and the country or market context where known.",
+  ],
+  [
+    "02",
+    "Required service",
+    "Select the current technical need, such as detailing, 3D modeling, shop drawings, or takeoff support.",
+  ],
+  [
+    "03",
+    "Delivery context",
+    "Include relevant size, milestones, notes, and only the private supporting files you choose to provide.",
+  ],
+] as const;
+
 export default function ContactPage() {
   return (
-    <div className="tes-site"><SiteHeader /><main><section className="border-b border-[var(--tes-line)]"><div className="container py-14 lg:py-20"><p className="tes-eyebrow">Secure project enquiry</p><h1 className="tes-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.88] text-[var(--tes-paper)] sm:text-7xl">A focused brief is the right place to start.</h1><p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-ice)]">Share the structural scope, service need, and delivery context. Optional supporting files remain private and are never placed in the public project library.</p></div></section><section className="container grid gap-10 py-14 lg:grid-cols-[0.62fr_1.38fr] lg:py-20"><div><p className="tes-eyebrow">Before you submit</p><h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-paper)]">Keep the brief practical.</h2><p className="mt-5 text-sm leading-6 text-[var(--tes-ice)]">Include project type, scope, intended service, size, and timeline where known. The form applies attachment limits before private storage.</p></div><div className="tes-tech-card p-6 sm:p-8"><QuoteForm /></div></section></main><SiteFooter /></div>
+    <div className="tes-site">
+      <SiteHeader />
+      <main>
+        <section className="border-b border-[var(--tes-line)]">
+          <div className="container grid gap-9 py-16 lg:grid-cols-[0.82fr_1.18fr] lg:py-24">
+            <div>
+              <p className="tes-eyebrow">Request a quote</p>
+              <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-paper)] sm:text-7xl">
+                Bring the scope into focus.
+              </h1>
+            </div>
+            <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-ice)]">
+              Start with the project requirements, required service, and
+              delivery context. TES keeps the conversation direct and keeps
+              optional supporting files out of the public project library.
+            </p>
+          </div>
+        </section>
+        <section className="container grid gap-10 py-16 lg:grid-cols-[0.62fr_1.38fr] lg:py-20">
+          <div>
+            <p className="tes-eyebrow">Prepare the brief</p>
+            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-paper)]">
+              Practical input makes a better technical conversation.
+            </h2>
+            <div className="mt-8 space-y-5">
+              {preparation.map(([number, title, description]) => (
+                <article
+                  className="border-t border-[var(--tes-line)] pt-5"
+                  key={title}
+                >
+                  <span className="text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">
+                    {number}
+                  </span>
+                  <h3 className="mt-3 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-paper)]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[var(--tes-ice)]">
+                    {description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="tes-tech-card p-6 sm:p-8">
+            <QuoteForm />
+          </div>
+        </section>
+        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+          <div className="container grid gap-px bg-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-3">
+            <InfoCard
+              icon={
+                <ListChecks
+                  className="size-6 text-[var(--tes-cyan)]"
+                  aria-hidden="true"
+                />
+              }
+              title="Structured intake"
+              body="The form collects only the project and delivery details needed to understand the enquiry."
+            />
+            <InfoCard
+              icon={
+                <FileLock2
+                  className="size-6 text-[var(--tes-cyan)]"
+                  aria-hidden="true"
+                />
+              }
+              title="Private supporting files"
+              body="Optional attachments are bounded, validated, and handled outside the public project experience."
+            />
+            <InfoCard
+              icon={
+                <ShieldCheck
+                  className="size-6 text-[var(--tes-cyan)]"
+                  aria-hidden="true"
+                />
+              }
+              title="Clear public boundary"
+              body="No submitted file, personal detail, or enquiry content is published through the TES project field."
+            />
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+function InfoCard({
+  icon,
+  title,
+  body,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  body: string;
+}) {
+  return (
+    <article className="bg-[var(--tes-paper)] p-6 sm:p-8">
+      {icon}
+      <h2 className="mt-10 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.045em]">
+        {title}
+      </h2>
+      <p className="mt-4 text-sm leading-6 text-[oklch(0.31_0.03_246)]">
+        {body}
+      </p>
+    </article>
   );
 }

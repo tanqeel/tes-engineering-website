@@ -1,110 +1,489 @@
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Boxes,
+  ChevronRight,
+  FileText,
+  Layers3,
+  Sparkles,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import BrandMark from "@/components/BrandMark";
+import LeadershipCard from "@/components/LeadershipCard";
+import ProjectCard from "@/components/ProjectCard";
+import SectionIntro from "@/components/SectionIntro";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { EvidenceCard, EvidenceHero, EvidenceProcessBlock, type FeaturedEvidenceProject } from "@/components/EvidencePrimitives";
-import { trpc } from "@/lib/trpc";
-import { ArrowDownRight, ArrowUpRight, FileCheck2, MoveUpRight } from "lucide-react";
+import VideoModule from "@/components/VideoModule";
+import WorkflowRail from "@/components/WorkflowRail";
+import {
+  loadPublicProjectLibrary,
+  type PublicLibraryProject,
+} from "@/lib/publicProjectLibrary";
+
+const servicePillars = [
+  {
+    number: "01",
+    title: "Structural Steel Design",
+    body: "Clear structural-steel scope and coordinated design context for buildable project decisions.",
+    href: "/services/structural-steel-detailing",
+  },
+  {
+    number: "02",
+    title: "3D Modeling & Detailing",
+    body: "Model-led steel detailing that gives project teams a coordinated technical view before production output.",
+    href: "/services/3d-modeling",
+  },
+  {
+    number: "03",
+    title: "Fabrication & Shop Drawings",
+    body: "Drawing packages and fabrication context shaped around how steel information is used downstream.",
+    href: "/services/shop-drawing-production",
+  },
+  {
+    number: "04",
+    title: "Trade Takeoffs & Cost Estimation",
+    body: "Material and quantity information to support structured steelwork takeoff and estimating workflows.",
+    href: "/services/quantity-takeoff-estimation",
+  },
+];
+
+const review = {
+  quote:
+    "TES supported us on a 4,500-ton steel detailing and connection-design project where schedule and drawing quality were both critical. Their shop drawings were well detailed and production-focused, and the team was able to keep up with the project requirements.",
+  name: "Cole Armuth",
+  descriptor: "Cives Fabricator · USA",
+};
+
+const videoSrc = "/manus-storage/tes-model-to-deliverable-loop_a17a4300.mp4";
+const videoPoster =
+  "/manus-storage/tes-model-to-deliverable-poster_5665f15b.jpg";
+
+const heroMedia = [
+  {
+    id: "workflow-visual",
+    type: "video" as const,
+    title: "From Model to Deliverable",
+    detail: "A silent TES workflow visual",
+    src: videoSrc,
+    poster: videoPoster,
+  },
+  {
+    id: "paul-mezzanine-overview",
+    type: "image" as const,
+    title: "Paul Mezzanine Structural Model",
+    detail: "3D modelling and detailing · Australia",
+    src: "/manus-storage/paul-mezzanine-model-overview_13e4d41a.webp",
+  },
+  {
+    id: "tukwila-structural-frame",
+    type: "image" as const,
+    title: "Tukwila Structural Frame",
+    detail: "Structural detailing and shop-drawing context · USA",
+    src: "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
+  },
+  {
+    id: "paul-mezzanine-detail",
+    type: "image" as const,
+    title: "Paul Mezzanine Framing Detail",
+    detail: "Model, member, and connection context · Australia",
+    src: "/manus-storage/paul-mezzanine-model-detail_d25f15d4.webp",
+  },
+];
+
+function usePublicProjects() {
+  const [projects, setProjects] = useState<PublicLibraryProject[]>([]);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void loadPublicProjectLibrary()
+      .then(library => {
+        if (active) setProjects(library.projects);
+      })
+      .catch(() => {
+        if (active) setError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return { projects, loading: !error && projects.length === 0, error };
+}
 
 export default function Home() {
-  const featuredProjects = trpc.catalogue.featuredProjects.useQuery();
-  const services = trpc.catalogue.services.useQuery();
-  const heroProject = featuredProjects.data?.[0] as FeaturedEvidenceProject | undefined;
+  const { projects, loading } = usePublicProjects();
+  const featured = useMemo(
+    () => projects.filter(project => project.tier === "flagship").slice(0, 6),
+    [projects]
+  );
+  const [heroIndex, setHeroIndex] = useState(0);
+  const activeHeroMedia = heroMedia[heroIndex % heroMedia.length];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setHeroIndex(index => (index + 1) % heroMedia.length),
+      6500
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const paulMezzanine = projects.find(
+    project => project.slug === "paul-mezzanine"
+  );
 
   return (
     <div className="tes-site">
       <SiteHeader />
       <main>
-        <section className="relative isolate overflow-hidden border-b border-[var(--tes-line)]">
-          <div className="tes-grid-surface absolute inset-0 opacity-60" aria-hidden="true" />
-          <div className="container relative grid min-h-[calc(100svh-4.55rem)] items-end gap-10 py-14 lg:grid-cols-[minmax(0,1.02fr)_minmax(25rem,0.98fr)] lg:py-18">
-            <div className="relative z-10 max-w-3xl pb-3 lg:pb-11">
-              <p className="tes-eyebrow">Steel systems, made legible</p>
-              <h1 className="tes-display mt-6 max-w-3xl text-[clamp(3.3rem,8.1vw,7.25rem)] font-semibold leading-[0.87] text-[var(--tes-paper)]">Clarity carries through.</h1>
-              <p className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-ice)] sm:text-lg">TES brings structural steel detailing, 3D modelling, shop-drawing production, takeoffs, and fabrication-ready outputs into one disciplined delivery system.</p>
+        <section className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-[var(--tes-line)]">
+          <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            {activeHeroMedia.type === "image" ? (
+              <img
+                key={activeHeroMedia.id}
+                className="tes-hero-media absolute inset-0 size-full object-cover object-center"
+                src={activeHeroMedia.src}
+                alt=""
+              />
+            ) : (
+              <video
+                className="size-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster={activeHeroMedia.poster}
+              >
+                <source src={activeHeroMedia.src} type="video/mp4" />
+              </video>
+            )}
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.11_0.018_247_/_0.98)_0%,oklch(0.11_0.018_247_/_0.88)_42%,oklch(0.11_0.018_247_/_0.58)_100%)]" />
+            <div className="tes-grid-surface absolute inset-0 opacity-55" />
+          </div>
+          <div className="container relative grid min-h-[calc(100svh-4.5rem)] items-end gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.02fr)_minmax(19rem,0.54fr)] lg:py-20">
+            <div className="max-w-4xl pb-2 lg:pb-7">
+              <div className="mb-8">
+                <BrandMark compact />
+              </div>
+              <p className="tes-eyebrow">Structural steel engineering</p>
+              <h1 className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-paper)]">
+                Engineering built on precision.
+              </h1>
+              <p className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-paper)] sm:text-lg">
+                TES turns project inputs into coordinated models, detailing,
+                fabrication drawings, and structured quantity information for
+                steelwork teams across international markets.
+              </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <a className="tes-button-primary" href="#evidence">Explore evidence <ArrowDownRight className="size-4" aria-hidden="true" /></a>
-                <a className="tes-button-secondary" href="/contact">Start a project brief <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+                <a className="tes-button-primary" href="/projects">
+                  Explore projects{" "}
+                  <ArrowDownRight className="size-4" aria-hidden="true" />
+                </a>
+                <a className="tes-button-secondary" href="/contact">
+                  Request a quote{" "}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
               </div>
-              <div className="mt-14 grid max-w-lg grid-cols-3 border-t border-[var(--tes-line)] pt-5 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-ice)]">
-                <span>DETAIL</span><span>COORDINATE</span><span>DELIVER</span>
+              <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-ice)]">
+                <span>USA</span>
+                <span>AUSTRALIA</span>
+                <span>NEW ZEALAND</span>
+                <span>UNITED KINGDOM</span>
               </div>
             </div>
-
-            <EvidenceHero project={heroProject} loading={featuredProjects.isLoading} />
+            <div className="self-end border border-[var(--tes-line)] bg-[oklch(0.11_0.018_247_/_0.72)] p-5 backdrop-blur-md sm:p-6">
+              <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
+                PROJECT MEDIA / {String(heroIndex + 1).padStart(2, "0")}
+              </p>
+              <h2 className="mt-5 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+                {activeHeroMedia.title}
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">
+                {activeHeroMedia.detail}
+              </p>
+              <div
+                className="mt-7 flex gap-2"
+                aria-label="Choose hero project media"
+              >
+                {heroMedia.map((media, index) => (
+                  <button
+                    key={media.id}
+                    type="button"
+                    onClick={() => setHeroIndex(index)}
+                    className={`h-1.5 flex-1 transition-colors ${index === heroIndex ? "bg-[var(--tes-orange)]" : "bg-[var(--tes-line)] hover:bg-[var(--tes-ice)]"}`}
+                    aria-label={`Show ${media.title}`}
+                    aria-pressed={index === heroIndex}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="border-b border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]" id="services">
-          <div className="container grid gap-8 py-14 lg:grid-cols-[0.75fr_1.25fr] lg:py-20">
-            <div>
-              <p className="tes-eyebrow !text-[var(--tes-deep)]">Capability system</p>
-              <h2 className="tes-display mt-4 max-w-sm text-4xl font-semibold leading-[0.93] sm:text-5xl">The work is technical. The path should be clear.</h2>
-            </div>
-            <div className="grid sm:grid-cols-2">
-              {(services.data || Array.from({ length: 6 })).map((service, index) => (
-                <article className="group border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] p-5 first:border-t sm:nth-[n+3]:border-t-0" key={typeof service === "object" ? service.slug : index}>
-                  <span className="text-[0.63rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)]">0{index + 1}</span>
-                  <h3 className="mt-8 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.045em]">{typeof service === "object" ? service.name : "Loading capability"}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[oklch(0.31_0.03_246)]">{typeof service === "object" ? service.summary : "Verified service content is loading from the TES catalogue."}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="container py-14 lg:py-20" id="evidence">
-          <div className="grid gap-7 lg:grid-cols-[0.72fr_1.28fr]">
-            <div className="tes-tech-card p-6 sm:p-8">
-              <FileCheck2 className="size-6 text-[var(--tes-orange)]" aria-hidden="true" />
-              <p className="tes-eyebrow mt-9">Evidence, not decoration</p>
-              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">Every public asset has a controlled path.</h2>
-              <p className="mt-6 text-sm leading-6 text-[var(--tes-ice)]">TES project evidence is selected, cropped, redacted, optimized, and connected to a reviewed project record before it appears here. Raw engineering files stay private.</p>
-            </div>
-            <div className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-3">
-              {[
-                ["01", "Source", "Archive evidence remains private and traceable."],
-                ["02", "Derivative", "Only reviewed visual derivatives are prepared for public use."],
-                ["03", "Context", "Each asset supports a real capability or project story."],
-              ].map(([number, title, body]) => (
-                <EvidenceProcessBlock key={title} number={number} title={title} body={body} />
-              ))}
-            </div>
-          </div>
-          <div className="mt-7 border-t border-[var(--tes-line)] pt-7 sm:mt-10 sm:pt-10">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <section
+          className="border-b border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]"
+          id="services"
+        >
+          <div className="container py-16 lg:py-24">
+            <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
               <div>
-                <p className="tes-eyebrow">Featured evidence register</p>
-                <h3 className="tes-display mt-3 text-3xl font-semibold leading-[0.95] text-[var(--tes-paper)]">Selected drawings, connected to real scopes.</h3>
+                <p className="tes-eyebrow !text-[var(--tes-deep)]">
+                  Core services
+                </p>
+                <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] sm:text-5xl">
+                  Technical work, structured for delivery.
+                </h2>
               </div>
-              <span className="text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-ice)]">{featuredProjects.data?.length || 0} PUBLISHED PROJECT RECORDS</span>
+              <p className="max-w-xl text-sm leading-6 text-[oklch(0.31_0.03_246)] sm:text-base sm:leading-7">
+                TES aligns technical modeling, detailing, drawings, and quantity
+                information around the real decisions that fabrication,
+                construction, and project teams need to make.
+              </p>
             </div>
-            <div className="grid gap-5 lg:grid-cols-3">
-              {featuredProjects.data ? (
-                featuredProjects.data.map(project => <EvidenceCard key={project.slug} project={project as FeaturedEvidenceProject} projectHref={`/projects/${project.slug}`} />)
-              ) : (
-                Array.from({ length: 3 }, (_, index) => <EvidenceCard key={index} loading />)
+            <div className="mt-12 grid border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 lg:grid-cols-4">
+              {servicePillars.map(service => (
+                <a
+                  className="group border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 transition-colors hover:bg-[oklch(0.92_0.018_90)]"
+                  key={service.title}
+                  href={service.href}
+                >
+                  <span className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)]">
+                    {service.number}
+                  </span>
+                  <h3 className="mt-10 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-6 text-[oklch(0.31_0.03_246)]">
+                    {service.body}
+                  </p>
+                  <ArrowUpRight
+                    className="mt-8 size-4 text-[var(--tes-orange)] transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="container py-16 lg:py-24" id="process">
+          <SectionIntro
+            eyebrow="Our process"
+            title="A clear route from input to project-ready output."
+            description="The workflow is structured around the practical information needs of a steelwork scope. Each stage can be reviewed independently while remaining connected to the wider delivery path."
+          />
+          <div className="mt-10">
+            <WorkflowRail />
+          </div>
+        </section>
+
+        <section
+          className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]"
+          id="projects"
+        >
+          <div className="container py-16 lg:py-24">
+            <SectionIntro
+              eyebrow="Selected work"
+              title="Real project outputs, curated for clear technical understanding."
+              description="Explore a focused selection of TES project work across structural frames, mezzanine structures, quantity-led scopes, and detailing outputs."
+              action={
+                <a className="tes-button-secondary" href="/projects">
+                  View all projects{" "}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              }
+            />
+            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {loading
+                ? Array.from({ length: 6 }, (_, index) => (
+                    <div
+                      className="h-[28rem] animate-pulse border border-[var(--tes-line)] bg-[oklch(0.25_0.025_246)]"
+                      key={index}
+                    />
+                  ))
+                : featured.map((project, index) => (
+                    <ProjectCard
+                      key={project.slug}
+                      project={project}
+                      priority={index < 2}
+                    />
+                  ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="container py-16 lg:py-24">
+          <SectionIntro
+            eyebrow="Project outputs"
+            title="See the technical progression, not just the final image."
+            description="The project system connects drawing, structural model, detail, quantity, and delivery context whenever approved project material supports that progression."
+          />
+          <div className="mt-12 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="tes-tech-card p-6 sm:p-8">
+              <Layers3
+                className="size-6 text-[var(--tes-orange)]"
+                aria-hidden="true"
+              />
+              <p className="tes-eyebrow mt-10">Paul mezzanine</p>
+              <h3 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">
+                From structural frame to detailing context.
+              </h3>
+              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+                A supplied model set gives this project a clearer view of the
+                platform, joist layout, stairs, supports, and detailed framing
+                context. The public display stays focused on selected outputs
+                rather than raw source files.
+              </p>
+              {paulMezzanine && (
+                <a
+                  className="tes-button-primary mt-9"
+                  href={`/projects/${paulMezzanine.slug}`}
+                >
+                  Explore project outputs{" "}
+                  <ChevronRight className="size-4" aria-hidden="true" />
+                </a>
               )}
             </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {paulMezzanine?.outputs
+                .filter(output => output.imageUrl)
+                .slice(-3)
+                .map((output, index) => (
+                  <figure
+                    className={`relative overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-paper)] ${index === 0 ? "sm:col-span-2" : ""}`}
+                    key={output.id}
+                  >
+                    <img
+                      className={`w-full object-cover mix-blend-multiply ${index === 0 ? "aspect-[1.72]" : "aspect-[1.18]"}`}
+                      src={output.imageUrl!}
+                      alt={output.altText}
+                      loading="lazy"
+                    />
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.92)] to-transparent p-4 pt-14">
+                      <p className="text-[0.6rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">
+                        {output.title.toUpperCase()}
+                      </p>
+                    </figcaption>
+                  </figure>
+                ))}
+            </div>
           </div>
         </section>
 
-        <section className="border-t border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]" id="method">
-          <div className="container grid gap-8 py-14 lg:grid-cols-[1fr_auto] lg:items-end lg:py-20">
+        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+          <div className="container grid gap-8 py-16 lg:grid-cols-[0.76fr_1.24fr] lg:py-24">
             <div>
-              <p className="tes-eyebrow">Engineering delivery, ordered</p>
-              <h2 className="tes-display mt-4 max-w-3xl text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-6xl">A sharper route from brief to buildable output.</h2>
+              <p className="tes-eyebrow !text-[var(--tes-deep)]">
+                Client perspective
+              </p>
+              <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] sm:text-5xl">
+                Practical output matters.
+              </h2>
+              <p className="mt-6 max-w-md text-sm leading-6 text-[oklch(0.31_0.03_246)]">
+                Approved client reviews sit independently from project identity
+                and support the broader TES service experience.
+              </p>
+              <a
+                className="mt-8 inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-deep)] underline decoration-[var(--tes-orange)] decoration-2 underline-offset-5"
+                href="/reviews"
+              >
+                Read client reviews{" "}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
             </div>
-            <a className="tes-button-secondary w-fit" href="/contact">Discuss a project scope <MoveUpRight className="size-4" aria-hidden="true" /></a>
+            <figure className="border-l-2 border-[var(--tes-orange)] pl-6 sm:pl-9">
+              <blockquote className="font-['Space_Grotesk'] text-2xl font-medium leading-[1.18] tracking-[-0.045em] sm:text-4xl">
+                “{review.quote}”
+              </blockquote>
+              <figcaption className="mt-8 text-sm font-semibold">
+                <span>{review.name}</span>
+                <span className="ml-3 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
+                  {review.descriptor.toUpperCase()}
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className="container py-16 lg:py-24" id="quote">
-          <div className="tes-tech-card grid gap-7 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <section className="container py-16 lg:py-24">
+          <div className="grid gap-9 lg:grid-cols-[0.72fr_1.28fr]">
             <div>
-              <p className="tes-eyebrow">Project enquiry</p>
-              <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.94] text-[var(--tes-paper)] sm:text-5xl">Bring the scope. We will make the next step precise.</h2>
-              <p className="mt-5 max-w-xl text-sm leading-6 text-[var(--tes-ice)]">The secure enquiry path accepts project details and optional private supporting files without placing those files in the public project library.</p>
+              <p className="tes-eyebrow">Leadership</p>
+              <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+                Direct engineering leadership.
+              </h2>
+              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+                TES is led by an engineering-focused team with a clear point of
+                contact for every project conversation.
+              </p>
+              <a
+                className="mt-8 inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]"
+                href="/about"
+              >
+                About TES{" "}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
             </div>
-            <a className="tes-button-primary w-fit" href="/contact">Prepare enquiry <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <LeadershipCard
+                name="Engr. Muhammad Imran"
+                role="CEO"
+                imageUrl="/manus-storage/muhammad-imran_3d79dd2d.webp"
+                imageAlt="Engr. Muhammad Imran, CEO of Top Engineering Solutions"
+              />
+              <LeadershipCard
+                name="Engr. Aqeel Arif"
+                role="Director"
+                imageUrl="/manus-storage/aqeel-arif_d3023106.webp"
+                imageAlt="Engr. Aqeel Arif, Director of Top Engineering Solutions"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]">
+          <div className="container grid gap-9 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
+            <div className="self-center">
+              <p className="tes-eyebrow">Workflow visual</p>
+              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+                From model to deliverable.
+              </h2>
+              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+                A silent TES-branded workflow visual introduces the relationship
+                between structural linework, steel context, quantities, and
+                delivery without making a project-specific claim.
+              </p>
+            </div>
+            <VideoModule
+              title="From Model to Deliverable"
+              caption="A representative TES workflow visual. It is muted by default and can be paused at any time."
+              videoSrc={videoSrc}
+              posterSrc={videoPoster}
+            />
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden border-t border-[var(--tes-line)]">
+          <div
+            className="tes-grid-surface absolute inset-0 opacity-60"
+            aria-hidden="true"
+          />
+          <div className="container relative grid gap-8 py-20 lg:grid-cols-[1fr_auto] lg:items-end lg:py-28">
+            <div>
+              <p className="tes-eyebrow">Start a project discussion</p>
+              <h2 className="tes-display mt-4 max-w-3xl text-5xl font-semibold leading-[0.89] text-[var(--tes-paper)] sm:text-7xl">
+                Bring the scope. We will build the next technical step.
+              </h2>
+              <p className="mt-6 max-w-xl text-sm leading-6 text-[var(--tes-ice)]">
+                Tell TES about the project, required service, and delivery
+                timeline. Supporting files remain private within the secure
+                enquiry process.
+              </p>
+            </div>
+            <a className="tes-button-primary w-fit" href="/contact">
+              Request a quote{" "}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
           </div>
         </section>
       </main>

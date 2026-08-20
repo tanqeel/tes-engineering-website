@@ -2,14 +2,14 @@
 
 ## Publication States
 
-| State | Meaning | Allowed use |
-| --- | --- | --- |
-| `internal` | Original archive material, source file, or unreviewed derivative | Private analysis only |
-| `selected` | Candidate evidence chosen from an approved root | Preprocessing and editorial review only |
-| `derived` | Cropped, redacted, optimized public derivative created from selected evidence | Internal review only until metadata is complete |
-| `review-ready` | Derivative has provenance, caption, alt text, redaction check, and intended page use | Ready for editorial approval |
-| `published` | Approved derivative connected to a public project/service record | Public delivery through managed storage |
-| `withdrawn` | Asset is removed from public presentation while source provenance is retained | No public use |
+| State          | Meaning                                                                              | Allowed use                                     |
+| -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `internal`     | Original archive material, source file, or unreviewed derivative                     | Private analysis only                           |
+| `selected`     | Candidate evidence chosen from an approved root                                      | Preprocessing and editorial review only         |
+| `derived`      | Cropped, redacted, optimized public derivative created from selected evidence        | Internal review only until metadata is complete |
+| `review-ready` | Derivative has provenance, caption, alt text, redaction check, and intended page use | Ready for editorial approval                    |
+| `published`    | Approved derivative connected to a public project/service record                     | Public delivery through managed storage         |
+| `withdrawn`    | Asset is removed from public presentation while source provenance is retained        | No public use                                   |
 
 ## Derivative Requirements
 

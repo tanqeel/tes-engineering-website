@@ -1,6 +1,13 @@
-import { consentRecords, quoteAttachments, quoteRequests } from "../drizzle/schema";
+import {
+  consentRecords,
+  quoteAttachments,
+  quoteRequests,
+} from "../drizzle/schema";
 import { getDb } from "./db";
-import { prepareQuoteAttachments, type PreparedQuoteAttachment } from "./quoteAttachments";
+import {
+  prepareQuoteAttachments,
+  type PreparedQuoteAttachment,
+} from "./quoteAttachments";
 import type { QuoteInput } from "./quoteSchema";
 import { storagePut } from "./storage";
 
@@ -10,7 +17,9 @@ export async function createQuoteRequest(input: QuoteInput) {
 
   const preparedAttachments = prepareQuoteAttachments(input.attachments);
   const uploadNamespace = crypto.randomUUID();
-  const uploadedAttachments: Array<PreparedQuoteAttachment & { storageKey: string }> = [];
+  const uploadedAttachments: Array<
+    PreparedQuoteAttachment & { storageKey: string }
+  > = [];
 
   // Upload first. If a storage operation fails, no quote or consent record has
   // been written. Managed storage does not expose deletion; unreferenced keys
@@ -19,7 +28,7 @@ export async function createQuoteRequest(input: QuoteInput) {
     const uploaded = await storagePut(
       `private-quote-attachments/${uploadNamespace}/${attachment.originalFilename}`,
       attachment.data,
-      attachment.mimeType,
+      attachment.mimeType
     );
     uploadedAttachments.push({ ...attachment, storageKey: uploaded.key });
   }
@@ -43,7 +52,8 @@ export async function createQuoteRequest(input: QuoteInput) {
       })
       .$returningId();
 
-    if (!created?.id) throw new Error("Quote intake could not create an enquiry.");
+    if (!created?.id)
+      throw new Error("Quote intake could not create an enquiry.");
 
     await tx.insert(consentRecords).values({
       quoteRequestId: created.id,
@@ -60,7 +70,7 @@ export async function createQuoteRequest(input: QuoteInput) {
           originalFilename: attachment.originalFilename,
           mimeType: attachment.mimeType,
           byteSize: attachment.byteSize,
-        })),
+        }))
       );
     }
 

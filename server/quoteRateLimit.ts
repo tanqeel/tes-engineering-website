@@ -19,7 +19,10 @@ export function createQuoteRateLimiter(limit = 5, windowMs = 15 * 60 * 1000) {
       if (bucket.count >= limit) {
         return {
           allowed: false,
-          retryAfterSeconds: Math.max(1, Math.ceil((bucket.resetAt - now) / 1000)),
+          retryAfterSeconds: Math.max(
+            1,
+            Math.ceil((bucket.resetAt - now) / 1000)
+          ),
         };
       }
 

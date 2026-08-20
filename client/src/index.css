@@ -111,7 +111,9 @@ html {
     @apply bg-background text-foreground;
     min-width: 320px;
     font-family: "DM Sans", Arial, sans-serif;
-    font-feature-settings: "kern" 1, "liga" 1;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1;
     text-rendering: optimizeLegibility;
   }
 
@@ -151,8 +153,17 @@ html {
     min-height: 100vh;
     overflow: clip;
     background:
-      radial-gradient(circle at 88% 0%, oklch(0.34 0.075 205 / 18%), transparent 27rem),
-      linear-gradient(180deg, var(--tes-deep) 0%, var(--tes-ink) 42rem, var(--tes-ink) 100%);
+      radial-gradient(
+        circle at 88% 0%,
+        oklch(0.34 0.075 205 / 18%),
+        transparent 27rem
+      ),
+      linear-gradient(
+        180deg,
+        var(--tes-deep) 0%,
+        var(--tes-ink) 42rem,
+        var(--tes-ink) 100%
+      );
   }
 
   .tes-display {
@@ -198,7 +209,10 @@ html {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition:
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .tes-button-primary {
@@ -218,7 +232,7 @@ html {
 
   .tes-button-secondary:hover {
     border-color: var(--tes-ice);
-    background: oklch(0.30 0.04 224 / 65%);
+    background: oklch(0.3 0.04 224 / 65%);
   }
 
   .tes-button-primary:active,
@@ -235,8 +249,53 @@ html {
 
   .tes-tech-card {
     border: 1px solid var(--tes-line);
-    background: linear-gradient(145deg, oklch(0.23 0.028 246 / 88%), oklch(0.18 0.02 246 / 84%));
+    background: linear-gradient(
+      145deg,
+      oklch(0.23 0.028 246 / 88%),
+      oklch(0.18 0.02 246 / 84%)
+    );
     box-shadow: inset 0 1px 0 oklch(0.95 0.01 88 / 4%);
+  }
+
+  .tes-project-card {
+    border: 1px solid var(--tes-line);
+    background: linear-gradient(
+      145deg,
+      oklch(0.23 0.028 246 / 92%),
+      oklch(0.18 0.02 246 / 92%)
+    );
+    box-shadow: inset 0 1px 0 oklch(0.95 0.01 88 / 4%);
+  }
+
+  .tes-project-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.8rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid oklch(0.94 0.01 88 / 28%);
+    background: oklch(0.125 0.018 247 / 82%);
+    color: var(--tes-paper);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    backdrop-filter: blur(0.75rem);
+  }
+
+  .tes-hero-media {
+    animation: tes-hero-reveal 850ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    filter: saturate(0.78) contrast(1.06);
+  }
+
+  @keyframes tes-hero-reveal {
+    from {
+      opacity: 0;
+      transform: scale(1.035);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   @media (min-width: 640px) {
@@ -263,5 +322,9 @@ html {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .tes-hero-media {
+    animation: none;
   }
 }

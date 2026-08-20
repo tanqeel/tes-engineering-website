@@ -1,0 +1,3 @@
+{
+  "code": "async (page) => { await page.goto('http://127.0.0.1:3000/projects/the-place-tukwila?tesViewerTest=no-webgl'); await page.locator('h1').waitFor({ timeout: 12000 }); await page.getByRole('button', { name: /load 3d derivative/i }).click({ timeout: 12000 }); await page.waitForTimeout(300); return await page.evaluate(() => ({ fallback: document.body.textContent?.includes('The interactive model could not load'), reviewedDrawing: Boolean([...document.querySelectorAll('p')].find(paragraph => paragraph.textContent?.includes('The interactive model could not load'))?.closest('.tes-tech-card')?.querySelector('img')), canvas: Boolean(document.querySelector('canvas')), rawIfcMentioned: document.body.textContent?.includes('.ifc') })); }"
+}

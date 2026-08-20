@@ -4,7 +4,11 @@ import { buildRobots, buildSitemap } from "./seo";
 describe("TES crawler files", () => {
   it("includes only supplied public routes and blocks private application boundaries", () => {
     const origin = "https://tes.example";
-    const sitemap = buildSitemap(origin, [{ slug: "3d-modeling" }], [{ slug: "the-place-tukwila" }]);
+    const sitemap = buildSitemap(
+      origin,
+      [{ slug: "3d-modeling" }],
+      [{ slug: "the-place-tukwila" }]
+    );
     const robots = buildRobots(origin);
 
     expect(sitemap).toContain("https://tes.example/services/3d-modeling");

@@ -9,7 +9,8 @@ const validQuote = {
   country: "Pakistan",
   projectType: "Commercial steel canopy",
   service: "Structural Steel Detailing",
-  projectScope: "A coordinated detailing package is required for a small commercial steel canopy scope.",
+  projectScope:
+    "A coordinated detailing package is required for a small commercial steel canopy scope.",
   projectSize: "Under 100 tonnes",
   timeline: "Within four weeks",
   notes: "Please contact us by email first.",
@@ -19,7 +20,11 @@ const validQuote = {
 
 describe("quoteInputSchema", () => {
   it("accepts a complete consented quote request and normalizes optional blank fields", () => {
-    const result = quoteInputSchema.parse({ ...validQuote, company: "   ", phone: "" });
+    const result = quoteInputSchema.parse({
+      ...validQuote,
+      company: "   ",
+      phone: "",
+    });
     expect(result.company).toBeUndefined();
     expect(result.phone).toBeUndefined();
     expect(result.attachments).toEqual([]);
