@@ -6,11 +6,13 @@ export default function VideoModule({
   caption,
   videoSrc,
   posterSrc,
+  mediaDisclosure,
 }: {
   title: string;
   caption: string;
   videoSrc: string;
   posterSrc: string;
+  mediaDisclosure: "ai-assisted-representative";
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const captionId = useId();
@@ -76,6 +78,11 @@ export default function VideoModule({
           </p>
           <p className="mt-2 max-w-xl text-sm leading-5 text-[var(--tes-ice)]">
             {caption}
+          </p>
+          <p className="mt-3 text-[0.6rem] font-bold tracking-[0.12em] text-[var(--tes-orange-soft)]">
+            {mediaDisclosure === "ai-assisted-representative"
+              ? "AI-ASSISTED REPRESENTATIVE VISUAL · NOT PROJECT-SPECIFIC EVIDENCE"
+              : "REPRESENTATIVE VISUAL · NOT PROJECT-SPECIFIC EVIDENCE"}
           </p>
           <p className="sr-only" id={descriptionId}>
             This is a muted, looping representative workflow visual. No audio is

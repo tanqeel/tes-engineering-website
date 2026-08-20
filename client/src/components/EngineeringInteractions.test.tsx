@@ -28,9 +28,9 @@ describe("engineering interaction primitives", () => {
   });
 
   it("renders a static-step fallback sequence without claiming a construction schedule", () => {
-    const markup = renderToStaticMarkup(
+    const sequenceMarkup = renderToStaticMarkup(
       <ProjectSequence
-        projectTitle="Test Frame"
+        projectTitle="Paul Mezzanine"
         steps={[
           {
             id: "one",
@@ -56,10 +56,28 @@ describe("engineering interaction primitives", () => {
         ]}
       />
     );
-    expect(markup).toContain("Stepwise project sequence");
-    expect(markup).toContain("STEP 01 / 03");
-    expect(markup).toContain("Previous sequence step");
-    expect(markup).toContain("Next sequence step");
+    const stagedMarkup = renderToStaticMarkup(
+      <ProjectSequence
+        projectTitle="Paul Mezzanine"
+        sequenceMode="verified-staged-4d"
+        steps={[
+          {
+            id: "one",
+            title: "Approved stage",
+            description: "Approved staged model context",
+            imageUrl: "/stage.webp",
+            altText: "Approved stage",
+          },
+        ]}
+      />
+    );
+    expect(sequenceMarkup).toContain("Static project sequence");
+    expect(sequenceMarkup).toContain("does not claim a construction schedule");
+    expect(sequenceMarkup).toContain("STEP 01 / 03");
+    expect(sequenceMarkup).toContain("Previous sequence step");
+    expect(sequenceMarkup).toContain("Next sequence step");
+    expect(stagedMarkup).toContain("Verified staged project sequence");
+    expect(stagedMarkup).toContain("approved staged sequence");
   });
 
   it("explains that the representative workflow visual is muted and does not require audio", () => {
@@ -69,10 +87,14 @@ describe("engineering interaction primitives", () => {
         caption="A representative TES workflow visual."
         videoSrc="/representative-workflow.mp4"
         posterSrc="/representative-workflow.jpg"
+        mediaDisclosure="ai-assisted-representative"
       />
     );
     expect(markup).toContain("Muted representative TES workflow visual");
     expect(markup).toContain("No audio is played or required");
+    expect(markup).toContain(
+      "AI-ASSISTED REPRESENTATIVE VISUAL · NOT PROJECT-SPECIFIC EVIDENCE"
+    );
     expect(markup).toContain('muted=""');
   });
 });

@@ -13,9 +13,11 @@ export type SequenceStep = {
 export default function ProjectSequence({
   projectTitle,
   steps,
+  sequenceMode = "static-output-sequence",
 }: {
   projectTitle: string;
   steps: SequenceStep[];
+  sequenceMode?: "static-output-sequence" | "verified-staged-4d";
 }) {
   const [active, setActive] = useState(0);
   if (steps.length === 0) return null;
@@ -24,15 +26,18 @@ export default function ProjectSequence({
     <section className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)] py-14 lg:py-20">
       <div className="container grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
         <div>
-          <p className="tes-eyebrow">Stepwise project sequence</p>
+          <p className="tes-eyebrow">
+            {sequenceMode === "verified-staged-4d"
+              ? "Verified staged project sequence"
+              : "Static project sequence"}
+          </p>
           <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">
             Move through the selected engineering views.
           </h2>
           <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
-            This public sequence uses approved static project outputs as an
-            extensible 4D-ready foundation. It does not claim a construction
-            schedule or actual assembly timing where no approved sequence data
-            exists.
+            {sequenceMode === "verified-staged-4d"
+              ? "This approved staged sequence presents the supplied public model progression."
+              : "This public sequence uses approved static project outputs as an extensible foundation. It does not claim a construction schedule, assembly order, or actual timing where no approved sequence data exists."}
           </p>
           <div className="mt-8 flex items-center gap-3 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
             <Layers3 className="size-4" aria-hidden="true" />{" "}

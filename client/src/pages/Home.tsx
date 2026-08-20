@@ -62,7 +62,9 @@ const heroMedia = [
     id: "workflow-visual",
     type: "video" as const,
     title: "From Model to Deliverable",
-    detail: "A silent TES workflow visual",
+    detail:
+      "AI-assisted representative workflow visual · not project-specific evidence",
+    mediaDisclosure: "ai-assisted-representative" as const,
     src: videoSrc,
     poster: videoPoster,
   },
@@ -454,6 +456,7 @@ export default function Home() {
               caption="A representative TES workflow visual. It is muted by default and can be paused at any time."
               videoSrc={videoSrc}
               posterSrc={videoPoster}
+              mediaDisclosure="ai-assisted-representative"
             />
           </div>
         </section>

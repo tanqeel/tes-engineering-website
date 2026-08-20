@@ -1,0 +1,11 @@
+# Public 2D → 3D → 4D visualization capability boundary
+
+TES presents public technical visualization as a progressive, evidence-controlled system rather than as a simulated construction programme.
+
+| Layer        | Implemented public capability                                                                                                                                                | Evidence and safety boundary                                                                                                           |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **2D**       | `OutputComparator` presents only registry-approved comparison pairs and labelled drawing/output context.                                                                     | It never presents unrelated outputs as a before-and-after result.                                                                      |
+| **3D**       | `StructuralModelViewer` loads selected safe GLB derivatives with orbit, pan, zoom, reset, fullscreen, touch interaction, loading/error states, and static no-WebGL fallback. | It does not load or expose IFC, raw model provenance, or private engineering files.                                                    |
+| **4D-ready** | `ProjectSequence` lets visitors step through approved static project views with accessible previous/next and direct-step controls.                                           | It explicitly states that the sequence is not a construction schedule or actual assembly timing when approved sequence data is absent. |
+
+The supplied public project set does not contain a reviewed member-by-member assembly/disassembly dataset or approved construction timing. Consequently, TES does **not** publish simulated erection progress, disassembly animation, schedule claims, or inferred time-based results. When TES supplies approved staged model derivatives and verified sequence metadata, the existing sequence contract can be extended with those discrete stages while retaining the same static fallback.

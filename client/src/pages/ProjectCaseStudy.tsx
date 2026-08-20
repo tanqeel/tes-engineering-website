@@ -2,6 +2,7 @@ import QuoteForm from "@/components/QuoteForm";
 import OutputComparator from "@/components/OutputComparator";
 import ProjectOutputGallery from "@/components/ProjectOutputGallery";
 import ProjectSequence from "@/components/ProjectSequence";
+import ProjectStoryBlocks from "@/components/ProjectStoryBlocks";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
@@ -159,7 +160,11 @@ export default function ProjectCaseStudy() {
           />
         )}
         {sequenceSteps.length >= 3 && (
-          <ProjectSequence projectTitle={project.title} steps={sequenceSteps} />
+          <ProjectSequence
+            projectTitle={project.title}
+            steps={sequenceSteps}
+            sequenceMode={project.sequenceMode || "static-output-sequence"}
+          />
         )}
         <section className="container grid gap-8 py-14 lg:grid-cols-[0.72fr_1.28fr] lg:py-20">
           <div>
@@ -178,14 +183,8 @@ export default function ProjectCaseStudy() {
             <StoryCard label="PROJECT TYPE" value={project.projectType} />
             <StoryCard label="MARKET" value={project.market} />
             <ServiceLinks serviceSlugs={project.serviceSlugs} />
-            <StoryCard
-              label="PUBLISHED DELIVERABLES"
-              value={project.outputs
-                .map(output => output.title)
-                .slice(0, 4)
-                .join(" · ")}
-            />
           </div>
+          <ProjectStoryBlocks evidence={project.story || {}} />
         </section>
         <section className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)] py-14 lg:py-20">
           <div className="container grid gap-7 lg:grid-cols-[0.78fr_1.22fr]">

@@ -6,6 +6,7 @@ import EngineeringPointerField from "./EngineeringPointerField";
 import LeadershipCard from "./LeadershipCard";
 import ProjectCard from "./ProjectCard";
 import ProjectOutputGallery from "./ProjectOutputGallery";
+import ProjectStoryBlocks from "./ProjectStoryBlocks";
 import ReviewQuote from "./ReviewQuote";
 import SectionIntro from "./SectionIntro";
 import WorkflowRail from "./WorkflowRail";
@@ -88,6 +89,17 @@ describe("TES experience primitives", () => {
       <ProjectOutputGallery projectTitle="Test Frame" outputs={[]} />
     );
     const pointerMarkup = renderToStaticMarkup(<EngineeringPointerField />);
+    const storyMarkup = renderToStaticMarkup(
+      <ProjectStoryBlocks
+        evidence={{
+          challenge: "Approved scope constraint.",
+          solution: "Approved technical response.",
+          process: "Approved views are sequenced without a schedule claim.",
+          deliverables: "Redacted plan · Structural model overview",
+          result: "Approved output context.",
+        }}
+      />
+    );
 
     expect(reviewMarkup).toContain(approvedReviews[0].quote);
     expect(reviewMarkup).toContain(approvedReviews[0].services[0]);
@@ -107,5 +119,11 @@ describe("TES experience primitives", () => {
     expect(emptyGalleryMarkup).toContain("Source files are not exposed");
     expect(pointerMarkup).toContain("tes-pointer-field");
     expect(pointerMarkup).toContain('aria-hidden="true"');
+    expect(storyMarkup).toContain("CHALLENGE");
+    expect(storyMarkup).toContain("SOLUTION");
+    expect(storyMarkup).toContain("PROCESS");
+    expect(storyMarkup).toContain("DELIVERABLES");
+    expect(storyMarkup).toContain("RESULT");
+    expect(renderToStaticMarkup(<ProjectStoryBlocks evidence={{}} />)).toBe("");
   });
 });

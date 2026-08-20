@@ -73,7 +73,7 @@
 - [x] Upgrade the Tukwila model presentation and add approved comparison/output interactions without weakening tested WebGL or private-file fallbacks.
 - [x] Rework public SEO/crawler content and structured data around company, services, projects, and enquiry language.
 - [x] Re-run cross-route responsive, keyboard, reduced-motion, direct-route, WebGL/no-WebGL, security, crawler, test-suite, and production-build validation after the redesign.
-- [ ] Create or verify private GitHub source-control handoff without raw archive content, private engineering files, or secrets.
+- [x] Create or verify private GitHub source-control handoff without raw archive content, private engineering files, or secrets.
 - [ ] Implement a complete 2D-to-3D-to-4D engineering visualization system, including structural assembly/disassembly and stepwise model construction where supported by approved assets.
 - [x] Add advanced desktop-pointer micro-interactions with cursor-responsive visuals and engineering-specific type/color reactions while preserving touch and reduced-motion alternatives.
 - [x] Build a readable dynamic homepage project-media system that rotates multiple approved TES project visuals, video derivatives, and model states behind stable hero messaging.
@@ -84,8 +84,8 @@
 - [x] Build a standalone approved-client review experience separate from project identity and do not fabricate reviews, ratings, or testimonials.
 - [x] Retain and extend interactive model controls for rotate/orbit, drag, pan, zoom, fullscreen, touch, loading, error, and static fallback states.
 - [x] Define the 4D/sequence viewer as an extensible public capability with a safe static-step fallback rather than a one-off static concept.
-- [ ] Add Challenge, Solution, Process, Deliverables, and Result storytelling blocks only where the approved project record supports each statement.
-- [ ] Enforce AI-media labeling so representative visuals can support explanation but never appear as real TES projects, employees, clients, or results.
+- [x] Add Challenge, Solution, Process, Deliverables, and Result storytelling blocks only where the approved project record supports each statement.
+- [x] Enforce AI-media labeling so representative visuals can support explanation but never appear as real TES projects, employees, clients, or results.
 - [x] Preserve one unified project content system for project cards, portfolio listings, project dossiers, service links, comparisons, and SEO; do not create duplicate parallel content architectures.
 - [x] Curate the supplied Paul Mezzanine model screenshots, marking plans, PDF, and DWG into approved public derivatives without exposing the raw DWG or unredacted PDF.
 - [x] Add Paul Mezzanine as a flagship dossier with 2D/3D visual context, verified model/drawing comparison, service links, and only evidence-supported story stages.
@@ -103,3 +103,5 @@
 - [x] Clarify the muted representative workflow-video treatment for assistive technology without asserting unavailable audio content or project-specific evidence.
 - [x] Route all public server project procedures through the managed public registry and add contract coverage for the unified response shape.
 - [x] Extract a reusable selected-project-output gallery with safe empty state and component coverage.
+- [x] Carry optional evidence-gated story stages in the authoritative public project registry and test omission of unsupported stages.
+- [x] Add an authoritative public sequence-mode field and test static fallback versus future verified staged-4D project progression.

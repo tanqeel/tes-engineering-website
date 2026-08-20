@@ -30,6 +30,13 @@ export type PublicLibraryProject = {
     rightOutputId: string;
     relationship: string;
   }>;
+  story?: Partial<
+    Record<
+      "challenge" | "solution" | "process" | "deliverables" | "result",
+      string
+    >
+  >;
+  sequenceMode?: "static-output-sequence" | "verified-staged-4d";
 };
 
 export type PublicProjectLibrary = {
@@ -41,7 +48,7 @@ export type PublicProjectLibrary = {
 };
 
 export const publicProjectLibraryPath =
-  "/manus-storage/tes-public-project-library_5e6d38f0.json";
+  "/manus-storage/tes-public-project-library_4afa0659.json";
 
 export function publicProjectSummary(project: PublicLibraryProject) {
   return `${project.projectType} project context with selected public TES outputs.`;
