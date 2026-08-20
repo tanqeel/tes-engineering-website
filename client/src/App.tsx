@@ -1,5 +1,6 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import EngineeringPointerField from "@/components/EngineeringPointerField";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -51,6 +52,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <SeoHead />
+          <EngineeringPointerField />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import {
-  publicProjectLibraryUrl,
+  loadPublicProjectLibrary,
+  publicProjectSummary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
 
@@ -99,18 +100,6 @@ const STATIC_ROUTE_META: Record<string, SeoMeta> = {
       "Production-oriented parts, assembly, drawing, and material-list context for downstream structural-steel fabrication workflows.",
     canonicalPath: "/services/fabrication-ready-output",
   },
-  "/projects/the-place-tukwila-main": {
-    title: "Tukwila Main Frame | TES Projects",
-    description:
-      "Controlled public structural-frame and fabrication-detail outputs for the Tukwila Main Frame project dossier.",
-    canonicalPath: "/projects/the-place-tukwila-main",
-  },
-  "/projects/paul-mezzanine": {
-    title: "Australian Mezzanine Structure | TES Projects",
-    description:
-      "Controlled public 2D plan, 3D model, and project-output views for the Australian Mezzanine Structure dossier.",
-    canonicalPath: "/projects/paul-mezzanine",
-  },
 };
 
 export function metadataForPath(path: string): SeoMeta {
@@ -118,10 +107,10 @@ export function metadataForPath(path: string): SeoMeta {
   return { ...DEFAULT_META, canonicalPath: path, robots: "noindex,follow" };
 }
 
-function dynamicProjectMeta(project: PublicLibraryProject): SeoMeta {
+export function dynamicProjectMeta(project: PublicLibraryProject): SeoMeta {
   return {
     title: `${project.title} | TES Projects`,
-    description: `${project.projectType} project context with selected public TES outputs.`,
+    description: publicProjectSummary(project),
     canonicalPath: `/projects/${project.slug}`,
   };
 }
@@ -152,10 +141,9 @@ export default function SeoHead() {
     }
     const slug = location.split("/").filter(Boolean).at(-1);
     let active = true;
-    void fetch(publicProjectLibraryUrl)
-      .then(response => (response.ok ? response.json() : null))
-      .then((payload: { projects?: PublicLibraryProject[] } | null) => {
-        const project = payload?.projects?.find(item => item.slug === slug);
+    void loadPublicProjectLibrary()
+      .then(library => {
+        const project = library.projects.find(item => item.slug === slug);
         if (active)
           setProjectMeta(project ? dynamicProjectMeta(project) : null);
       })

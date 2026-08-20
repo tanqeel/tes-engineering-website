@@ -11,11 +11,13 @@ import { useEffect, useMemo, useState } from "react";
 import BrandMark from "@/components/BrandMark";
 import LeadershipCard from "@/components/LeadershipCard";
 import ProjectCard from "@/components/ProjectCard";
+import ReviewQuote from "@/components/ReviewQuote";
 import SectionIntro from "@/components/SectionIntro";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import VideoModule from "@/components/VideoModule";
 import WorkflowRail from "@/components/WorkflowRail";
+import { approvedReviews } from "@/content/reviews";
 import {
   loadPublicProjectLibrary,
   type PublicLibraryProject,
@@ -48,12 +50,8 @@ const servicePillars = [
   },
 ];
 
-const review = {
-  quote:
-    "TES supported us on a 4,500-ton steel detailing and connection-design project where schedule and drawing quality were both critical. Their shop drawings were well detailed and production-focused, and the team was able to keep up with the project requirements.",
-  name: "Cole Armuth",
-  descriptor: "Cives Fabricator · USA",
-};
+const review =
+  approvedReviews.find(item => item.id === "review-03") ?? approvedReviews[0]!;
 
 const videoSrc = "/manus-storage/tes-model-to-deliverable-loop_a17a4300.mp4";
 const videoPoster =
@@ -391,17 +389,14 @@ export default function Home() {
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
-            <figure className="border-l-2 border-[var(--tes-orange)] pl-6 sm:pl-9">
-              <blockquote className="font-['Space_Grotesk'] text-2xl font-medium leading-[1.18] tracking-[-0.045em] sm:text-4xl">
-                “{review.quote}”
-              </blockquote>
-              <figcaption className="mt-8 text-sm font-semibold">
-                <span>{review.name}</span>
-                <span className="ml-3 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
-                  {review.descriptor.toUpperCase()}
-                </span>
-              </figcaption>
-            </figure>
+            <ReviewQuote
+              review={review}
+              className="border-l-2 border-[var(--tes-orange)] pl-6 sm:pl-9"
+              quoteClassName="font-['Space_Grotesk'] text-2xl font-medium leading-[1.18] tracking-[-0.045em] sm:text-4xl"
+              attributionClassName="mt-8 text-sm font-semibold"
+              metadataClassName="ml-3 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
+              includeLocation={false}
+            />
           </div>
         </section>
 

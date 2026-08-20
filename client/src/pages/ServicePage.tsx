@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useRoute } from "wouter";
 import { approvedReviews } from "@/content/reviews";
 import ProjectCard from "@/components/ProjectCard";
+import ReviewQuote from "@/components/ReviewQuote";
 import SectionIntro from "@/components/SectionIntro";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -338,18 +339,13 @@ export default function ServicePage() {
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              <blockquote className="border-l-2 border-[var(--tes-orange)] pl-6 font-['Space_Grotesk'] text-2xl font-medium leading-[1.26] tracking-[-0.04em] text-[var(--tes-paper)] sm:text-3xl">
-                “{review.quote}”
-                <footer className="mt-7 font-['DM_Sans'] text-sm font-semibold tracking-normal text-[var(--tes-ice)]">
-                  {review.name}{" "}
-                  <span className="ml-2 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
-                    {[review.descriptor, review.location]
-                      .filter(Boolean)
-                      .join(" · ")
-                      .toUpperCase()}
-                  </span>
-                </footer>
-              </blockquote>
+              <ReviewQuote
+                review={review}
+                className="border-l-2 border-[var(--tes-orange)] pl-6"
+                quoteClassName="font-['Space_Grotesk'] text-2xl font-medium leading-[1.26] tracking-[-0.04em] text-[var(--tes-paper)] sm:text-3xl"
+                attributionClassName="mt-7 font-['DM_Sans'] text-sm font-semibold tracking-normal text-[var(--tes-ice)]"
+                metadataClassName="ml-2 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
+              />
             </div>
           </section>
         )}

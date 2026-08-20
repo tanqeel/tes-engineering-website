@@ -1,3 +1,5 @@
+import React from "react";
+
 type LeadershipCardProps = {
   name: string;
   role: string;

@@ -58,15 +58,15 @@
 - [x] Run keyboard, reduced-motion, responsive, direct-route, and no-WebGL regression checks across the public site before final delivery.
 - [x] Run keyboard-only regression journeys across the homepage, project index, service page, case study, contact page, and mobile navigation drawer; record focus order and visible focus for primary controls.
 - [x] Run reduced-motion regression checks on core public routes and interactive areas, including navigation, evidence controls, viewer entry, and the quote form.
-- [ ] Audit the three supplied TES demo videos and prepare approved titles, captions, poster frames, accessibility treatment, and placement decisions.
-- [ ] Finalize a safe-publication decision, precise poster timestamp, public title/caption, and website placement for each of the three demo videos.
-- [ ] Prepare accessible video treatment for each approved video, including mute/default controls and either an approved caption track or a transcript fallback before publishing.
+- [x] Audit the three supplied TES demo videos and prepare approved titles, captions, poster frames, accessibility treatment, and placement decisions.
+- [x] Finalize a safe-publication decision, precise poster timestamp, public title/caption, and website placement for each of the three demo videos.
+- [x] Prepare accessible video treatment for each approved video, including mute/default controls and either an approved caption track or a transcript fallback before publishing.
 - [x] Ingest the official TES logo and approved Imran/Aqeel portraits as optimized managed public assets without altering identity or storing media in the app repository.
 - [x] Reconcile the approved 78-project public asset library, output galleries, and 13-model registry with the TES catalogue while preserving private-source boundaries.
 - [x] Replace evidence-first public copy with a company, services, projects, workflow, delivery, leadership, and enquiry narrative.
 - [x] Rebuild the global TES shell with the official logo and accessible commercial navigation for Services, Projects, Our Process, About TES, and Contact.
 - [x] Build the premium homepage vertical slice with project-led hero media, workflow rail, project outputs, client perspectives, leadership imagery, and layered enquiry CTA.
-- [ ] Build reusable project-output gallery, workflow rail, output stepper, testimonial, leadership, video, and section-intro primitives with tests.
+- [x] Build reusable project-output gallery, workflow rail, output stepper, testimonial, leadership, video, and section-intro primitives with tests.
 - [x] Expand the project field into flagship dossiers and a filterable representative portfolio with accessible list/search fallback.
 - [x] Expand services with deliverables, processes, confirmed software, relevant project outputs, approved reviews, and preselected quote CTAs.
 - [x] Add dedicated Our Process and About TES routes and recompose Contact around the secure quote form.
@@ -75,7 +75,7 @@
 - [x] Re-run cross-route responsive, keyboard, reduced-motion, direct-route, WebGL/no-WebGL, security, crawler, test-suite, and production-build validation after the redesign.
 - [ ] Create or verify private GitHub source-control handoff without raw archive content, private engineering files, or secrets.
 - [ ] Implement a complete 2D-to-3D-to-4D engineering visualization system, including structural assembly/disassembly and stepwise model construction where supported by approved assets.
-- [ ] Add advanced desktop-pointer micro-interactions with cursor-responsive visuals and engineering-specific type/color reactions while preserving touch and reduced-motion alternatives.
+- [x] Add advanced desktop-pointer micro-interactions with cursor-responsive visuals and engineering-specific type/color reactions while preserving touch and reduced-motion alternatives.
 - [x] Build a readable dynamic homepage project-media system that rotates multiple approved TES project visuals, video derivatives, and model states behind stable hero messaging.
 - [x] Build a project-system-wide before/after comparison experience using only verified, accurately labeled input/output or process pairs.
 - [x] Establish bidirectional service-to-project and project-to-service mapping using real approved archive evidence for every relevant public service and project.
@@ -86,7 +86,7 @@
 - [x] Define the 4D/sequence viewer as an extensible public capability with a safe static-step fallback rather than a one-off static concept.
 - [ ] Add Challenge, Solution, Process, Deliverables, and Result storytelling blocks only where the approved project record supports each statement.
 - [ ] Enforce AI-media labeling so representative visuals can support explanation but never appear as real TES projects, employees, clients, or results.
-- [ ] Preserve one unified project content system for project cards, portfolio listings, project dossiers, service links, comparisons, and SEO; do not create duplicate parallel content architectures.
+- [x] Preserve one unified project content system for project cards, portfolio listings, project dossiers, service links, comparisons, and SEO; do not create duplicate parallel content architectures.
 - [x] Curate the supplied Paul Mezzanine model screenshots, marking plans, PDF, and DWG into approved public derivatives without exposing the raw DWG or unredacted PDF.
 - [x] Add Paul Mezzanine as a flagship dossier with 2D/3D visual context, verified model/drawing comparison, service links, and only evidence-supported story stages.
 - [x] Add a verified comparison-pair registry per project and restrict the output comparator to those explicitly approved input/output or process pairs.
@@ -95,8 +95,11 @@
 - [x] Add explicit approved comparison-pair records for each project that supports comparison and render the approved pairs beyond Paul Mezzanine.
 - [x] Replace derived service-key rules with an explicit archive-evidence-backed service mapping table for all six published service routes.
 - [x] Verify bidirectional service/project links from the structured mapping, including Model Coordination and Fabrication-Ready Output.
-- [ ] Unify project data delivery across client pages, SEO metadata, crawler fallbacks, and server routes so one authoritative project system is used without parallel content tracks.
+- [x] Unify project data delivery across client pages, SEO metadata, crawler fallbacks, and server routes so one authoritative project system is used without parallel content tracks.
 - [x] Add clickable structured service links to project dossiers, including Model Coordination and Fabrication-Ready Output where mapped.
 - [x] Verify public project-to-service and service-to-project navigation across the structured mapping in browser or route tests.
 - [x] Exercise each structured service link from a mapped project dossier, verify each destination route, and confirm its return link to the originating project where mapped.
 - [x] Document the final production validation record, including the intentionally deferred analytics configuration and publication limitations.
+- [x] Clarify the muted representative workflow-video treatment for assistive technology without asserting unavailable audio content or project-specific evidence.
+- [x] Route all public server project procedures through the managed public registry and add contract coverage for the unified response shape.
+- [x] Extract a reusable selected-project-output gallery with safe empty state and component coverage.

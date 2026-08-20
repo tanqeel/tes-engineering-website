@@ -1,5 +1,6 @@
 import QuoteForm from "@/components/QuoteForm";
 import OutputComparator from "@/components/OutputComparator";
+import ProjectOutputGallery from "@/components/ProjectOutputGallery";
 import ProjectSequence from "@/components/ProjectSequence";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -7,13 +8,13 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Boxes,
-  ChevronRight,
   FileStack,
   Loader2,
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   loadPublicProjectLibrary,
+  publicProjectSummary,
   type PublicLibraryProject,
   type PublicProjectOutput,
 } from "@/lib/publicProjectLibrary";
@@ -61,7 +62,6 @@ export default function ProjectCaseStudy() {
   const [, params] = useRoute("/projects/:slug");
   const slug = params?.slug || "";
   const { project, loading, failed } = useProject(slug);
-  const [activeOutputIndex, setActiveOutputIndex] = useState(0);
   const visuals = useMemo(
     () => (project ? imageOutputs(project) : []),
     [project]
@@ -69,7 +69,7 @@ export default function ProjectCaseStudy() {
 
   if (loading) return <ProjectLoading />;
   if (!project || failed) return <ProjectUnavailable />;
-  const activeOutput = visuals[activeOutputIndex] || visuals[0];
+  const activeOutput = visuals[0];
   const posterSrc = activeOutput?.imageUrl || project.imageUrl;
   const posterAlt =
     activeOutput?.altText || `${project.title} selected project output`;
@@ -121,8 +121,7 @@ export default function ProjectCaseStudy() {
                   {project.title}
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-ice)]">
-                  {project.projectType} project context with selected public TES
-                  outputs.
+                  {publicProjectSummary(project)}
                 </p>
                 <dl className="mt-9 grid max-w-xl grid-cols-2 gap-px bg-[var(--tes-line)] sm:grid-cols-3">
                   <Metric label="MARKET" value={project.market} />
@@ -149,55 +148,7 @@ export default function ProjectCaseStudy() {
             </div>
           </div>
         </section>
-        <section className="container grid gap-8 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
-          <div className="overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-paper)] p-2 sm:p-3">
-            <div className="relative aspect-[1.45] bg-[var(--tes-paper)]">
-              {posterSrc ? (
-                <img
-                  className="size-full object-contain mix-blend-multiply"
-                  src={posterSrc}
-                  alt={posterAlt}
-                />
-              ) : (
-                <div className="tes-grid-surface size-full" />
-              )}
-            </div>
-          </div>
-          <div className="flex flex-col justify-center">
-            <p className="tes-eyebrow">Selected outputs</p>
-            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-paper)]">
-              {visuals.length > 1
-                ? "Move between project views."
-                : "Inspect this project output."}
-            </h2>
-            <p className="mt-5 text-sm leading-6 text-[var(--tes-ice)]">
-              Each visible item is a selected project output linked to its
-              service context. It is not a download or a replacement for
-              contractual engineering documentation.
-            </p>
-            <div className="mt-7 divide-y divide-[var(--tes-line)] border-y border-[var(--tes-line)]">
-              {visuals.map((output, index) => (
-                <button
-                  className={`flex w-full items-center justify-between gap-4 py-4 text-left transition-colors ${index === activeOutputIndex ? "text-[var(--tes-orange)]" : "text-[var(--tes-paper)] hover:text-[var(--tes-cyan)]"}`}
-                  type="button"
-                  onClick={() => setActiveOutputIndex(index)}
-                  key={output.id}
-                  aria-pressed={index === activeOutputIndex}
-                >
-                  <span>
-                    <span className="mr-3 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-ice)]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-['Space_Grotesk'] text-lg font-semibold tracking-[-0.04em]">
-                      {output.title}
-                    </span>
-                  </span>
-                  <ChevronRight className="size-4" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProjectOutputGallery projectTitle={project.title} outputs={visuals} />
         {comparable?.[0] && comparable[1] && (
           <OutputComparator
             left={comparable[0]}

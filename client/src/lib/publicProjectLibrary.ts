@@ -1,47 +1,18 @@
-export type PublicProjectOutput = {
-  id: string;
-  type: string;
-  title: string;
-  caption: string;
-  altText: string;
-  serviceTags: string[];
-  displayMode: "image" | "glb-viewer";
-  position: number;
-  imageUrl: string | null;
-  modelUrl: string | null;
-};
+import {
+  publicProjectLibraryPath,
+  type PublicProjectLibrary,
+} from "@shared/publicProjectRegistry";
 
-export type PublicLibraryProject = {
-  slug: string;
-  title: string;
-  tier: "flagship" | "representative";
-  market: string;
-  projectType: string;
-  services: string[];
-  serviceSlugs: string[];
-  publicationState: "published";
-  featuredRank: number | null;
-  imageUrl: string | null;
-  modelUrl: string | null;
-  outputs: PublicProjectOutput[];
-  comparisonPairs: Array<{
-    id: string;
-    leftOutputId: string;
-    rightOutputId: string;
-    relationship: string;
-  }>;
-};
+export {
+  findPublicProject,
+  publicProjectLibraryPath,
+  publicProjectSummary,
+  type PublicLibraryProject,
+  type PublicProjectLibrary,
+  type PublicProjectOutput,
+} from "@shared/publicProjectRegistry";
 
-export type PublicProjectLibrary = {
-  generatedAt: string;
-  projectCount: number;
-  flagshipCount: number;
-  modelCount: number;
-  projects: PublicLibraryProject[];
-};
-
-export const publicProjectLibraryUrl =
-  "/manus-storage/tes-public-project-library_5e6d38f0.json";
+export const publicProjectLibraryUrl = publicProjectLibraryPath;
 
 let cachedLibrary: Promise<PublicProjectLibrary> | null = null;
 

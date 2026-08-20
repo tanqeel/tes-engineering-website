@@ -1,9 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { metadataForPath } from "./SeoHead";
+import { dynamicProjectMeta, metadataForPath } from "./SeoHead";
 
 describe("TES route metadata", () => {
   it("returns indexable canonical metadata for known public routes and noindexes unknown routes", () => {
-    const known = metadataForPath("/projects/the-place-tukwila-main");
+    const known = dynamicProjectMeta({
+      slug: "the-place-tukwila-main",
+      title: "Tukwila Main Frame",
+      tier: "flagship",
+      market: "USA",
+      projectType: "Structural steel project",
+      services: [],
+      serviceSlugs: [],
+      publicationState: "published",
+      featuredRank: 1,
+      imageUrl: null,
+      modelUrl: null,
+      outputs: [],
+      comparisonPairs: [],
+    });
     const unknown = metadataForPath("/projects/not-a-published-project");
 
     expect(known.canonicalPath).toBe("/projects/the-place-tukwila-main");

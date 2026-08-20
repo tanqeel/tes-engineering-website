@@ -27,3 +27,19 @@ The third video is visually strong but carries a rotated source tag and non-TES 
 | `From Model to Deliverable` poster                 | `/manus-storage/tes-model-to-deliverable-poster_5665f15b.jpg` | Extracted at 00:02; shown before video playback or where media is unavailable.                           |
 
 The remaining two supplied videos are not being uploaded or shown in the public release until the TES team confirms their on-screen wording, audio, and use rights. This keeps their potential education/demo role available without presenting them as project proof.
+
+## Contact-sheet confirmation — 20 August 2026
+
+Local contact-sheet review reconfirmed the sampled visual treatment for videos one and two. Video one includes technical linework, steel-connection, member, quantity-table, and delivery-workflow motifs, with no named project identity found in the sampled frames. Video two includes TES-branded instructional workflow frames and descriptive process copy, but no sampled evidence that it depicts a specific completed TES commission.
+
+Both classifications remain intentionally conservative. Video one stays limited to the existing muted, short, representative workflow derivative. Video two remains withheld from the public build until TES approves copy, audio/transcript, and source-use rights.
+
+## Final public-use decisions
+
+| Supplied video | Publication decision | Approved public treatment | Poster / title | Accessible treatment |
+| --- | --- | --- | --- | --- |
+| `WhatsAppVideo2026-08-20at11.16.57PM.mp4` | **Approved only as its existing controlled derivative.** | Continue using the 18-second managed derivative as a representative workflow visual, never as a project case study, client result, or technical assurance claim. | Poster at `00:02`; **From Model to Deliverable**. | Muted, looping, play/pause-controlled visual with a visible representative-workflow caption and an assistive-technology description confirming that no audio is played or required. |
+| `WhatsAppVideo2026-08-20at11.20.56PM.mp4` | **Do not publish.** | No public upload, embed, poster, title card, or project association until TES gives written approval of source rights, on-screen wording, and any audio/caption treatment. | None. | Not rendered publicly. |
+| `WhatsAppVideo2026-08-20at11.21.28PM.mp4` | **Do not publish.** | No public upload, embed, poster, title card, or project association. Sampled frames include generic or possibly generated interface/erection visuals and specific status wording such as foundation approval, erection verification, and production completion that cannot be represented as TES evidence. | None. | Not rendered publicly. |
+
+The approved video one treatment deliberately exposes no audio control or audible program. If TES later elects to provide audio for it, a reviewed caption track or exact transcript must be approved and added before that change is published. Videos two and three remain available only as private source material awaiting the approvals listed above.

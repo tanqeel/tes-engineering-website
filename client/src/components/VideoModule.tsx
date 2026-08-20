@@ -1,5 +1,5 @@
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 
 export default function VideoModule({
   title,
@@ -13,6 +13,8 @@ export default function VideoModule({
   posterSrc: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const captionId = useId();
+  const descriptionId = useId();
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -59,12 +61,13 @@ export default function VideoModule({
         playsInline
         preload="metadata"
         poster={posterSrc}
-        aria-describedby="tes-video-caption"
+        aria-label="Muted representative TES workflow visual"
+        aria-describedby={`${captionId} ${descriptionId}`}
       >
         <source src={videoSrc} type="video/mp4" />
       </video>
       <div className="absolute inset-x-0 bottom-0 grid gap-3 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.98)] via-[oklch(0.125_0.018_247_/_0.76)] to-transparent p-5 pt-20 sm:grid-cols-[1fr_auto] sm:items-end sm:p-6 sm:pt-24">
-        <figcaption id="tes-video-caption">
+        <figcaption id={captionId}>
           <p className="text-[0.61rem] font-bold tracking-[0.13em] text-[var(--tes-orange)]">
             WORKFLOW VISUAL
           </p>
@@ -73,6 +76,11 @@ export default function VideoModule({
           </p>
           <p className="mt-2 max-w-xl text-sm leading-5 text-[var(--tes-ice)]">
             {caption}
+          </p>
+          <p className="sr-only" id={descriptionId}>
+            This is a muted, looping representative workflow visual. No audio is
+            played or required to understand the surrounding workflow
+            description.
           </p>
         </figcaption>
         <button

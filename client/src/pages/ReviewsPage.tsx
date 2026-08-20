@@ -1,5 +1,6 @@
 import { ArrowUpRight, Quote } from "lucide-react";
 import { approvedReviews } from "@/content/reviews";
+import ReviewQuote from "@/components/ReviewQuote";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -31,23 +32,14 @@ export default function ReviewsPage() {
                   className="size-6 text-[var(--tes-orange)]"
                   aria-hidden="true"
                 />
-                <blockquote className="mt-9 font-['Space_Grotesk'] text-xl font-medium leading-[1.3] tracking-[-0.035em] text-[var(--tes-paper)]">
-                  “{review.quote}”
-                </blockquote>
-                <div className="mt-8 border-t border-[var(--tes-line)] pt-5">
-                  <p className="font-semibold text-[var(--tes-paper)]">
-                    {review.name}
-                  </p>
-                  <p className="mt-1 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
-                    {[review.descriptor, review.location]
-                      .filter(Boolean)
-                      .join(" · ")
-                      .toUpperCase()}
-                  </p>
-                  <p className="mt-4 text-sm leading-6 text-[var(--tes-ice)]">
-                    {review.services.join(" · ")}
-                  </p>
-                </div>
+                <ReviewQuote
+                  review={review}
+                  quoteClassName="mt-9 font-['Space_Grotesk'] text-xl font-medium leading-[1.3] tracking-[-0.035em] text-[var(--tes-paper)]"
+                  attributionClassName="mt-8 border-t border-[var(--tes-line)] pt-5 font-semibold text-[var(--tes-paper)]"
+                  metadataClassName="mt-1 block text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
+                  servicesClassName="mt-4 text-sm font-normal leading-6 text-[var(--tes-ice)]"
+                  includeServices
+                />
               </article>
             ))}
           </div>

@@ -1,22 +1,12 @@
 import {
-  getPublishedProjectBySlug,
-  listProjectIndex,
-  listPublishedServices,
-} from "./catalogue";
+  publicProjectSummary,
+  type PublicLibraryProject,
+} from "@shared/publicProjectRegistry";
+import { listPublishedServices } from "./catalogue";
+import { loadPublicProjectRegistry } from "./publicProjectRegistry";
 
-const PUBLIC_PROJECT_LIBRARY_PATH =
-  "/manus-storage/tes-public-project-library_5e6d38f0.json";
 const DEFAULT_DESCRIPTION =
   "Structural steel design, 3D modelling and detailing, fabrication and shop drawings, and trade takeoff support from Top Engineering Solutions.";
-
-type RegistryProject = {
-  slug: string;
-  title: string;
-  market: string;
-  projectType: string;
-  services: string[];
-  outputs: Array<{ title: string; caption: string }>;
-};
 
 export type PublicFallback = {
   html: string;
@@ -26,31 +16,6 @@ export type PublicFallback = {
   status: 200 | 404;
   noindex?: boolean;
 };
-
-let cachedRegistry: {
-  origin: string;
-  expiresAt: number;
-  projects: RegistryProject[];
-} | null = null;
-
-async function loadRegistry(origin?: string) {
-  if (!origin) return null;
-  if (
-    cachedRegistry?.origin === origin &&
-    cachedRegistry.expiresAt > Date.now()
-  )
-    return cachedRegistry.projects;
-  try {
-    const response = await fetch(new URL(PUBLIC_PROJECT_LIBRARY_PATH, origin));
-    if (!response.ok) return null;
-    const payload = (await response.json()) as { projects?: RegistryProject[] };
-    const projects = Array.isArray(payload.projects) ? payload.projects : [];
-    cachedRegistry = { origin, expiresAt: Date.now() + 5 * 60_000, projects };
-    return projects;
-  } catch {
-    return null;
-  }
-}
 
 export function escapeHtml(value: string) {
   return value.replace(
@@ -81,7 +46,7 @@ function unavailable(path: string): PublicFallback {
   };
 }
 
-function registryList(projects: RegistryProject[]) {
+function registryList(projects: PublicLibraryProject[]) {
   return projects
     .map(
       project =>
@@ -94,7 +59,8 @@ export async function renderPublicFallback(
   path: string,
   origin?: string
 ): Promise<PublicFallback> {
-  const registry = await loadRegistry(origin);
+  const registry = await loadPublicProjectRegistry(origin);
+  const projects = registry?.projects || null;
   if (path === "/") {
     const services = await listPublishedServices();
     const serviceList = services
@@ -103,20 +69,7 @@ export async function renderPublicFallback(
           `<li><a href="/services/${encodeURIComponent(service.slug)}">${escapeHtml(service.name)}</a></li>`
       )
       .join("");
-    const projectList = registry
-      ? registryList(registry.slice(0, 9))
-      : registryList(
-          (await listProjectIndex())
-            .filter(project => project.publicationState === "published")
-            .map(project => ({
-              slug: project.slug,
-              title: project.title,
-              market: project.market,
-              projectType: project.projectType || "Structural steel project",
-              services: [],
-              outputs: [],
-            }))
-        );
+    const projectList = projects ? registryList(projects.slice(0, 9)) : "";
     return {
       html: pageShell(
         "Engineering built on precision.",
@@ -131,12 +84,12 @@ export async function renderPublicFallback(
   }
 
   if (path === "/projects") {
-    if (registry)
+    if (projects)
       return {
         html: pageShell(
           "Engineering work, made clear through selected outputs.",
           "Explore the controlled public TES project field.",
-          `<h2>Public projects</h2><ul>${registryList(registry)}</ul>`
+          `<h2>Public projects</h2><ul>${registryList(projects)}</ul>`
         ),
         title: "Projects | TES Engineering",
         description:
@@ -144,29 +97,7 @@ export async function renderPublicFallback(
         canonicalPath: path,
         status: 200,
       };
-    const projects = await listProjectIndex();
-    const published = projects
-      .filter(project => project.publicationState === "published")
-      .map(project => ({
-        slug: project.slug,
-        title: project.title,
-        market: project.market,
-        projectType: project.projectType || "Structural steel project",
-        services: [],
-        outputs: [],
-      }));
-    return {
-      html: pageShell(
-        "Engineering work, made clear through selected outputs.",
-        "Explore the controlled public TES project field.",
-        `<h2>Public projects</h2><ul>${registryList(published)}</ul>`
-      ),
-      title: "Projects | TES Engineering",
-      description:
-        "Explore controlled public project outputs from TES structural steel design, 3D modelling, detailing, fabrication drawings, and takeoff support.",
-      canonicalPath: path,
-      status: 200,
-    };
+    return unavailable(path);
   }
 
   if (path === "/contact")
@@ -271,12 +202,12 @@ export async function renderPublicFallback(
   const projectMatch = path.match(/^\/projects\/([^/]+)$/);
   if (projectMatch) {
     const slug = decodeURIComponent(projectMatch[1]);
-    const project = registry?.find(item => item.slug === slug);
+    const project = projects?.find(item => item.slug === slug);
     if (project) {
       const outputList = project.outputs
         .map(output => `<li>${escapeHtml(output.caption || output.title)}</li>`)
         .join("");
-      const summary = `${project.projectType} project context with selected public TES outputs.`;
+      const summary = publicProjectSummary(project);
       return {
         html: pageShell(
           project.title,
@@ -289,25 +220,7 @@ export async function renderPublicFallback(
         status: 200,
       };
     }
-    const legacyProject = await getPublishedProjectBySlug(slug);
-    if (!legacyProject) return unavailable(path);
-    const evidenceList = legacyProject.evidence
-      .map(
-        item =>
-          `<li>${escapeHtml(item.caption || "Reviewed public technical derivative")}</li>`
-      )
-      .join("");
-    return {
-      html: pageShell(
-        legacyProject.title,
-        legacyProject.evidenceSummary,
-        `<p>Market: ${escapeHtml(legacyProject.market)}</p><h2>Reviewed public evidence</h2><ul>${evidenceList}</ul><p>Original PDF, DWG, DXF, IFC, and source archive files are not exposed.</p>`
-      ),
-      title: `${legacyProject.title} | TES Projects`,
-      description: legacyProject.evidenceSummary,
-      canonicalPath: path,
-      status: 200,
-    };
+    return unavailable(path);
   }
   return unavailable(path);
 }

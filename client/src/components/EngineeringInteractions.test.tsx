@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import OutputComparator from "./OutputComparator";
 import ProjectSequence from "./ProjectSequence";
+import VideoModule from "./VideoModule";
 
 describe("engineering interaction primitives", () => {
   it("renders a labelled, keyboard-operable approved output comparator", () => {
@@ -59,5 +60,19 @@ describe("engineering interaction primitives", () => {
     expect(markup).toContain("STEP 01 / 03");
     expect(markup).toContain("Previous sequence step");
     expect(markup).toContain("Next sequence step");
+  });
+
+  it("explains that the representative workflow visual is muted and does not require audio", () => {
+    const markup = renderToStaticMarkup(
+      <VideoModule
+        title="From Model to Deliverable"
+        caption="A representative TES workflow visual."
+        videoSrc="/representative-workflow.mp4"
+        posterSrc="/representative-workflow.jpg"
+      />
+    );
+    expect(markup).toContain("Muted representative TES workflow visual");
+    expect(markup).toContain("No audio is played or required");
+    expect(markup).toContain('muted=""');
   });
 });

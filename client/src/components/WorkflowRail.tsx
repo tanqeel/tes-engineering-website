@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 const stages = [
