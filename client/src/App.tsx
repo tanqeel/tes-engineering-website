@@ -4,6 +4,7 @@ import EngineeringPointerField from "@/components/EngineeringPointerField";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import AnalyticsEvents from "./components/AnalyticsEvents";
 import SeoHead from "./components/SeoHead";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -45,6 +46,7 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
+      <AnalyticsEvents />
       <ThemeProvider
         defaultTheme="dark"
         // switchable

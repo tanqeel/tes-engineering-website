@@ -24,7 +24,7 @@
 - [x] Build and verify one evidence-led production vertical slice using real TES project material, controlled public derivatives, and a secure quote path.
 - [x] Expand the homepage, services, project index, case studies, capabilities, method, about, contact, legal, and accessibility content from approved evidence.
 - [x] Implement optimized interactive 2D comparisons and selected GLB/GLTF 3D viewers with accessible static and no-WebGL fallbacks.
-- [ ] Add metadata, sitemap, robots rules, structured data where verified, analytics boundaries, rate limits, security headers, and privacy-aware form handling.
+- [x] Add metadata, sitemap, robots rules, structured data where verified, analytics boundaries, rate limits, security headers, and privacy-aware form handling.
 - [x] Add Vitest coverage, browser journeys, responsive screenshots, keyboard/reduced-motion checks, type checks, formatting, and production-build validation.
 - [x] Save the completed production checkpoint and provide deployment handoff instructions without publishing automatically.
 - [x] Define the phase-three catalogue schema for services, projects, evidence assets, model references, and project-service relationships.
