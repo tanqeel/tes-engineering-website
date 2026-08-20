@@ -19,14 +19,14 @@ const navigation = [
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.78)] backdrop-blur-xl">
-      <div className="container flex min-h-18 items-center justify-between gap-5">
+    <header className="sticky top-0 z-40 border-b border-[oklch(0.18_0.02_246_/_0.14)] bg-[oklch(0.955_0.01_88_/_0.96)] text-[var(--tes-deep)] backdrop-blur-xl">
+      <div className="container flex min-h-24 items-center justify-between gap-5">
         <a
           className="group inline-flex items-center gap-3"
           href="/"
           aria-label="Top Engineering Solutions home"
         >
-          <BrandMark />
+          <BrandMark tone="dark" />
         </a>
 
         <nav
@@ -35,7 +35,7 @@ export default function SiteHeader() {
         >
           {navigation.map(item => (
             <a
-              className="text-xs font-semibold tracking-[0.08em] text-[var(--tes-ice)] transition-colors hover:text-[var(--tes-paper)]"
+              className="text-xs font-semibold tracking-[0.08em] text-[oklch(0.31_0.035_226)] transition-colors hover:text-[var(--tes-deep)]"
               href={item.href}
               key={item.href}
             >
@@ -55,7 +55,7 @@ export default function SiteHeader() {
         <Sheet>
           <SheetTrigger asChild>
             <button
-              className="grid size-10 place-items-center border border-[var(--tes-line)] text-[var(--tes-paper)] lg:hidden"
+              className="grid size-10 place-items-center border border-[oklch(0.18_0.02_246_/_0.2)] text-[var(--tes-deep)] lg:hidden"
               type="button"
             >
               <Menu className="size-5" aria-hidden="true" />
@@ -68,7 +68,7 @@ export default function SiteHeader() {
           >
             <SheetHeader className="border-b border-[var(--tes-line)] px-6 py-6">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <BrandMark />
+              <BrandMark tone="light" />
             </SheetHeader>
             <nav
               className="flex flex-col px-6 py-6"

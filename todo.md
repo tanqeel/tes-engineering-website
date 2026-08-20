@@ -105,3 +105,6 @@
 - [x] Extract a reusable selected-project-output gallery with safe empty state and component coverage.
 - [x] Carry optional evidence-gated story stages in the authoritative public project registry and test omission of unsupported stages.
 - [x] Add an authoritative public sequence-mode field and test static fallback versus future verified staged-4D project progression.
+- [x] Align the header TES logo-and-name lockup with the supplied approved visual reference while preserving official brand assets and accessibility.
+- [x] Eliminate raw-text flashes during initial and route loading through stable loading shells and production route rendering verification.
+- [x] Reconcile the supplied complete master directive against the implemented TES experience, retaining evidence-governance, privacy, and client-approval boundaries.

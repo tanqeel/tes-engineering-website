@@ -135,6 +135,36 @@ html {
   color: var(--tes-deep);
 }
 
+.tes-boot-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background:
+    linear-gradient(var(--tes-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tes-grid) 1px, transparent 1px),
+    var(--tes-deep);
+  background-size:
+    2rem 2rem,
+    2rem 2rem,
+    auto;
+}
+
+.tes-boot-mark {
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--tes-orange);
+  border-left-color: var(--tes-cyan);
+  border-radius: 999px;
+  animation: tes-boot-spin 700ms linear infinite;
+}
+
+@keyframes tes-boot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @layer components {
   .container {
     width: 100%;
@@ -403,5 +433,9 @@ html {
 
   .tes-pointer-field {
     display: none;
+  }
+
+  .tes-boot-mark {
+    animation: none;
   }
 }

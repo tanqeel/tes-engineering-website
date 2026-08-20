@@ -1,6 +1,9 @@
+import React from "react";
+
 type BrandMarkProps = {
   compact?: boolean;
   className?: string;
+  tone?: "light" | "dark";
 };
 
 export const tesLogoUrl = "/manus-storage/tes-official-logo_e04fe333.webp";
@@ -8,10 +11,15 @@ export const tesLogoUrl = "/manus-storage/tes-official-logo_e04fe333.webp";
 export default function BrandMark({
   compact = false,
   className = "",
+  tone = "dark",
 }: BrandMarkProps) {
+  const nameColor =
+    tone === "light" ? "text-[var(--tes-paper)]" : "text-[var(--tes-deep)]";
+  const descriptorColor =
+    tone === "light" ? "text-[var(--tes-ice)]" : "text-[oklch(0.33_0.035_226)]";
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-md bg-white p-1 shadow-[0_10px_28px_oklch(0.04_0.02_246_/_0.25)]">
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <span className="grid size-12 shrink-0 place-items-center overflow-hidden bg-transparent">
         <img
           className="size-full object-contain"
           src={tesLogoUrl}
@@ -20,12 +28,16 @@ export default function BrandMark({
         />
       </span>
       {!compact && (
-        <span className="leading-none">
-          <span className="block font-['Space_Grotesk'] text-[0.73rem] font-bold tracking-[0.14em] text-[var(--tes-paper)]">
-            TOP ENGINEERING
+        <span className="leading-[0.9]">
+          <span
+            className={`block font-['Space_Grotesk'] text-[1.5rem] font-bold tracking-[-0.065em] ${nameColor}`}
+          >
+            TES
           </span>
-          <span className="mt-1 block text-[0.6rem] font-bold tracking-[0.22em] text-[var(--tes-ice)]">
-            SOLUTIONS
+          <span
+            className={`mt-1.5 block whitespace-nowrap text-[0.54rem] font-bold tracking-[0.16em] ${descriptorColor}`}
+          >
+            TOP ENGINEERING SOLUTIONS
           </span>
         </span>
       )}

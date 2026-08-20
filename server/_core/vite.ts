@@ -6,6 +6,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 import { buildPublicHead, renderPublicFallback } from "../publicPrerender";
+import { isCrawlerRequest, publicAppShell } from "../publicHtml";
 import { publicOrigin } from "../seo";
 
 export async function setupVite(app: Express, server: Server) {
@@ -42,11 +43,14 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx?v=${nanoid()}"`
       );
       const fallback = await renderPublicFallback(pathname, publicOrigin(req));
+      const appHtml = isCrawlerRequest(req.get("user-agent"))
+        ? fallback.html
+        : publicAppShell();
       template = template.replace(
         "<!--app-head-->",
         buildPublicHead(fallback, publicOrigin(req))
       );
-      template = template.replace("<!--app-html-->", fallback.html);
+      template = template.replace("<!--app-html-->", appHtml);
       const page = await vite.transformIndexHtml(url, template);
       res
         .status(fallback.status)
@@ -81,12 +85,15 @@ export function serveStatic(app: Express) {
       );
       const pathname = new URL(req.originalUrl, "http://localhost").pathname;
       const fallback = await renderPublicFallback(pathname, publicOrigin(req));
+      const appHtml = isCrawlerRequest(req.get("user-agent"))
+        ? fallback.html
+        : publicAppShell();
       const page = template
         .replace(
           "<!--app-head-->",
           buildPublicHead(fallback, publicOrigin(req))
         )
-        .replace("<!--app-html-->", fallback.html);
+        .replace("<!--app-html-->", appHtml);
       res
         .status(fallback.status)
         .set({ "Content-Type": "text/html", "Cache-Control": "no-cache" })
