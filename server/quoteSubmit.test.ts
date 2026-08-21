@@ -4,10 +4,14 @@ import type { TrpcContext } from "./_core/context";
 const mocks = vi.hoisted(() => ({
   createQuoteRequest: vi.fn(),
   notifyOwner: vi.fn(),
+  deliverQuoteWithFormSubmit: vi.fn(),
 }));
 
 vi.mock("./quote", () => ({ createQuoteRequest: mocks.createQuoteRequest }));
 vi.mock("./_core/notification", () => ({ notifyOwner: mocks.notifyOwner }));
+vi.mock("./formSubmitDelivery", () => ({
+  deliverQuoteWithFormSubmit: mocks.deliverQuoteWithFormSubmit,
+}));
 
 import { appRouter } from "./routers";
 
@@ -36,10 +40,12 @@ describe("quote.submit message-only boundary", () => {
   it("accepts a valid message-only project enquiry", async () => {
     mocks.createQuoteRequest.mockResolvedValueOnce({ id: 11 });
     mocks.notifyOwner.mockResolvedValueOnce(true);
+    mocks.deliverQuoteWithFormSubmit.mockResolvedValueOnce("queued");
     const caller = appRouter.createCaller(createPublicContext());
 
     await expect(caller.quote.submit(validQuote)).resolves.toEqual({
       success: true,
+      emailDelivery: "queued",
     });
     expect(mocks.createQuoteRequest).toHaveBeenCalledWith(validQuote);
     expect(mocks.notifyOwner).toHaveBeenCalledWith(
@@ -48,26 +54,33 @@ describe("quote.submit message-only boundary", () => {
         content: expect.stringContaining("Ayesha Malik"),
       })
     );
+    expect(mocks.deliverQuoteWithFormSubmit).toHaveBeenCalledWith(validQuote);
   });
 
   it("keeps the public success response when the owner alert is unavailable", async () => {
     mocks.createQuoteRequest.mockResolvedValueOnce({ id: 12 });
     mocks.notifyOwner.mockResolvedValueOnce(false);
+    mocks.deliverQuoteWithFormSubmit.mockResolvedValueOnce("unavailable");
     const caller = appRouter.createCaller(createPublicContext());
 
     await expect(caller.quote.submit(validQuote)).resolves.toEqual({
       success: true,
+      emailDelivery: "unavailable",
     });
   });
 
   it("keeps the public success response when owner alert delivery throws", async () => {
     mocks.createQuoteRequest.mockResolvedValueOnce({ id: 13 });
     mocks.notifyOwner.mockRejectedValueOnce(new Error("notification offline"));
-    const warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    mocks.deliverQuoteWithFormSubmit.mockResolvedValueOnce("queued");
+    const warning = vi
+      .spyOn(console, "warn")
+      .mockImplementation(() => undefined);
     const caller = appRouter.createCaller(createPublicContext());
 
     await expect(caller.quote.submit(validQuote)).resolves.toEqual({
       success: true,
+      emailDelivery: "queued",
     });
 
     expect(warning).toHaveBeenCalledWith(

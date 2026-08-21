@@ -1,4 +1,5 @@
 import { TRPCError } from "@trpc/server";
+import { deliverQuoteWithFormSubmit } from "../formSubmitDelivery";
 import { createQuoteRequest } from "../quote";
 import { createQuoteRateLimiter } from "../quoteRateLimit";
 import { quoteInputSchema } from "../quoteSchema";
@@ -67,6 +68,7 @@ export const quoteRouter = router({
         console.warn("[Quote] Owner notification could not be sent:", error);
       }
 
-      return { success: true } as const;
+      const emailDelivery = await deliverQuoteWithFormSubmit(input);
+      return { success: true, emailDelivery } as const;
     }),
 });

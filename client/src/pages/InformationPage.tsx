@@ -14,8 +14,12 @@ const content = {
         "The enquiry form asks for contact details, project context, requested service, timing, and optional notes. It records consent at submission.",
       ],
       [
-        "Private supporting files",
-        "Optional supporting files are validated for file count, type, and size before private storage. They are not added to the public project library or exposed through public catalogue routes.",
+        "Free email delivery",
+        "After TES saves a valid enquiry, it requests an inbox notification through FormSubmit, a third-party form-to-email service. The first request sends the TES recipient a one-time activation email; delivery cannot begin until the recipient confirms it. Visitors can also choose a pre-filled WhatsApp or email handoff from their own device.",
+      ],
+      [
+        "Message-only public form",
+        "The public enquiry form does not accept document uploads or attachments. TES uses the submitted project message only to understand and respond to the stated enquiry, and it is not added to the public project library.",
       ],
       [
         "Public evidence boundary",

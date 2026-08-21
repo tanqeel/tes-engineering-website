@@ -43,6 +43,9 @@ function asOptional(value: string) {
 export default function QuoteForm() {
   const [success, setSuccess] = useState(false);
   const [handoff, setHandoff] = useState<EnquiryHandoffDetails | null>(null);
+  const [emailDelivery, setEmailDelivery] = useState<
+    "queued" | "unavailable" | null
+  >(null);
   const form = useForm<QuoteFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -57,14 +60,16 @@ export default function QuoteForm() {
     },
   });
   const submitQuote = trpc.quote.submit.useMutation({
-    onSuccess: () => {
+    onSuccess: result => {
       form.reset();
+      setEmailDelivery(result.emailDelivery);
       setSuccess(true);
     },
   });
 
   function onSubmit(values: QuoteFormValues) {
     setSuccess(false);
+    setEmailDelivery(null);
     const details = {
       name: values.name.trim(),
       company: asOptional(values.company),
@@ -167,9 +172,12 @@ export default function QuoteForm() {
               aria-hidden="true"
             />
             <span>
-              Your enquiry has been saved. To send the same message directly,
-              choose WhatsApp or email below. These options open your own app;
-              nothing is sent automatically.
+              Your enquiry has been saved.
+              {emailDelivery === "queued"
+                ? " TES has also requested a free email notification; the recipient must activate it from the first provider email before future inbox delivery begins."
+                : " The free email provider could not confirm delivery right now, so please use WhatsApp or email below as a direct follow-up."}{" "}
+              The options below open your own app; they do not send another
+              message automatically.
             </span>
           </p>
           <div className="mt-4 flex flex-wrap gap-2 pl-6">

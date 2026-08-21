@@ -134,6 +134,8 @@
 - [x] Add ESLint-based static-quality checks alongside the existing TypeScript, Prettier, Vitest, and production-build gates.
 - [x] Add Playwright end-to-end coverage for the homepage enquiry CTA, project navigation, and 3D viewer fallback journey.
 - [x] Add a scoped GSAP motion layer only where it improves existing engineering storytelling while retaining reduced-motion behavior.
-- [ ] Add transactional owner email notification support for validated public enquiries once the required provider configuration is supplied.
+- [x] Add transactional owner email notification support for validated public enquiries once the required provider configuration is supplied.
+- [x] Integrate a free email-delivery provider for validated public enquiries, including the provider’s one-time recipient activation step and privacy disclosure.
 - [x] Document external hosting, custom-domain, and backup/restore handoff responsibilities without replacing the active Manus deployment architecture.
 - [x] Add no-key visitor-controlled WhatsApp and email enquiry handoff after a saved message-only TES form submission.
+- [x] Correct obsolete privacy wording so it matches the public message-only enquiry contract.

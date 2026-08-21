@@ -6,17 +6,19 @@
 
 The public TES enquiry form validates and saves the message-only scope through the existing server contract. After a successful save, the visitor can choose either **Open WhatsApp** or **Open email**. Each action opens the visitor’s own application with the already-submitted enquiry pre-filled for the public TES contact recipient.
 
-This is intentionally **visitor-controlled**: it requires no API key, provider account, webhook, or paid service, and it does not silently transmit the visitor’s message beyond the form submission already accepted by TES.
+The direct WhatsApp and email handoffs remain **visitor-controlled**: they require no API key, provider account, webhook, or paid service, and they do not silently transmit a second copy from the visitor’s device.
+
+After the validated record is saved, the server also attempts a free FormSubmit email notification to TES. This delivery attempt is isolated from form persistence: a provider timeout or rejection never turns a saved enquiry into a failed submission. The first delivery request sends `topengineeringsolutions25@gamil.com` a one-time FormSubmit activation email. The TES inbox owner must open that message and confirm activation before subsequent email notifications can arrive. Until that is complete, the visitor-controlled WhatsApp and email options remain the appropriate direct follow-up paths.
 
 ## Automatic delivery boundary
 
-| Delivery option                 | Current status       | Requirement before activation                                                                                                                                                    |
-| ------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Form persistence                | Implemented          | None; the existing validated server path records the message.                                                                                                                    |
-| Pre-filled WhatsApp handoff     | Implemented          | Visitor must review and send in WhatsApp. A WhatsApp link cannot automatically send a message.                                                                                   |
-| Pre-filled email handoff        | Implemented          | Visitor must review and send in their mail application. A `mailto:` link cannot automatically send a message.                                                                    |
-| Automatic owner email           | Requires credentials | A free provider account is acceptable, but TES must provide a verified sender and server-only credential, such as a Gmail app password or free-tier transactional email API key. |
-| Automatic WhatsApp notification | Requires credentials | A WhatsApp Business/API provider account, verified business number, and server-side credential are required.                                                                     |
+| Delivery option                 | Current status       | Requirement before activation                                                                                                                                              |
+| ------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form persistence                | Implemented          | None; the existing validated server path records the message.                                                                                                              |
+| Pre-filled WhatsApp handoff     | Implemented          | Visitor must review and send in WhatsApp. A WhatsApp link cannot automatically send a message.                                                                             |
+| Pre-filled email handoff        | Implemented          | Visitor must review and send in their mail application. A `mailto:` link cannot automatically send a message.                                                              |
+| Automatic owner email           | Implemented          | Delivered through FormSubmit’s free form-to-email endpoint. The TES recipient must complete the provider’s one-time activation message after the first production enquiry. |
+| Automatic WhatsApp notification | Requires credentials | A WhatsApp Business/API provider account, verified business number, and server-side credential are required.                                                               |
 
 ## Hosting, domain, and backup handoff
 
