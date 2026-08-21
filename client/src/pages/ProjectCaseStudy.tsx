@@ -128,7 +128,13 @@ export default function ProjectCaseStudy() {
                   <Metric label="MARKET" value={project.market} />
                   <Metric
                     label="OUTPUTS"
-                    value={`${project.outputs.length} PUBLISHED`}
+                    value={
+                      project.outputs.length
+                        ? `${project.outputs.length} PUBLISHED`
+                        : model
+                          ? "MODEL ONLY"
+                          : "PENDING"
+                    }
                   />
                   <Metric
                     label="MODEL"
@@ -149,7 +155,12 @@ export default function ProjectCaseStudy() {
             </div>
           </div>
         </section>
-        <ProjectOutputGallery projectTitle={project.title} outputs={visuals} />
+        {visuals.length > 0 && (
+          <ProjectOutputGallery
+            projectTitle={project.title}
+            outputs={visuals}
+          />
+        )}
         {comparable?.[0] && comparable[1] && (
           <OutputComparator
             left={comparable[0]}
@@ -201,14 +212,22 @@ export default function ProjectCaseStudy() {
               </h2>
               <p className="mt-5 text-sm leading-6 text-[var(--tes-ice)]">
                 {model
-                  ? "Load the optimized derivative when you choose to inspect it. The model experience keeps static output alternatives available."
+                  ? posterSrc
+                    ? "Load the optimized derivative when you choose to inspect it. The model experience keeps static output alternatives available."
+                    : "Load the optimized derivative when you choose to inspect it. This model-only dossier does not publish a separate drawing output."
                   : "The approved public project record currently provides static selected outputs only. A model view is added only after separate geometry, metadata, and performance review."}
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               {model ? (
                 <Suspense
-                  fallback={<StaticOutput src={posterSrc} alt={posterAlt} />}
+                  fallback={
+                    posterSrc ? (
+                      <StaticOutput src={posterSrc} alt={posterAlt} />
+                    ) : (
+                      <ModelFallback />
+                    )
+                  }
                 >
                   <StructuralModelViewer
                     model={model}
@@ -296,6 +315,22 @@ function StaticOutput({
       <p className="p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-ice)]">
         STATIC PROJECT OUTPUT
       </p>
+    </div>
+  );
+}
+
+function ModelFallback() {
+  return (
+    <div className="tes-tech-card grid aspect-[1.45] place-items-center p-6 text-center">
+      <div>
+        <Boxes
+          className="mx-auto size-7 text-[var(--tes-orange)]"
+          aria-hidden="true"
+        />
+        <p className="mt-4 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-ice)]">
+          INTERACTIVE MODEL AVAILABLE
+        </p>
+      </div>
     </div>
   );
 }

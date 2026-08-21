@@ -80,6 +80,10 @@
 - [x] Build a project-system-wide before/after comparison experience using only verified, accurately labeled input/output or process pairs.
 - [x] Establish bidirectional service-to-project and project-to-service mapping using real approved archive evidence for every relevant public service and project.
 - [ ] Extend public presentation intelligence beyond the current 78 prepared records by evaluating the full approved archive for safe, relevant supporting material without publishing unprepared source files.
+- [x] Reconcile the approved Drive ZIP source pool with the managed public asset library, then prepare further safe project, model, and visualization derivatives from available approved materials.
+- [ ] Complete a documented archive-wide review beyond the prepared candidate ZIPs, recording either additional safe derivative selections or the evidence-based reason for retaining the 83-record public boundary.
+- [ ] Individually inspect the remaining metadata-selected archive candidates before expanding beyond the current 83-record public boundary.
+- [x] Add archive-wide discovery controls and coverage cues that let visitors explore the full 78-record approved public library without exposing unprepared source material.
 - [x] Enforce a public identity rule that permits approved company/organization names but hides individual/private client names on project pages and metadata.
 - [x] Build a standalone approved-client review experience separate from project identity and do not fabricate reviews, ratings, or testimonials.
 - [x] Retain and extend interactive model controls for rotate/orbit, drag, pan, zoom, fullscreen, touch, loading, error, and static fallback states.

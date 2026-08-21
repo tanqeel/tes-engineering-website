@@ -29,6 +29,22 @@ export function loadPublicProjectLibrary() {
   return cachedLibrary;
 }
 
+export function summarizePublicProjectLibrary(
+  projects: PublicProjectLibrary["projects"]
+) {
+  return {
+    markets: Array.from(
+      new Set(projects.map(project => project.market))
+    ).sort(),
+    modelReadyCount: projects.filter(project => Boolean(project.modelUrl))
+      .length,
+    projectTypes: Array.from(
+      new Set(projects.map(project => project.projectType))
+    ).sort(),
+    projectCount: projects.length,
+  };
+}
+
 export function projectOutputLabel(type: string) {
   const labels: Record<string, string> = {
     "project-result-preview": "Selected project output",

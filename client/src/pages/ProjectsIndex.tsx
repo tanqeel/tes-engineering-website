@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
   loadPublicProjectLibrary,
+  summarizePublicProjectLibrary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
 
@@ -29,7 +30,12 @@ export default function ProjectsIndex() {
   const [query, setQuery] = useState("");
   const [market, setMarket] = useState("all");
   const [service, setService] = useState("all");
+  const [modelOnly, setModelOnly] = useState(false);
   const [representativeLimit, setRepresentativeLimit] = useState(12);
+  const archiveCoverage = useMemo(
+    () => summarizePublicProjectLibrary(projects),
+    [projects]
+  );
   const markets = useMemo(
     () => Array.from(new Set(projects.map(project => project.market))).sort(),
     [projects]
@@ -47,10 +53,11 @@ export default function ProjectsIndex() {
         return (
           (market === "all" || project.market === market) &&
           (service === "all" || project.services.includes(service)) &&
+          (!modelOnly || Boolean(project.modelUrl)) &&
           (!query.trim() || haystack.includes(query.trim().toLowerCase()))
         );
       }),
-    [projects, market, query, service]
+    [projects, market, modelOnly, query, service]
   );
   const featured = filtered.filter(project => project.tier === "flagship");
   const representative = filtered.filter(
@@ -58,7 +65,10 @@ export default function ProjectsIndex() {
   );
   const visibleRepresentative = representative.slice(0, representativeLimit);
 
-  useEffect(() => setRepresentativeLimit(12), [query, market, service]);
+  useEffect(
+    () => setRepresentativeLimit(12),
+    [query, market, modelOnly, service]
+  );
 
   return (
     <div className="tes-site">
@@ -73,12 +83,47 @@ export default function ProjectsIndex() {
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-ice)]">
-              Explore an expanding public view of TES projects. Every entry
-              comes from the same controlled project system used by services,
-              project dossiers, technical outputs, and search content.
+              Explore the complete current approved public library of TES
+              projects. Every entry comes from the same controlled project
+              system used by services, project dossiers, technical outputs, and
+              search content.
             </p>
           </div>
         </section>
+        {!loading && !error && projects.length > 0 && (
+          <section className="border-b border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)]">
+            <div className="container grid gap-5 py-6 lg:grid-cols-[auto_1fr] lg:items-center">
+              <div className="border-l-2 border-[var(--tes-orange)] pl-4">
+                <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
+                  APPROVED PUBLIC LIBRARY
+                </p>
+                <p className="mt-1 font-['Space_Grotesk'] text-3xl font-semibold text-[var(--tes-paper)]">
+                  {archiveCoverage.projectCount} records
+                </p>
+              </div>
+              <div>
+                <p className="max-w-3xl text-sm leading-6 text-[var(--tes-ice)]">
+                  The full current public project field spans{" "}
+                  {archiveCoverage.markets.length} markets,{" "}
+                  {archiveCoverage.projectTypes.length} evidence-backed project
+                  types, and {archiveCoverage.modelReadyCount} managed
+                  interactive models. Filters narrow the approved library; they
+                  never reveal archive-source files.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {archiveCoverage.markets.map(item => (
+                    <span
+                      className="border border-[var(--tes-line)] px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
+                      key={item}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
         <section className="container py-12 lg:py-16">
           <div className="grid gap-4 border border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)] p-4 lg:grid-cols-[1fr_0.45fr_0.55fr_auto] lg:items-center">
             <label className="flex min-h-11 items-center gap-3 border border-[var(--tes-line)] bg-[var(--tes-deep)] px-3">
@@ -128,6 +173,23 @@ export default function ProjectsIndex() {
               <Filter className="size-4" aria-hidden="true" /> {filtered.length}{" "}
               PROJECTS
             </div>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button
+              className={`border px-4 py-2 text-[0.62rem] font-bold tracking-[0.12em] transition-colors ${
+                modelOnly
+                  ? "border-[var(--tes-orange)] bg-[var(--tes-orange)] text-[var(--tes-deep)]"
+                  : "border-[var(--tes-line)] text-[var(--tes-ice)] hover:border-[var(--tes-cyan)] hover:text-[var(--tes-paper)]"
+              }`}
+              type="button"
+              aria-pressed={modelOnly}
+              onClick={() => setModelOnly(value => !value)}
+            >
+              INTERACTIVE MODELS · {archiveCoverage.modelReadyCount}
+            </button>
+            <p className="text-xs text-[var(--tes-ice)]">
+              Shows only projects with a controlled web-ready model derivative.
+            </p>
           </div>
         </section>
         <section className="container pb-16 lg:pb-24">

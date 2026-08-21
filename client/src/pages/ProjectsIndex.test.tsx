@@ -2,7 +2,10 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import ProjectCard from "@/components/ProjectCard";
-import type { PublicLibraryProject } from "@/lib/publicProjectLibrary";
+import {
+  summarizePublicProjectLibrary,
+  type PublicLibraryProject,
+} from "@/lib/publicProjectLibrary";
 
 const publishedProject: PublicLibraryProject = {
   slug: "the-place-tukwila",
@@ -34,5 +37,24 @@ describe("project index presentation states", () => {
     expect(publishedMarkup).not.toContain("archiveRoot");
     expect(publishedMarkup).not.toContain(".dwg");
     expect(publishedMarkup).not.toContain(".ifc");
+  });
+
+  it("summarizes only approved public fields for archive-wide discovery cues", () => {
+    const summary = summarizePublicProjectLibrary([
+      publishedProject,
+      {
+        ...publishedProject,
+        slug: "second",
+        market: "Australia",
+        projectType: "Mezzanine",
+      },
+    ]);
+
+    expect(summary).toEqual({
+      markets: ["Australia", "USA"],
+      modelReadyCount: 0,
+      projectCount: 2,
+      projectTypes: ["Canopy / secondary steel", "Mezzanine"],
+    });
   });
 });
