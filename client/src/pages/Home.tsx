@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import BrandMark from "@/components/BrandMark";
+import EngineeringFieldLedger from "@/components/EngineeringFieldLedger";
 import LeadershipCard from "@/components/LeadershipCard";
 import ProjectCard from "@/components/ProjectCard";
 import ReviewQuote from "@/components/ReviewQuote";
@@ -22,6 +23,7 @@ import {
   loadPublicProjectLibrary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
+import { heroMedia, videoPoster, videoSrc } from "@/content/heroMedia";
 
 const servicePillars = [
   {
@@ -64,43 +66,6 @@ const servicePillars = [
 
 const review =
   approvedReviews.find(item => item.id === "review-03") ?? approvedReviews[0]!;
-
-const videoSrc = "/manus-storage/tes-model-to-deliverable-loop_a17a4300.mp4";
-const videoPoster =
-  "/manus-storage/tes-model-to-deliverable-poster_5665f15b.jpg";
-
-const heroMedia = [
-  {
-    id: "workflow-visual",
-    type: "video" as const,
-    title: "From Model to Deliverable",
-    detail:
-      "A connected view of the TES workflow from model context to deliverable.",
-    src: videoSrc,
-    poster: videoPoster,
-  },
-  {
-    id: "paul-mezzanine-overview",
-    type: "image" as const,
-    title: "Paul Mezzanine Structural Model",
-    detail: "3D modeling and detailing context",
-    src: "/manus-storage/paul-mezzanine-model-overview_13e4d41a.webp",
-  },
-  {
-    id: "tukwila-structural-frame",
-    type: "image" as const,
-    title: "Tukwila Structural Frame",
-    detail: "Structural detailing and shop-drawing context",
-    src: "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
-  },
-  {
-    id: "paul-mezzanine-detail",
-    type: "image" as const,
-    title: "Paul Mezzanine Framing Detail",
-    detail: "Model, member, and connection context",
-    src: "/manus-storage/paul-mezzanine-model-detail_d25f15d4.webp",
-  },
-];
 
 function usePublicProjects() {
   const [projects, setProjects] = useState<PublicLibraryProject[]>([]);
@@ -176,7 +141,10 @@ export default function Home() {
               <div className="mb-8">
                 <BrandMark compact tone="light" />
               </div>
-              <p className="tes-eyebrow">Structural steel engineering</p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <p className="tes-eyebrow">Structural steel engineering</p>
+                <span className="tes-hero-coordinate">TES / INTL / 2026</span>
+              </div>
               <h1 className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-paper)]">
                 Engineering built on precision.
               </h1>
@@ -202,32 +170,11 @@ export default function Home() {
                 <span>DELIVERY</span>
               </div>
             </div>
-            <div className="self-end border border-[var(--tes-line)] bg-[oklch(0.11_0.018_247_/_0.72)] p-5 backdrop-blur-md sm:p-6">
-              <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-                PROJECT MEDIA / {String(heroIndex + 1).padStart(2, "0")}
-              </p>
-              <h2 className="mt-5 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
-                {activeHeroMedia.title}
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">
-                {activeHeroMedia.detail}
-              </p>
-              <div
-                className="mt-7 flex gap-2"
-                aria-label="Choose hero project media"
-              >
-                {heroMedia.map((media, index) => (
-                  <button
-                    key={media.id}
-                    type="button"
-                    onClick={() => setHeroIndex(index)}
-                    className={`h-1.5 flex-1 transition-colors ${index === heroIndex ? "bg-[var(--tes-orange)]" : "bg-[var(--tes-line)] hover:bg-[var(--tes-ice)]"}`}
-                    aria-label={`Show ${media.title}`}
-                    aria-pressed={index === heroIndex}
-                  />
-                ))}
-              </div>
-            </div>
+            <EngineeringFieldLedger
+              media={heroMedia}
+              activeIndex={heroIndex}
+              onSelect={setHeroIndex}
+            />
           </div>
         </section>
 
@@ -487,6 +434,11 @@ export default function Home() {
                 timeline. Supporting files remain private within the secure
                 enquiry process.
               </p>
+              <div className="tes-handoff-list mt-8" aria-label="Enquiry preparation guide">
+                <span>01 / SERVICE ROUTE</span>
+                <span>02 / PROJECT INPUTS</span>
+                <span>03 / DELIVERY TIMING</span>
+              </div>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
               Request a quote{" "}
