@@ -18,7 +18,10 @@ export default function EngineeringFieldLedger({
   if (!activeMedia) return null;
 
   return (
-    <aside className="tes-field-ledger self-end" aria-label="TES engineering field ledger">
+    <aside
+      className="tes-field-ledger self-end"
+      aria-label="TES engineering field ledger"
+    >
       <div className="tes-field-ledger__head">
         <div>
           <p className="tes-field-ledger__kicker">FIELD SHEET / 001</p>
@@ -26,17 +29,26 @@ export default function EngineeringFieldLedger({
             Live project context
           </h2>
         </div>
-        <Crosshair className="size-5 text-[var(--tes-orange)]" aria-hidden="true" />
+        <Crosshair
+          className="size-5 text-[var(--tes-orange)]"
+          aria-hidden="true"
+        />
       </div>
 
       <dl className="tes-field-ledger__facts">
         <div>
-          <dt><ScanLine className="size-3.5" aria-hidden="true" /> DISCIPLINE</dt>
+          <dt>
+            <ScanLine className="size-3.5" aria-hidden="true" /> DISCIPLINE
+          </dt>
           <dd>STRUCTURAL STEEL</dd>
         </div>
         <div>
-          <dt><Ruler className="size-3.5" aria-hidden="true" /> VIEW MODE</dt>
-          <dd>{activeMedia.type === "video" ? "WORKFLOW STUDY" : "PROJECT OUTPUT"}</dd>
+          <dt>
+            <Ruler className="size-3.5" aria-hidden="true" /> VIEW MODE
+          </dt>
+          <dd>
+            {activeMedia.type === "video" ? "WORKFLOW STUDY" : "PROJECT OUTPUT"}
+          </dd>
         </div>
       </dl>
 
@@ -52,7 +64,10 @@ export default function EngineeringFieldLedger({
         </p>
       </div>
 
-      <div className="mt-5 grid grid-cols-4 gap-2 p-5 pt-0" aria-label="Choose hero project media">
+      <div
+        className="mt-5 grid grid-cols-4 gap-2 p-5 pt-0"
+        aria-label="Choose hero project media"
+      >
         {media.map((item, index) => (
           <button
             key={item.id}

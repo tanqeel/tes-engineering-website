@@ -1,6 +1,18 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { trpc } from "@/lib/trpc";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import {
+  emailHandoffHref,
+  type EnquiryHandoffDetails,
+  whatsappHandoffHref,
+} from "@/lib/enquiryHandoff";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MessageCircle,
+  Send,
+} from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -30,6 +42,7 @@ function asOptional(value: string) {
 
 export default function QuoteForm() {
   const [success, setSuccess] = useState(false);
+  const [handoff, setHandoff] = useState<EnquiryHandoffDetails | null>(null);
   const form = useForm<QuoteFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -52,7 +65,7 @@ export default function QuoteForm() {
 
   function onSubmit(values: QuoteFormValues) {
     setSuccess(false);
-    submitQuote.mutate({
+    const details = {
       name: values.name.trim(),
       company: asOptional(values.company),
       email: values.email.trim(),
@@ -60,9 +73,11 @@ export default function QuoteForm() {
       projectType: values.projectType.trim(),
       service: values.service.trim(),
       projectScope: values.projectScope.trim(),
-      privacyPolicyVersion: "2026-08",
-      consentToPrivacy: true,
-    });
+      privacyPolicyVersion: "2026-08" as const,
+      consentToPrivacy: true as const,
+    };
+    setHandoff(details);
+    submitQuote.mutate(details);
   }
 
   return (
@@ -144,15 +159,38 @@ export default function QuoteForm() {
         </p>
       )}
 
-      {success && (
-        <p className="flex items-center gap-2 border border-[var(--tes-cyan)] bg-[oklch(0.3_0.05_205_/_0.25)] p-3 text-sm text-[var(--tes-paper)]">
-          <CheckCircle2
-            className="size-4 text-[var(--tes-cyan)]"
-            aria-hidden="true"
-          />
-          Enquiry received. TES will respond using the contact details you
-          provided.
-        </p>
+      {success && handoff && (
+        <div className="border border-[var(--tes-cyan)] bg-[oklch(0.3_0.05_205_/_0.25)] p-4 text-sm text-[var(--tes-paper)]">
+          <p className="flex items-start gap-2">
+            <CheckCircle2
+              className="mt-0.5 size-4 shrink-0 text-[var(--tes-cyan)]"
+              aria-hidden="true"
+            />
+            <span>
+              Your enquiry has been saved. To send the same message directly,
+              choose WhatsApp or email below. These options open your own app;
+              nothing is sent automatically.
+            </span>
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2 pl-6">
+            <a
+              className="tes-button-primary !px-3 !py-2 !text-[0.67rem]"
+              href={whatsappHandoffHref(handoff)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle className="size-3.5" aria-hidden="true" />
+              Open WhatsApp
+            </a>
+            <a
+              className="tes-button-secondary !px-3 !py-2 !text-[0.67rem]"
+              href={emailHandoffHref(handoff)}
+            >
+              <Mail className="size-3.5" aria-hidden="true" />
+              Open email
+            </a>
+          </div>
+        </div>
       )}
       {submitQuote.error && (
         <p className="flex items-center gap-2 border border-[var(--tes-orange)] bg-[oklch(0.32_0.06_45_/_0.2)] p-3 text-sm text-[var(--tes-paper)]">
