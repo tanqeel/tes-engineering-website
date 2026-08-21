@@ -1,57 +1,60 @@
 import { ChevronLeft, ChevronRight, Layers3 } from "lucide-react";
 import React, { useState } from "react";
 
+export type StructuralSequenceSource = "illustrative" | "verified-staged-4d";
+
 const stages = [
   {
     id: "2d-context",
     number: "01",
     title: "2D context",
     description:
-      "A generic drafting baseline illustrates how spatial and technical context can be reviewed.",
-    imageUrl: "/manus-storage/ai-assembly-stage-01-2d_19ac6b40.png",
-    altText:
-      "AI-assisted illustrative 2D linework for a generic steel-frame concept.",
+      "A drafting baseline establishes the spatial and technical context for the sequence.",
+    imageUrl:
+      "/manus-storage/tes-structural-sequence-01-2d-context_ea91e051.png",
+    altText: "Illustrative 2D linework for a structural steel frame concept.",
   },
   {
     id: "coordination",
     number: "02",
     title: "Coordinate",
     description:
-      "Selected members transition from drafting linework into an abstract model-coordination view.",
-    imageUrl: "/manus-storage/ai-assembly-stage-02-coordination_a42b7ede.png",
+      "Selected members transition from drafting linework into a model-coordination view.",
+    imageUrl:
+      "/manus-storage/tes-structural-sequence-02-model-coordination_068e9e14.png",
     altText:
-      "AI-assisted illustrative generic steel-frame linework transitioning into coordinated 3D members.",
+      "Illustrative steel-frame linework transitioning into coordinated 3D members.",
   },
   {
     id: "model-context",
     number: "03",
     title: "Model context",
     description:
-      "A fuller generic frame visualizes relationships that can be considered in a model-led review.",
-    imageUrl: "/manus-storage/ai-assembly-stage-03-model_2786b27e.png",
-    altText:
-      "AI-assisted illustrative coordinated generic steel-frame model context with bracing.",
+      "A fuller structural frame visualizes relationships considered in a model-led review.",
+    imageUrl:
+      "/manus-storage/tes-structural-sequence-03-structural-frame_6464869a.png",
+    altText: "Illustrative coordinated structural steel frame with bracing.",
   },
   {
     id: "detail-context",
     number: "04",
     title: "Detail context",
     description:
-      "A generic connection view explains how a detail-level output can relate to the wider frame.",
-    imageUrl: "/manus-storage/ai-assembly-stage-04-detail_b8c67e14.png",
-    altText:
-      "AI-assisted illustrative generic beam-to-column connection and brace detail context.",
+      "A connection view explains how a detail-level output can relate to the wider frame.",
+    imageUrl:
+      "/manus-storage/tes-structural-sequence-04-detail-context_603a3006.png",
+    altText: "Illustrative beam-to-column connection and brace detail context.",
   },
 ] as const;
 
-export default function AIAssemblyExplainer() {
+export default function IllustrativeStructuralSequence() {
   const [activeStage, setActiveStage] = useState(0);
   const stage = stages[activeStage];
 
   return (
     <section
       className="mt-10 overflow-hidden border border-[oklch(0.25_0.025_246_/_0.16)] bg-[oklch(0.205_0.024_246)] text-[var(--tes-paper)]"
-      aria-label="AI-assisted illustrative engineering sequence"
+      aria-label="Illustrative structural sequence"
     >
       <figure>
         <div className="relative aspect-[16/7] min-h-72 overflow-hidden">
@@ -62,11 +65,11 @@ export default function AIAssemblyExplainer() {
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.62)] to-transparent p-6 sm:p-8">
             <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-              AI-ASSISTED ILLUSTRATIVE VISUAL
+              ILLUSTRATIVE STRUCTURAL SEQUENCE
             </p>
             <figcaption className="mt-3 max-w-2xl text-sm leading-6 text-[var(--tes-ice)]">
-              A generic four-step explainer for drafting, coordinated model, and
-              detail context. It is not a TES project, construction schedule,
+              A four-step explanation of drafting, coordinated model, and detail
+              context. It is not a project-specific construction programme,
               erection order, or verified client result.
             </figcaption>
           </div>
@@ -75,7 +78,7 @@ export default function AIAssemblyExplainer() {
       <div className="grid gap-5 border-t border-[var(--tes-line)] p-5 sm:grid-cols-[1fr_auto] sm:items-end">
         <div>
           <div className="flex items-center gap-2 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
-            <Layers3 className="size-4" aria-hidden="true" /> ILLUSTRATIVE STAGE{" "}
+            <Layers3 className="size-4" aria-hidden="true" /> PROCESS STAGE{" "}
             {stage.number} / {String(stages.length).padStart(2, "0")}
           </div>
           <h3 className="mt-3 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
@@ -91,7 +94,7 @@ export default function AIAssemblyExplainer() {
             type="button"
             onClick={() => setActiveStage(index => Math.max(0, index - 1))}
             disabled={activeStage === 0}
-            aria-label="Previous illustrative stage"
+            aria-label="Previous process stage"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
@@ -102,7 +105,7 @@ export default function AIAssemblyExplainer() {
               setActiveStage(index => Math.min(stages.length - 1, index + 1))
             }
             disabled={activeStage === stages.length - 1}
-            aria-label="Next illustrative stage"
+            aria-label="Next process stage"
           >
             <ChevronRight className="size-4" aria-hidden="true" />
           </button>
