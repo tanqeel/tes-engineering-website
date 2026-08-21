@@ -125,3 +125,4 @@
 - [x] Replace the public document-upload quote flow with a message-only enquiry form and matching validated server contract.
 - [x] Complete a route-by-route professional visual, privacy, loading, accessibility, video, and responsive quality audit.
 - [x] Audit all supplied engineering, construction, data-center, and interactive reference sites, then map original applicable design and interaction patterns to the TES refinement plan.
+- [x] Replace the pasted-looking TES logo treatment with a transparent, integrated brand lockup aligned to the approved prototype’s visual quality.

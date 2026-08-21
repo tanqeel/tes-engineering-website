@@ -6,7 +6,38 @@ type BrandMarkProps = {
   tone?: "light" | "dark";
 };
 
-export const tesLogoUrl = "/manus-storage/tes-logo-transparent-v2_2381ed84.png";
+function TESMonogram({ tone }: { tone: "light" | "dark" }) {
+  const wordColor = tone === "light" ? "#F3F0E7" : "#0B1E29";
+  return (
+    <svg
+      className="block h-auto w-full overflow-visible"
+      viewBox="0 0 96 54"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g stroke="#317D9B" strokeWidth="2.3" strokeLinecap="square">
+        <path d="M5 43V24l12-9 12 9v19" />
+        <path d="M17 15V5m-5 10V9m10 6V9" />
+        <path d="M9 43V29h16v14" />
+        <path d="M13 29v-7h8v7" />
+        <path d="M5 43h27" />
+        <path d="M30 17h8v26h-8" />
+      </g>
+      <text
+        x="42"
+        y="40"
+        fill={wordColor}
+        fontFamily="Arial, sans-serif"
+        fontSize="25"
+        fontWeight="800"
+        letterSpacing="-1.6"
+      >
+        TES
+      </text>
+    </svg>
+  );
+}
 
 export default function BrandMark({
   compact = false,
@@ -17,25 +48,23 @@ export default function BrandMark({
     tone === "light" ? "text-[var(--tes-paper)]" : "text-[var(--tes-deep)]";
   const descriptorColor =
     tone === "light" ? "text-[var(--tes-ice)]" : "text-[oklch(0.33_0.035_226)]";
+
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="grid size-12 shrink-0 place-items-center overflow-hidden bg-transparent">
-        <img
-          className="size-full object-contain"
-          src={tesLogoUrl}
-          alt=""
-          aria-hidden="true"
-        />
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <span
+        className={compact ? "w-[4.35rem] shrink-0" : "w-[3.85rem] shrink-0"}
+      >
+        <TESMonogram tone={tone} />
       </span>
       {!compact && (
-        <span className="leading-[0.9]">
+        <span className="leading-none">
           <span
-            className={`block font-['Space_Grotesk'] text-[1.5rem] font-bold tracking-[-0.065em] ${nameColor}`}
+            className={`block font-['Space_Grotesk'] text-[1.38rem] font-bold tracking-[-0.07em] ${nameColor}`}
           >
             TES
           </span>
           <span
-            className={`mt-1.5 block whitespace-nowrap text-[0.54rem] font-bold tracking-[0.16em] ${descriptorColor}`}
+            className={`mt-1.5 block whitespace-nowrap text-[0.51rem] font-bold tracking-[0.17em] ${descriptorColor}`}
           >
             TOP ENGINEERING SOLUTIONS
           </span>
