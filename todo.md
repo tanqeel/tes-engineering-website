@@ -75,6 +75,7 @@
 - [x] Re-run cross-route responsive, keyboard, reduced-motion, direct-route, WebGL/no-WebGL, security, crawler, test-suite, and production-build validation after the redesign.
 - [x] Create or verify private GitHub source-control handoff without raw archive content, private engineering files, or secrets.
 - [ ] Implement a complete 2D-to-3D-to-4D engineering visualization system, including structural assembly/disassembly and stepwise model construction where supported by approved assets.
+- [x] Create a clearly labelled AI-assisted illustrative structural assembly sequence that is never represented as real TES project evidence, construction timing, or a client result.
 - [x] Add advanced desktop-pointer micro-interactions with cursor-responsive visuals and engineering-specific type/color reactions while preserving touch and reduced-motion alternatives.
 - [x] Build a readable dynamic homepage project-media system that rotates multiple approved TES project visuals, video derivatives, and model states behind stable hero messaging.
 - [x] Build a project-system-wide before/after comparison experience using only verified, accurately labeled input/output or process pairs.

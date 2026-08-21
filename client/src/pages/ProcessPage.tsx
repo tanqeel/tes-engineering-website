@@ -5,6 +5,8 @@ import {
   Layers3,
   ListChecks,
 } from "lucide-react";
+import React from "react";
+import AIAssemblyExplainer from "@/components/AIAssemblyExplainer";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import WorkflowRail from "@/components/WorkflowRail";
@@ -113,6 +115,7 @@ export default function ProcessPage() {
                 ))}
               </div>
             </div>
+            <AIAssemblyExplainer />
           </div>
         </section>
         <section className="container py-16 lg:py-24">
