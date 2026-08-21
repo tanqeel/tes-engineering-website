@@ -130,3 +130,10 @@
 - [x] Restore only the exact client-provided TES logo artwork across the website and remove all custom monogram and added wordmark treatments.
 - [x] Replace the current compact TES logo with the client-supplied building-and-connection logo while restoring the surrounding presentation unchanged.
 - [x] Restore the TES / Top Engineering Solutions wordmark alongside the client-supplied building-and-connection logo across shared brand placements.
+- [x] Audit current TES implementation coverage against the TES production-stack technology categories and report implemented, partial, and pending items.
+- [ ] Add ESLint-based static-quality checks alongside the existing TypeScript, Prettier, Vitest, and production-build gates.
+- [ ] Add Playwright end-to-end coverage for the homepage enquiry CTA, project navigation, and 3D viewer fallback journey.
+- [ ] Add a scoped GSAP motion layer only where it improves existing engineering storytelling while retaining reduced-motion behavior.
+- [ ] Add transactional owner email notification support for validated public enquiries once the required provider configuration is supplied.
+- [ ] Document external hosting, custom-domain, and backup/restore handoff responsibilities without replacing the active Manus deployment architecture.
+- [ ] Add no-key visitor-controlled WhatsApp and email enquiry handoff after a saved message-only TES form submission.

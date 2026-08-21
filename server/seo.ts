@@ -5,7 +5,7 @@ type SitemapService = { slug: string };
 
 function xmlEscape(value: string) {
   return value.replace(
-    /[<>&'\"]/g,
+    /[<>&'"]/g,
     character =>
       ({
         "<": "&lt;",
