@@ -150,19 +150,27 @@ html {
 }
 
 .tes-boot-mark {
-  display: block;
-  width: 2.4rem;
-  height: 2.4rem;
-  border: 2px solid var(--tes-orange);
-  border-left-color: var(--tes-cyan);
-  border-radius: 999px;
-  animation: tes-boot-spin 700ms linear infinite;
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  filter: drop-shadow(0 0.5rem 1.25rem oklch(0.01 0.01 246 / 35%));
 }
 
-@keyframes tes-boot-spin {
-  to {
-    transform: rotate(360deg);
-  }
+.tes-boot-mark::before {
+  position: absolute;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 1px solid oklch(0.69 0.105 205 / 32%);
+  border-radius: 999px;
+  content: "";
+}
+
+.tes-boot-mark img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 @layer components {
@@ -433,9 +441,5 @@ html {
 
   .tes-pointer-field {
     display: none;
-  }
-
-  .tes-boot-mark {
-    animation: none;
   }
 }

@@ -9,6 +9,7 @@ import React from "react";
 import IllustrativeStructuralSequence from "@/components/IllustrativeStructuralSequence";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import VideoModule from "@/components/VideoModule";
 import WorkflowRail from "@/components/WorkflowRail";
 
 const sequence = [
@@ -116,6 +117,55 @@ export default function ProcessPage() {
               </div>
             </div>
             <IllustrativeStructuralSequence />
+          </div>
+        </section>
+        <section className="border-b border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)]">
+          <div className="container py-16 lg:py-24">
+            <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
+              <div>
+                <p className="tes-eyebrow">TES demonstrations</p>
+                <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+                  See the delivery path in full.
+                </h2>
+                <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+                  Three complete demonstrations show how TES frames scope,
+                  develops technical context, and prepares information for the
+                  next project step.
+                </p>
+              </div>
+              <p className="max-w-2xl text-sm leading-6 text-[var(--tes-ice)]">
+                Use the built-in player controls to start audio, pause, seek,
+                adjust playback, or open fullscreen. These demonstrations
+                explain the TES delivery approach; project dossiers remain the
+                place for controlled project-specific evidence.
+              </p>
+            </div>
+            <div className="mt-10 grid gap-6 xl:grid-cols-3">
+              <VideoModule
+                variant="complete"
+                title="From inputs to issued outputs"
+                caption="A complete overview of design inputs, coordination, drawing and quantity context, quality review, and connection information."
+                videoSrc="/manus-storage/tes-capability-overview_5921ff2b.mp4"
+                posterSrc="/manus-storage/demo-1-contact-sheet_1fd3b8c1.jpg"
+                durationLabel="4 min 52 sec"
+              />
+              <VideoModule
+                variant="complete"
+                title="A connected project workflow"
+                caption="A complete walkthrough of requirements, project inputs, drawings and takeoffs, review cycles, and final project delivery."
+                videoSrc="/manus-storage/tes-process-walkthrough_ac940676.mp4"
+                posterSrc="/manus-storage/demo-2-contact-sheet_b2678e7d.jpg"
+                durationLabel="6 min 29 sec"
+              />
+              <VideoModule
+                variant="complete"
+                title="Documentation to delivery context"
+                caption="A complete overview of precision documentation, schedules, material information, and packaged technical deliverables."
+                videoSrc="/manus-storage/tes-output-delivery-overview_efaeb5cc.mp4"
+                posterSrc="/manus-storage/demo-3-contact-sheet_0e371376.jpg"
+                durationLabel="1 min 11 sec"
+              />
+            </div>
           </div>
         </section>
         <section className="container py-16 lg:py-24">

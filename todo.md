@@ -116,3 +116,12 @@
 - [x] Align the header TES logo-and-name lockup with the supplied approved visual reference while preserving official brand assets and accessibility.
 - [x] Eliminate raw-text flashes during initial and route loading through stable loading shells and production route rendering verification.
 - [x] Reconcile the supplied complete master directive against the implemented TES experience, retaining evidence-governance, privacy, and client-approval boundaries.
+- [x] Replace the visible logo matte with a managed transparent official TES logo derivative across brand placements.
+- [x] Remove raw loading/test-format flashes for human visitors while retaining crawler-visible semantic content.
+- [x] Consolidate the confirmed TES services into six non-duplicative public capability groups with all approved deliverables represented once.
+- [x] Map each service to controlled real-project media where available and use original explanatory capability visuals only for genuine gaps.
+- [x] Remove client names and country labels from public project content, and remove location/address details from public reviews and metadata.
+- [x] Add the three approved complete demo videos to appropriate process/capability contexts with accessible, performance-conscious playback.
+- [x] Replace the public document-upload quote flow with a message-only enquiry form and matching validated server contract.
+- [x] Complete a route-by-route professional visual, privacy, loading, accessibility, video, and responsive quality audit.
+- [x] Audit all supplied engineering, construction, data-center, and interactive reference sites, then map original applicable design and interaction patterns to the TES refinement plan.

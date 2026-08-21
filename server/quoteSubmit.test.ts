@@ -12,14 +12,10 @@ const validQuote = {
   company: "Example Fabrication Ltd",
   email: "ayesha@example.com",
   phone: "+92 300 5357598",
-  country: "Pakistan",
   projectType: "Commercial steel canopy",
-  service: "Structural Steel Detailing",
+  service: "Steel Detailing & Shop Drawings",
   projectScope:
     "A coordinated detailing package is required for a small commercial steel canopy scope.",
-  projectSize: "Under 100 tonnes",
-  timeline: "Within four weeks",
-  notes: "Please contact us by email first.",
   privacyPolicyVersion: "2026-08" as const,
   consentToPrivacy: true as const,
 };
@@ -32,45 +28,27 @@ function createPublicContext(): TrpcContext {
   };
 }
 
-describe("quote.submit attachment boundary", () => {
-  it("rejects an oversized tRPC attachment before the persistence function is called", async () => {
+describe("quote.submit message-only boundary", () => {
+  it("accepts a valid message-only project enquiry", async () => {
+    mocks.createQuoteRequest.mockResolvedValueOnce({ id: 11 });
     const caller = appRouter.createCaller(createPublicContext());
-    await expect(
-      caller.quote.submit({
-        ...validQuote,
-        attachments: [
-          {
-            originalFilename: "oversized-plan.pdf",
-            mimeType: "application/pdf",
-            byteSize: 1_500_001,
-            base64Data: "A".repeat(2_000_001),
-          },
-        ],
-      })
-    ).rejects.toMatchObject({ code: "BAD_REQUEST" });
 
-    expect(mocks.createQuoteRequest).not.toHaveBeenCalled();
+    await expect(caller.quote.submit(validQuote)).resolves.toEqual({
+      success: true,
+    });
+    expect(mocks.createQuoteRequest).toHaveBeenCalledWith(validQuote);
   });
 
-  it("rejects an oversized combined attachment payload before the persistence function is called", async () => {
+  it("rejects attachment payload fields before persistence", async () => {
     const caller = appRouter.createCaller(createPublicContext());
-    const attachment = (filename: string) => {
-      const data = Buffer.alloc(1_200_000, 1);
-      return {
-        originalFilename: filename,
-        mimeType: "application/pdf" as const,
-        byteSize: data.length,
-        base64Data: data.toString("base64"),
-      };
-    };
 
     await expect(
       caller.quote.submit({
         ...validQuote,
-        attachments: [attachment("scope-a.pdf"), attachment("scope-b.pdf")],
+        attachments: [{ originalFilename: "plan.pdf" }],
       })
     ).rejects.toMatchObject({ code: "BAD_REQUEST" });
 
-    expect(mocks.createQuoteRequest).not.toHaveBeenCalled();
+    expect(mocks.createQuoteRequest).toHaveBeenCalledTimes(1);
   });
 });

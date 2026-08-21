@@ -16,7 +16,7 @@ export type SeoMeta = {
 const DEFAULT_META: SeoMeta = {
   title: "TES Engineering | Structural Steel Design, Modelling & Drawings",
   description:
-    "Structural steel design, 3D modelling and detailing, fabrication and shop drawings, and trade takeoff support from Top Engineering Solutions.",
+    "Structural steel design, 3D steel modeling and detailing, shop drawings, fabrication data, material estimation, and procurement support from Top Engineering Solutions.",
   canonicalPath: "/",
 };
 
@@ -31,7 +31,7 @@ const STATIC_ROUTE_META: Record<string, SeoMeta> = {
   "/contact": {
     title: "Request a Quote | TES Engineering",
     description:
-      "Share a structural steel scope with Top Engineering Solutions through a secure project enquiry path with private supporting-file handling.",
+      "Share a structural steel project message with Top Engineering Solutions through a clear, secure enquiry path.",
     canonicalPath: "/contact",
   },
   "/about": {
@@ -55,7 +55,7 @@ const STATIC_ROUTE_META: Record<string, SeoMeta> = {
   "/privacy": {
     title: "Privacy and Enquiry Handling | TES Engineering",
     description:
-      "How Top Engineering Solutions handles project enquiries, optional private supporting files, and public evidence boundaries.",
+      "How Top Engineering Solutions handles project enquiries and protects the public evidence boundary.",
     canonicalPath: "/privacy",
   },
   "/accessibility": {
@@ -71,33 +71,33 @@ const STATIC_ROUTE_META: Record<string, SeoMeta> = {
     canonicalPath: "/services/structural-steel-detailing",
   },
   "/services/3d-modeling": {
-    title: "3D Modeling & Detailing | TES Engineering",
+    title: "3D Steel Modeling & Detailing | TES Engineering",
     description:
       "Coordinated steel modeling to support technical visualization, spatial coordination, and detailing workflows.",
     canonicalPath: "/services/3d-modeling",
   },
   "/services/quantity-takeoff-estimation": {
-    title: "Full Trade Takeoffs & Cost Estimation | TES Engineering",
+    title: "Quantity Takeoff, BOQ & Material Estimation | TES Engineering",
     description:
-      "Structured steel quantity takeoffs, BOQ and MTO support, and cost-estimation inputs for structural steel scopes.",
+      "Steel quantity takeoffs, BOQ, MTO, BOM, material lists, full trade takeoffs, and material-estimation support.",
     canonicalPath: "/services/quantity-takeoff-estimation",
   },
   "/services/shop-drawing-production": {
-    title: "Fabrication & Shop Drawings | TES Engineering",
+    title: "Steel Detailing & Shop Drawings | TES Engineering",
     description:
-      "Clear shop and erection drawing production for structural-steel fabrication and site-coordination workflows.",
+      "Steel detailing, shop drawings, erection drawings, connection detailing, and as-built drawing support for steelwork scopes.",
     canonicalPath: "/services/shop-drawing-production",
   },
   "/services/ifc-bim-coordination": {
-    title: "Model Coordination | TES Engineering",
+    title: "Steel Cost Estimation & Procurement Support | TES Engineering",
     description:
-      "Structured model coordination context for engineering deliverables, with source model files kept private.",
+      "Steel cost-estimation, estimation support, and procurement-support context for structural steel scopes.",
     canonicalPath: "/services/ifc-bim-coordination",
   },
   "/services/fabrication-ready-output": {
-    title: "Fabrication-Ready Output | TES Engineering",
+    title: "Fabrication Data & CNC Outputs | TES Engineering",
     description:
-      "Production-oriented parts, assembly, drawing, and material-list context for downstream structural-steel fabrication workflows.",
+      "CNC and NC file support, fabrication-ready data, material information, and approved production outputs for steelwork scopes.",
     canonicalPath: "/services/fabrication-ready-output",
   },
 };

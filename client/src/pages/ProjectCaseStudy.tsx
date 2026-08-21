@@ -26,11 +26,11 @@ const StructuralModelViewer = lazy(
 );
 const serviceLabels: Record<string, string> = {
   "structural-steel-detailing": "Structural Steel Design",
-  "3d-modeling": "3D Modeling & Detailing",
-  "shop-drawing-production": "Fabrication & Shop Drawings",
-  "quantity-takeoff-estimation": "Full Trade Takeoffs & Cost Estimation",
-  "ifc-bim-coordination": "Model Coordination",
-  "fabrication-ready-output": "Fabrication-Ready Output",
+  "3d-modeling": "3D Steel Modeling & Detailing",
+  "shop-drawing-production": "Steel Detailing & Shop Drawings",
+  "quantity-takeoff-estimation": "Quantity Takeoff, BOQ & Material Estimation",
+  "ifc-bim-coordination": "Steel Cost Estimation & Procurement Support",
+  "fabrication-ready-output": "Fabrication Data & CNC Outputs",
 };
 
 function useProject(slug: string) {
@@ -115,8 +115,7 @@ export default function ProjectCaseStudy() {
                 <p className="tes-eyebrow">
                   {project.tier === "flagship"
                     ? "Featured project"
-                    : "Selected project"}{" "}
-                  / {project.market}
+                    : "Selected project"}
                 </p>
                 <h1 className="tes-display mt-5 max-w-3xl text-5xl font-semibold leading-[0.88] text-[var(--tes-paper)] sm:text-7xl">
                   {project.title}
@@ -125,7 +124,7 @@ export default function ProjectCaseStudy() {
                   {publicProjectSummary(project)}
                 </p>
                 <dl className="mt-9 grid max-w-xl grid-cols-2 gap-px bg-[var(--tes-line)] sm:grid-cols-3">
-                  <Metric label="MARKET" value={project.market} />
+                  <Metric label="PROJECT TYPE" value={project.projectType} />
                   <Metric
                     label="OUTPUTS"
                     value={
@@ -186,13 +185,11 @@ export default function ProjectCaseStudy() {
             <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
               Story stages are displayed only when they are supported by the
               project’s approved public record. This project currently publishes
-              its type, market, selected outputs, model availability, and
-              service links.
+              its type, selected outputs, model availability, and service links.
             </p>
           </div>
           <div className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-2">
             <StoryCard label="PROJECT TYPE" value={project.projectType} />
-            <StoryCard label="MARKET" value={project.market} />
             <ServiceLinks serviceSlugs={project.serviceSlugs} />
           </div>
           <ProjectStoryBlocks evidence={project.story || {}} />
@@ -269,9 +266,8 @@ export default function ProjectCaseStudy() {
                 Bring the next scope into focus.
               </h2>
               <p className="mt-5 text-sm leading-6 text-[var(--tes-ice)]">
-                Share the relevant service, project size, and delivery needs.
-                Supporting uploads remain private within the secure enquiry
-                process.
+                Share the relevant service, project context, and delivery needs
+                in a direct message to TES.
               </p>
               <a
                 className="mt-7 inline-flex items-center gap-2 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]"

@@ -20,13 +20,7 @@ export type FeaturedEvidenceProject = {
   hero: EvidenceVisual | null;
 };
 
-export function EvidenceMetadata({
-  market,
-  compact = false,
-}: {
-  market?: string | null;
-  compact?: boolean;
-}) {
+export function EvidenceMetadata({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={`grid items-center gap-3 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-ice)] ${compact ? "grid-cols-[auto_1fr]" : "grid-cols-[auto_1fr_auto]"}`}
@@ -38,7 +32,7 @@ export function EvidenceMetadata({
       <span className="truncate">
         PUBLIC DERIVATIVE · SOURCE RETAINED PRIVATELY
       </span>
-      {!compact && <span>{market?.toUpperCase() || ""}</span>}
+      {!compact && <span>PROJECT OUTPUT</span>}
     </div>
   );
 }
@@ -89,7 +83,7 @@ export function EvidenceHero({
           </div>
         </div>
         <div className="px-2 py-3">
-          <EvidenceMetadata market={project?.market} />
+          <EvidenceMetadata />
         </div>
       </div>
     </div>
@@ -133,7 +127,7 @@ export function EvidenceCard({
         </span>
       </div>
       <div className="p-5">
-        <EvidenceMetadata market={project?.market} compact />
+        <EvidenceMetadata compact />
         <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
           {project?.title || "Project evidence pending"}
         </h3>

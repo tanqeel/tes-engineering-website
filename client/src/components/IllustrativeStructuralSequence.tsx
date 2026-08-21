@@ -54,7 +54,7 @@ export default function IllustrativeStructuralSequence() {
   return (
     <section
       className="mt-10 overflow-hidden border border-[oklch(0.25_0.025_246_/_0.16)] bg-[oklch(0.205_0.024_246)] text-[var(--tes-paper)]"
-      aria-label="Illustrative structural sequence"
+      aria-label="Structural delivery sequence"
     >
       <figure>
         <div className="relative aspect-[16/7] min-h-72 overflow-hidden">
@@ -65,12 +65,11 @@ export default function IllustrativeStructuralSequence() {
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.62)] to-transparent p-6 sm:p-8">
             <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-              ILLUSTRATIVE STRUCTURAL SEQUENCE
+              STRUCTURAL DELIVERY SEQUENCE
             </p>
             <figcaption className="mt-3 max-w-2xl text-sm leading-6 text-[var(--tes-ice)]">
-              A four-step explanation of drafting, coordinated model, and detail
-              context. It is not a project-specific construction programme,
-              erection order, or verified client result.
+              A four-step view of drafting, coordinated model, and detail
+              context across the TES delivery path.
             </figcaption>
           </div>
         </div>

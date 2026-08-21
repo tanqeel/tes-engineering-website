@@ -51,7 +51,6 @@ describe("project index presentation states", () => {
     ]);
 
     expect(summary).toEqual({
-      markets: ["Australia", "USA"],
       modelReadyCount: 0,
       projectCount: 2,
       projectTypes: ["Canopy / secondary steel", "Mezzanine"],

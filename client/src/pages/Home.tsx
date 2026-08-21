@@ -397,7 +397,6 @@ export default function Home() {
               quoteClassName="font-['Space_Grotesk'] text-2xl font-medium leading-[1.18] tracking-[-0.045em] sm:text-4xl"
               attributionClassName="mt-8 text-sm font-semibold"
               metadataClassName="ml-3 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
-              includeLocation={false}
             />
           </div>
         </section>

@@ -1,4 +1,4 @@
-import { FileLock2, ListChecks, ShieldCheck } from "lucide-react";
+import { ListChecks, MessageSquareText, ShieldCheck } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -7,17 +7,17 @@ const preparation = [
   [
     "01",
     "Project context",
-    "Share the type of steelwork scope and the country or market context where known.",
+    "Share the type of steelwork scope and the key project context that will help TES understand the enquiry.",
   ],
   [
     "02",
     "Required service",
-    "Select the current technical need, such as detailing, 3D modeling, shop drawings, or takeoff support.",
+    "Select the current technical need, such as design support, modeling, drawings, fabrication data, takeoff, or estimation support.",
   ],
   [
     "03",
     "Delivery context",
-    "Include relevant size, milestones, notes, and only the private supporting files you choose to provide.",
+    "Use the project message to explain relevant size, milestones, deliverables, and your preferred next step.",
   ],
 ] as const;
 
@@ -36,8 +36,8 @@ export default function ContactPage() {
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-ice)]">
               Start with the project requirements, required service, and
-              delivery context. TES keeps the conversation direct and keeps
-              optional supporting files out of the public project library.
+              delivery context. TES keeps the conversation direct, focused, and
+              private.
             </p>
           </div>
         </section>
@@ -84,13 +84,13 @@ export default function ContactPage() {
             />
             <InfoCard
               icon={
-                <FileLock2
+                <MessageSquareText
                   className="size-6 text-[var(--tes-cyan)]"
                   aria-hidden="true"
                 />
               }
-              title="Private supporting files"
-              body="Optional attachments are bounded, validated, and handled outside the public project experience."
+              title="Message-only enquiry"
+              body="Share the project context in one clear message. TES does not request document uploads through this public form."
             />
             <InfoCard
               icon={
@@ -100,7 +100,7 @@ export default function ContactPage() {
                 />
               }
               title="Clear public boundary"
-              body="No submitted file, personal detail, or enquiry content is published through the TES project field."
+              body="No submitted personal detail or enquiry content is published through the TES project field."
             />
           </div>
         </section>

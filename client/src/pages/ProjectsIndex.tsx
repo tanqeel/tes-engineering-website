@@ -28,16 +28,11 @@ function useProjectLibrary() {
 export default function ProjectsIndex() {
   const { projects, loading, error } = useProjectLibrary();
   const [query, setQuery] = useState("");
-  const [market, setMarket] = useState("all");
   const [service, setService] = useState("all");
   const [modelOnly, setModelOnly] = useState(false);
   const [representativeLimit, setRepresentativeLimit] = useState(12);
   const archiveCoverage = useMemo(
     () => summarizePublicProjectLibrary(projects),
-    [projects]
-  );
-  const markets = useMemo(
-    () => Array.from(new Set(projects.map(project => project.market))).sort(),
     [projects]
   );
   const services = useMemo(
@@ -49,15 +44,14 @@ export default function ProjectsIndex() {
     () =>
       projects.filter(project => {
         const haystack =
-          `${project.title} ${project.projectType} ${project.market} ${project.services.join(" ")}`.toLowerCase();
+          `${project.title} ${project.projectType} ${project.services.join(" ")}`.toLowerCase();
         return (
-          (market === "all" || project.market === market) &&
           (service === "all" || project.services.includes(service)) &&
           (!modelOnly || Boolean(project.modelUrl)) &&
           (!query.trim() || haystack.includes(query.trim().toLowerCase()))
         );
       }),
-    [projects, market, modelOnly, query, service]
+    [projects, modelOnly, query, service]
   );
   const featured = filtered.filter(project => project.tier === "flagship");
   const representative = filtered.filter(
@@ -65,10 +59,7 @@ export default function ProjectsIndex() {
   );
   const visibleRepresentative = representative.slice(0, representativeLimit);
 
-  useEffect(
-    () => setRepresentativeLimit(12),
-    [query, market, modelOnly, service]
-  );
+  useEffect(() => setRepresentativeLimit(12), [query, modelOnly, service]);
 
   return (
     <div className="tes-site">
@@ -103,29 +94,18 @@ export default function ProjectsIndex() {
               </div>
               <div>
                 <p className="max-w-3xl text-sm leading-6 text-[var(--tes-ice)]">
-                  The full current public project field spans{" "}
-                  {archiveCoverage.markets.length} markets,{" "}
+                  The full current public project field includes{" "}
                   {archiveCoverage.projectTypes.length} evidence-backed project
-                  types, and {archiveCoverage.modelReadyCount} managed
+                  types and {archiveCoverage.modelReadyCount} managed
                   interactive models. Filters narrow the approved library; they
                   never reveal archive-source files.
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {archiveCoverage.markets.map(item => (
-                    <span
-                      className="border border-[var(--tes-line)] px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
-                      key={item}
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
           </section>
         )}
         <section className="container py-12 lg:py-16">
-          <div className="grid gap-4 border border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)] p-4 lg:grid-cols-[1fr_0.45fr_0.55fr_auto] lg:items-center">
+          <div className="grid gap-4 border border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)] p-4 lg:grid-cols-[1fr_0.55fr_auto] lg:items-center">
             <label className="flex min-h-11 items-center gap-3 border border-[var(--tes-line)] bg-[var(--tes-deep)] px-3">
               <Search
                 className="size-4 text-[var(--tes-cyan)]"
@@ -134,25 +114,10 @@ export default function ProjectsIndex() {
               <span className="sr-only">Search projects</span>
               <input
                 className="w-full bg-transparent text-sm text-[var(--tes-paper)] outline-none placeholder:text-[var(--tes-ice)]"
-                placeholder="Search projects, markets, or services"
+                placeholder="Search projects, project types, or services"
                 value={query}
                 onChange={event => setQuery(event.target.value)}
               />
-            </label>
-            <label className="flex min-h-11 items-center gap-2 border border-[var(--tes-line)] bg-[var(--tes-deep)] px-3 text-sm text-[var(--tes-paper)]">
-              <span className="sr-only">Filter by market</span>
-              <select
-                className="w-full bg-transparent outline-none"
-                value={market}
-                onChange={event => setMarket(event.target.value)}
-              >
-                <option value="all">All markets</option>
-                {markets.map(item => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
             </label>
             <label className="flex min-h-11 items-center gap-2 border border-[var(--tes-line)] bg-[var(--tes-deep)] px-3 text-sm text-[var(--tes-paper)]">
               <span className="sr-only">Filter by service</span>

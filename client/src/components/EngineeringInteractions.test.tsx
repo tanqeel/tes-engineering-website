@@ -80,7 +80,7 @@ describe("engineering interaction primitives", () => {
     expect(stagedMarkup).toContain("approved staged sequence");
   });
 
-  it("explains that the representative workflow visual is muted and does not require audio", () => {
+  it("renders the muted-loop workflow visual without a visible generation-origin label", () => {
     const markup = renderToStaticMarkup(
       <VideoModule
         title="From Model to Deliverable"
@@ -90,11 +90,28 @@ describe("engineering interaction primitives", () => {
         mediaDisclosure="ai-assisted-representative"
       />
     );
-    expect(markup).toContain("Muted representative TES workflow visual");
-    expect(markup).toContain("No audio is played or required");
-    expect(markup).toContain(
-      "AI-ASSISTED REPRESENTATIVE VISUAL · NOT PROJECT-SPECIFIC EVIDENCE"
-    );
+    expect(markup).toContain("TES workflow visual");
+    expect(markup).toContain("No audio is required");
+    expect(markup).toContain("REPRESENTATIVE WORKFLOW VISUAL");
     expect(markup).toContain('muted=""');
+  });
+
+  it("renders a complete video with native controls and an accessible audio description", () => {
+    const markup = renderToStaticMarkup(
+      <VideoModule
+        variant="complete"
+        title="Connected project workflow"
+        caption="A complete TES process walkthrough."
+        videoSrc="/complete-workflow.mp4"
+        posterSrc="/complete-workflow.jpg"
+        durationLabel="6 min 29 sec"
+      />
+    );
+    expect(markup).toContain('controls=""');
+    expect(markup).toContain("COMPLETE TES DEMONSTRATION");
+    expect(markup).toContain(
+      "The video includes its own player controls and audio."
+    );
+    expect(markup).toContain("6 min 29 sec");
   });
 });

@@ -6,7 +6,7 @@ type BrandMarkProps = {
   tone?: "light" | "dark";
 };
 
-export const tesLogoUrl = "/manus-storage/tes-official-logo_e04fe333.webp";
+export const tesLogoUrl = "/manus-storage/tes-logo-transparent-v2_2381ed84.png";
 
 export default function BrandMark({
   compact = false,

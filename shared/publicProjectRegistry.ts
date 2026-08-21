@@ -48,7 +48,7 @@ export type PublicProjectLibrary = {
 };
 
 export const publicProjectLibraryPath =
-  "/manus-storage/tes-public-project-library_8b07aa91.json";
+  "/manus-storage/tes-public-project-library_839d1a6b.json";
 
 export function publicProjectSummary(project: PublicLibraryProject) {
   return `${project.projectType} project context with selected public TES outputs.`;

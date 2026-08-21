@@ -48,8 +48,7 @@ export default function ProjectCard({
           </div>
         </div>
         <div className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-[0.62rem] font-bold tracking-[0.13em] text-[var(--tes-cyan)]">
-            <span>{project.market.toUpperCase()}</span>
+          <div className="flex flex-wrap items-center gap-3 text-[0.62rem] font-bold tracking-[0.13em] text-[var(--tes-cyan)]">
             <span>{project.projectType.toUpperCase()}</span>
           </div>
           <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">

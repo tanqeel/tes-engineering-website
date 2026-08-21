@@ -6,5 +6,5 @@ export function isCrawlerRequest(userAgent?: string) {
 }
 
 export function publicAppShell() {
-  return `<div class="tes-boot-shell" role="status" aria-live="polite" aria-label="Loading Top Engineering Solutions"><span class="tes-boot-mark" aria-hidden="true"></span><span class="sr-only">Loading Top Engineering Solutions</span></div>`;
+  return `<div class="tes-boot-shell" role="status" aria-live="polite" aria-label="Preparing the TES website"><span class="tes-boot-mark" aria-hidden="true"><img src="/manus-storage/tes-logo-transparent-v2_2381ed84.png" alt="" /></span></div>`;
 }

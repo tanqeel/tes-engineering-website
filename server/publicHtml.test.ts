@@ -6,7 +6,9 @@ describe("public HTML delivery", () => {
     expect(isCrawlerRequest("Googlebot/2.1")).toBe(true);
     expect(isCrawlerRequest("Mozilla/5.0")).toBe(false);
     expect(publicAppShell()).toContain("tes-boot-shell");
-    expect(publicAppShell()).toContain("Loading Top Engineering Solutions");
+    expect(publicAppShell()).toContain("Preparing the TES website");
+    expect(publicAppShell()).toContain("tes-logo-transparent-v2_2381ed84.png");
+    expect(publicAppShell()).not.toContain("Loading Top Engineering Solutions");
     expect(publicAppShell()).not.toContain("<main>");
   });
 });
