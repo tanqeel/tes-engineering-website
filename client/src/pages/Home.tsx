@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import BrandMark from "@/components/BrandMark";
+import EngineeringFieldLedger from "@/components/EngineeringFieldLedger";
 import EngineeringStoryMotion from "@/components/EngineeringStoryMotion";
 import LeadershipCard from "@/components/LeadershipCard";
 import ProjectCard from "@/components/ProjectCard";
@@ -23,6 +24,7 @@ import {
   loadPublicProjectLibrary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
+import { heroMedia, videoPoster, videoSrc } from "@/content/heroMedia";
 
 const servicePillars = [
   {
@@ -65,43 +67,6 @@ const servicePillars = [
 
 const review =
   approvedReviews.find(item => item.id === "review-03") ?? approvedReviews[0]!;
-
-const videoSrc = "/manus-storage/tes-model-to-deliverable-loop_a17a4300.mp4";
-const videoPoster =
-  "/manus-storage/tes-model-to-deliverable-poster_5665f15b.jpg";
-
-const heroMedia = [
-  {
-    id: "workflow-visual",
-    type: "video" as const,
-    title: "From Model to Deliverable",
-    detail:
-      "A connected view of the TES workflow from model context to deliverable.",
-    src: videoSrc,
-    poster: videoPoster,
-  },
-  {
-    id: "paul-mezzanine-overview",
-    type: "image" as const,
-    title: "Paul Mezzanine Structural Model",
-    detail: "3D modeling and detailing context",
-    src: "/manus-storage/paul-mezzanine-model-overview_13e4d41a.webp",
-  },
-  {
-    id: "tukwila-structural-frame",
-    type: "image" as const,
-    title: "Tukwila Structural Frame",
-    detail: "Structural detailing and shop-drawing context",
-    src: "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
-  },
-  {
-    id: "paul-mezzanine-detail",
-    type: "image" as const,
-    title: "Paul Mezzanine Framing Detail",
-    detail: "Model, member, and connection context",
-    src: "/manus-storage/paul-mezzanine-model-detail_d25f15d4.webp",
-  },
-];
 
 function usePublicProjects() {
   const [projects, setProjects] = useState<PublicLibraryProject[]>([]);
@@ -150,101 +115,71 @@ export default function Home() {
       <main>
         <EngineeringStoryMotion>
           <section className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-[var(--tes-line)]">
-            <div
-              className="absolute inset-0 overflow-hidden"
-              aria-hidden="true"
-            >
-              {activeHeroMedia.type === "image" ? (
-                <img
-                  key={activeHeroMedia.id}
-                  className="tes-hero-media absolute inset-0 size-full object-cover object-center"
-                  src={activeHeroMedia.src}
-                  alt=""
-                />
-              ) : (
-                <video
-                  className="size-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster={activeHeroMedia.poster}
-                >
-                  <source src={activeHeroMedia.src} type="video/mp4" />
-                </video>
-              )}
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.11_0.018_247_/_0.98)_0%,oklch(0.11_0.018_247_/_0.88)_42%,oklch(0.11_0.018_247_/_0.58)_100%)]" />
-              <div className="tes-grid-surface absolute inset-0 opacity-55" />
-            </div>
-            <div className="container relative grid min-h-[calc(100svh-4.5rem)] items-end gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.02fr)_minmax(19rem,0.54fr)] lg:py-20">
-              <div className="max-w-4xl pb-2 lg:pb-7">
-                <div className="mb-8" data-tes-hero-reveal>
-                  <BrandMark compact tone="light" />
-                </div>
-                <p className="tes-eyebrow" data-tes-hero-reveal>
-                  Structural steel engineering
-                </p>
-                <h1
-                  className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-paper)]"
-                  data-tes-hero-reveal
-                >
-                  Engineering built on precision.
-                </h1>
-                <p
-                  className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-paper)] sm:text-lg"
-                  data-tes-hero-reveal
-                >
-                  TES turns project inputs into coordinated models, detailing,
-                  fabrication drawings, and structured quantity information for
-                  steelwork teams across international markets.
-                </p>
-                <div className="mt-9 flex flex-wrap gap-3" data-tes-hero-reveal>
-                  <a className="tes-button-primary" href="/projects">
-                    Explore projects{" "}
-                    <ArrowDownRight className="size-4" aria-hidden="true" />
-                  </a>
-                  <a className="tes-button-secondary" href="/contact">
-                    Request a quote{" "}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-ice)]">
-                  <span>DESIGN</span>
-                  <span>COORDINATION</span>
-                  <span>DETAILING</span>
-                  <span>DELIVERY</span>
-                </div>
-              </div>
-              <div
-                className="self-end border border-[var(--tes-line)] bg-[oklch(0.11_0.018_247_/_0.72)] p-5 backdrop-blur-md sm:p-6"
-                data-tes-hero-reveal
+          <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            {activeHeroMedia.type === "image" ? (
+              <img
+                key={activeHeroMedia.id}
+                className="tes-hero-media absolute inset-0 size-full object-cover object-center"
+                src={activeHeroMedia.src}
+                alt=""
+              />
+            ) : (
+              <video
+                className="size-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster={activeHeroMedia.poster}
               >
-                <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-                  PROJECT MEDIA / {String(heroIndex + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-5 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
-                  {activeHeroMedia.title}
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">
-                  {activeHeroMedia.detail}
-                </p>
-                <div
-                  className="mt-7 flex gap-2"
-                  aria-label="Choose hero project media"
-                >
-                  {heroMedia.map((media, index) => (
-                    <button
-                      key={media.id}
-                      type="button"
-                      onClick={() => setHeroIndex(index)}
-                      className={`h-1.5 flex-1 transition-colors ${index === heroIndex ? "bg-[var(--tes-orange)]" : "bg-[var(--tes-line)] hover:bg-[var(--tes-ice)]"}`}
-                      aria-label={`Show ${media.title}`}
-                      aria-pressed={index === heroIndex}
-                    />
-                  ))}
-                </div>
+                <source src={activeHeroMedia.src} type="video/mp4" />
+              </video>
+            )}
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.11_0.018_247_/_0.98)_0%,oklch(0.11_0.018_247_/_0.88)_42%,oklch(0.11_0.018_247_/_0.58)_100%)]" />
+            <div className="tes-grid-surface absolute inset-0 opacity-55" />
+          </div>
+          <div className="container relative grid min-h-[calc(100svh-4.5rem)] items-end gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.02fr)_minmax(19rem,0.54fr)] lg:py-20">
+            <div className="max-w-4xl pb-2 lg:pb-7">
+              <div className="mb-8" data-tes-hero-reveal>
+                <BrandMark compact tone="light" />
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-tes-hero-reveal>
+                <p className="tes-eyebrow">Structural steel engineering</p>
+                <span className="tes-hero-coordinate">TES / INTL / 2026</span>
+              </div>
+              <h1 className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-paper)]" data-tes-hero-reveal>
+                Engineering built on precision.
+              </h1>
+              <p className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-paper)] sm:text-lg" data-tes-hero-reveal>
+                TES turns project inputs into coordinated models, detailing,
+                fabrication drawings, and structured quantity information for
+                steelwork teams across international markets.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3" data-tes-hero-reveal>
+                <a className="tes-button-primary" href="/projects">
+                  Explore projects{" "}
+                  <ArrowDownRight className="size-4" aria-hidden="true" />
+                </a>
+                <a className="tes-button-secondary" href="/contact">
+                  Request a quote{" "}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+              <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-ice)]">
+                <span>DESIGN</span>
+                <span>COORDINATION</span>
+                <span>DETAILING</span>
+                <span>DELIVERY</span>
               </div>
             </div>
+            <div data-tes-hero-reveal>
+              <EngineeringFieldLedger
+                media={heroMedia}
+                activeIndex={heroIndex}
+                onSelect={setHeroIndex}
+              />
+            </div>
+          </div>
           </section>
         </EngineeringStoryMotion>
 
@@ -504,6 +439,11 @@ export default function Home() {
                 timeline. Supporting files remain private within the secure
                 enquiry process.
               </p>
+              <div className="tes-handoff-list mt-8" aria-label="Enquiry preparation guide">
+                <span>01 / SERVICE ROUTE</span>
+                <span>02 / PROJECT INPUTS</span>
+                <span>03 / DELIVERY TIMING</span>
+              </div>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
               Request a quote{" "}
