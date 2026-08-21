@@ -128,3 +128,5 @@
 - [x] Replace the pasted-looking TES logo treatment with a transparent, integrated brand lockup aligned to the approved prototype’s visual quality.
 - [x] Remove the TES wordmark from the standalone homepage hero icon while retaining the full integrated lockup in the header and footer.
 - [x] Restore only the exact client-provided TES logo artwork across the website and remove all custom monogram and added wordmark treatments.
+- [x] Replace the current compact TES logo with the client-supplied building-and-connection logo while restoring the surrounding presentation unchanged.
+- [x] Restore the TES / Top Engineering Solutions wordmark alongside the client-supplied building-and-connection logo across shared brand placements.
