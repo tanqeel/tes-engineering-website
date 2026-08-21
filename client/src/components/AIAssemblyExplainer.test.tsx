@@ -8,11 +8,16 @@ describe("AIAssemblyExplainer", () => {
     const markup = renderToStaticMarkup(<AIAssemblyExplainer />);
 
     expect(markup).toContain(
-      "/manus-storage/ai-assisted-structural-assembly-explainer_50e280ec.png"
+      "/manus-storage/ai-assembly-stage-01-2d_19ac6b40.png"
     );
     expect(markup).toContain("AI-ASSISTED ILLUSTRATIVE VISUAL");
     expect(markup).toContain("It is not a TES project");
     expect(markup).toContain("construction schedule");
     expect(markup).toContain("verified client result");
+    expect(markup).toContain("ILLUSTRATIVE STAGE 01 / 04");
+    expect(markup).toContain("Previous illustrative stage");
+    expect(markup).toContain("Next illustrative stage");
+    expect(markup).toContain("2D context");
+    expect(markup).toContain("Detail context");
   });
 });
