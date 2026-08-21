@@ -12,6 +12,7 @@ import { approvedReviews } from "@/content/reviews";
 import ProjectCard from "@/components/ProjectCard";
 import ReviewQuote from "@/components/ReviewQuote";
 import SectionIntro from "@/components/SectionIntro";
+import ServiceCapabilityVisual from "@/components/ServiceCapabilityVisual";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
@@ -289,6 +290,9 @@ export default function ServicePage() {
               </div>
             </div>
           </div>
+        </section>
+        <section className="container py-14 lg:py-20">
+          <ServiceCapabilityVisual serviceSlug={params?.slug || ""} />
         </section>
         <section className="container py-14 lg:py-20">
           <SectionIntro

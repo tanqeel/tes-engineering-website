@@ -76,6 +76,7 @@
 - [x] Create or verify private GitHub source-control handoff without raw archive content, private engineering files, or secrets.
 - [ ] Keep the 2D-to-3D-to-4D implementation evidence-dependent until TES supplies approved staged model/sequence assets; the current static sequence and AI-assisted generic explainer must not be misrepresented as a real project 4D programme.
 - [x] Implement the approved automatic four-stage structural sequence in the Process experience with clear illustrative and non-programme safeguards, accessible controls, and a separate verified-project 4D path for future approved staged assets.
+- [x] Add automatic explanatory visual coverage to approved capability/process contexts that lack project-specific public evidence, while preserving verified project routes and non-project safeguards.
 - [x] Create a clearly labelled AI-assisted illustrative structural assembly sequence that is never represented as real TES project evidence, construction timing, or a client result.
 - [x] Create an accessible four-stage AI-assisted illustrative 2D-to-3D assembly explainer with every stage clearly excluded from real TES project, schedule, erection-order, and client-result claims.
 - [x] Add advanced desktop-pointer micro-interactions with cursor-responsive visuals and engineering-specific type/color reactions while preserving touch and reduced-motion alternatives.
