@@ -1,21 +1,20 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import BrandMark from "./BrandMark";
+import BrandMark, { tesLogoUrl } from "./BrandMark";
 
 describe("TES brand mark", () => {
-  it("renders an integrated transparent engineering monogram with the TES lockup", () => {
+  it("renders only the exact supplied client logo artwork without custom wordmarks or monograms", () => {
     const markup = renderToStaticMarkup(<BrandMark tone="dark" />);
-    expect(markup).toContain('viewBox="0 0 96 54"');
-    expect(markup).toContain(">TES</text>");
-    expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
-    expect(markup).not.toContain("<img");
+    expect(markup).toContain(tesLogoUrl);
+    expect(markup).toContain('alt="Top Engineering Solutions"');
+    expect(markup).not.toContain("TOP ENGINEERING SOLUTIONS</span>");
+    expect(markup).not.toContain("<svg");
   });
 
-  it("can render the building mark without the TES wordmark for standalone hero use", () => {
+  it("keeps the same supplied artwork in the smaller hero placement", () => {
     const markup = renderToStaticMarkup(<BrandMark iconOnly tone="light" />);
-    expect(markup).toContain('viewBox="0 0 38 54"');
-    expect(markup).not.toContain(">TES</text>");
-    expect(markup).not.toContain("TOP ENGINEERING SOLUTIONS");
+    expect(markup).toContain(tesLogoUrl);
+    expect(markup).toContain("w-10");
   });
 });
