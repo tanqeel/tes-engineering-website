@@ -11,4 +11,11 @@ describe("TES brand mark", () => {
     expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
     expect(markup).not.toContain("<img");
   });
+
+  it("can render the building mark without the TES wordmark for standalone hero use", () => {
+    const markup = renderToStaticMarkup(<BrandMark iconOnly tone="light" />);
+    expect(markup).toContain('viewBox="0 0 38 54"');
+    expect(markup).not.toContain(">TES</text>");
+    expect(markup).not.toContain("TOP ENGINEERING SOLUTIONS");
+  });
 });

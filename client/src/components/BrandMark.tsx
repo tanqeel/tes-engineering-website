@@ -2,16 +2,23 @@ import React from "react";
 
 type BrandMarkProps = {
   compact?: boolean;
+  iconOnly?: boolean;
   className?: string;
   tone?: "light" | "dark";
 };
 
-function TESMonogram({ tone }: { tone: "light" | "dark" }) {
+function TESMonogram({
+  tone,
+  showWordmark = true,
+}: {
+  tone: "light" | "dark";
+  showWordmark?: boolean;
+}) {
   const wordColor = tone === "light" ? "#F3F0E7" : "#0B1E29";
   return (
     <svg
       className="block h-auto w-full overflow-visible"
-      viewBox="0 0 96 54"
+      viewBox={showWordmark ? "0 0 96 54" : "0 0 38 54"}
       fill="none"
       aria-hidden="true"
       focusable="false"
@@ -24,23 +31,26 @@ function TESMonogram({ tone }: { tone: "light" | "dark" }) {
         <path d="M5 43h27" />
         <path d="M30 17h8v26h-8" />
       </g>
-      <text
-        x="42"
-        y="40"
-        fill={wordColor}
-        fontFamily="Arial, sans-serif"
-        fontSize="25"
-        fontWeight="800"
-        letterSpacing="-1.6"
-      >
-        TES
-      </text>
+      {showWordmark && (
+        <text
+          x="42"
+          y="40"
+          fill={wordColor}
+          fontFamily="Arial, sans-serif"
+          fontSize="25"
+          fontWeight="800"
+          letterSpacing="-1.6"
+        >
+          TES
+        </text>
+      )}
     </svg>
   );
 }
 
 export default function BrandMark({
   compact = false,
+  iconOnly = false,
   className = "",
   tone = "dark",
 }: BrandMarkProps) {
@@ -52,11 +62,17 @@ export default function BrandMark({
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <span
-        className={compact ? "w-[4.35rem] shrink-0" : "w-[3.85rem] shrink-0"}
+        className={
+          iconOnly
+            ? "w-8 shrink-0"
+            : compact
+              ? "w-[4.35rem] shrink-0"
+              : "w-[3.85rem] shrink-0"
+        }
       >
-        <TESMonogram tone={tone} />
+        <TESMonogram tone={tone} showWordmark={!iconOnly} />
       </span>
-      {!compact && (
+      {!compact && !iconOnly && (
         <span className="leading-none">
           <span
             className={`block font-['Space_Grotesk'] text-[1.38rem] font-bold tracking-[-0.07em] ${nameColor}`}

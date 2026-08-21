@@ -174,7 +174,7 @@ export default function Home() {
           <div className="container relative grid min-h-[calc(100svh-4.5rem)] items-end gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.02fr)_minmax(19rem,0.54fr)] lg:py-20">
             <div className="max-w-4xl pb-2 lg:pb-7">
               <div className="mb-8">
-                <BrandMark compact />
+                <BrandMark iconOnly tone="light" />
               </div>
               <p className="tes-eyebrow">Structural steel engineering</p>
               <h1 className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-paper)]">
