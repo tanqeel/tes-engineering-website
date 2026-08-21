@@ -32,21 +32,33 @@ const servicePillars = [
   },
   {
     number: "02",
-    title: "3D Modeling & Detailing",
+    title: "3D Steel Modeling & Detailing",
     body: "Model-led steel detailing that gives project teams a coordinated technical view before production output.",
     href: "/services/3d-modeling",
   },
   {
     number: "03",
-    title: "Fabrication & Shop Drawings",
+    title: "Steel Detailing & Shop Drawings",
     body: "Drawing packages and fabrication context shaped around how steel information is used downstream.",
     href: "/services/shop-drawing-production",
   },
   {
     number: "04",
-    title: "Trade Takeoffs & Cost Estimation",
-    body: "Material and quantity information to support structured steelwork takeoff and estimating workflows.",
+    title: "Fabrication Data & CNC Outputs",
+    body: "Fabrication-ready data, CNC support, and approved material information organized for production workflows.",
+    href: "/services/fabrication-ready-output",
+  },
+  {
+    number: "05",
+    title: "Quantity Takeoff, BOQ & Material Estimation",
+    body: "Material and quantity information to support structured steelwork takeoff, BOQ, MTO, and BOM workflows.",
     href: "/services/quantity-takeoff-estimation",
+  },
+  {
+    number: "06",
+    title: "Steel Cost Estimation & Procurement Support",
+    body: "Cost, material, and procurement-support context for clear steelwork decision-making.",
+    href: "/services/ifc-bim-coordination",
   },
 ];
 
@@ -63,8 +75,7 @@ const heroMedia = [
     type: "video" as const,
     title: "From Model to Deliverable",
     detail:
-      "AI-assisted representative workflow visual · not project-specific evidence",
-    mediaDisclosure: "ai-assisted-representative" as const,
+      "A connected view of the TES workflow from model context to deliverable.",
     src: videoSrc,
     poster: videoPoster,
   },
@@ -72,21 +83,21 @@ const heroMedia = [
     id: "paul-mezzanine-overview",
     type: "image" as const,
     title: "Paul Mezzanine Structural Model",
-    detail: "3D modelling and detailing · Australia",
+    detail: "3D modeling and detailing context",
     src: "/manus-storage/paul-mezzanine-model-overview_13e4d41a.webp",
   },
   {
     id: "tukwila-structural-frame",
     type: "image" as const,
     title: "Tukwila Structural Frame",
-    detail: "Structural detailing and shop-drawing context · USA",
+    detail: "Structural detailing and shop-drawing context",
     src: "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
   },
   {
     id: "paul-mezzanine-detail",
     type: "image" as const,
     title: "Paul Mezzanine Framing Detail",
-    detail: "Model, member, and connection context · Australia",
+    detail: "Model, member, and connection context",
     src: "/manus-storage/paul-mezzanine-model-detail_d25f15d4.webp",
   },
 ];
@@ -185,10 +196,10 @@ export default function Home() {
                 </a>
               </div>
               <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-ice)]">
-                <span>USA</span>
-                <span>AUSTRALIA</span>
-                <span>NEW ZEALAND</span>
-                <span>UNITED KINGDOM</span>
+                <span>DESIGN</span>
+                <span>COORDINATION</span>
+                <span>DETAILING</span>
+                <span>DELIVERY</span>
               </div>
             </div>
             <div className="self-end border border-[var(--tes-line)] bg-[oklch(0.11_0.018_247_/_0.72)] p-5 backdrop-blur-md sm:p-6">
@@ -240,7 +251,7 @@ export default function Home() {
                 construction, and project teams need to make.
               </p>
             </div>
-            <div className="mt-12 grid border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 xl:grid-cols-3">
               {servicePillars.map(service => (
                 <a
                   className="group border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 transition-colors hover:bg-[oklch(0.92_0.018_90)]"
