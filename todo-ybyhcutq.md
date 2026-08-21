@@ -6,4 +6,4 @@
 - [x] Preserve truthful project evidence, content governance, and replaceable asset interfaces.
 - [x] Verify automated rendering and registry tests for changed hero-media behavior.
 - [x] Verify desktop, tablet, mobile, keyboard, reduced-motion, and direct-route behavior.
-- [ ] Save a verified checkpoint and document the delivered changes.
+- [x] Save a verified checkpoint and document the delivered changes.
