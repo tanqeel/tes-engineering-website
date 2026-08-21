@@ -38,7 +38,7 @@ describe("public project registry contract", () => {
   it("uses one managed public registry path and consistent project summaries", () => {
     const project = findPublicProject(library, "test-frame");
     expect(publicProjectLibraryPath).toBe(
-      "/manus-storage/tes-public-project-library_c73cf378.json"
+      "/manus-storage/tes-public-project-library_8b07aa91.json"
     );
     expect(project).toBe(library.projects[0]);
     expect(publicProjectSummary(library.projects[0])).toBe(
