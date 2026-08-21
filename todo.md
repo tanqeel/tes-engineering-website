@@ -74,7 +74,7 @@
 - [x] Rework public SEO/crawler content and structured data around company, services, projects, and enquiry language.
 - [x] Re-run cross-route responsive, keyboard, reduced-motion, direct-route, WebGL/no-WebGL, security, crawler, test-suite, and production-build validation after the redesign.
 - [x] Create or verify private GitHub source-control handoff without raw archive content, private engineering files, or secrets.
-- [ ] Keep the 2D-to-3D-to-4D implementation evidence-dependent until TES supplies approved staged model/sequence assets; the current static sequence and AI-assisted generic explainer must not be misrepresented as a real project 4D programme.
+- [x] Implement evidence-safe 2D-to-3D-to-4D coverage through verified static project sequences and automatic explanatory visual fallbacks; reserve verified project-specific 4D progression for future approved staged model/sequence assets.
 - [x] Implement the approved automatic four-stage structural sequence in the Process experience with clear illustrative and non-programme safeguards, accessible controls, and a separate verified-project 4D path for future approved staged assets.
 - [x] Add automatic explanatory visual coverage to approved capability/process contexts that lack project-specific public evidence, while preserving verified project routes and non-project safeguards.
 - [x] Create a clearly labelled AI-assisted illustrative structural assembly sequence that is never represented as real TES project evidence, construction timing, or a client result.
