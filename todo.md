@@ -177,3 +177,4 @@
 - [x] Show the TES entrance on every direct homepage load and refresh, without delaying internal navigation.
 - [x] Remove route-loading screens from secondary pages while keeping the entrance on direct homepage loads and refreshes.
 - [x] Make the homepage entrance strictly logo-and-wordmark only, then tagline only, before the website appears.
+- [x] Prevent any overlap between the TES logo-and-wordmark scene and the tagline scene.

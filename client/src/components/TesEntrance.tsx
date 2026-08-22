@@ -7,7 +7,7 @@ type TesEntranceProps = {
   forceOpen?: boolean;
 };
 
-type EntranceStage = "brand" | "clearing" | "tagline";
+type EntranceStage = "brand" | "wiping" | "cleared" | "tagline";
 
 function shouldOpenEntrance() {
   return !hasShownEntranceInDocument;
@@ -31,12 +31,14 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
       return;
     }
 
-    const clearBrandTimer = window.setTimeout(() => setStage("clearing"), 1550);
-    const taglineTimer = window.setTimeout(() => setStage("tagline"), 2050);
-    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4725);
-    const closeTimer = window.setTimeout(() => setIsOpen(false), 5200);
+    const brandWipeTimer = window.setTimeout(() => setStage("wiping"), 1500);
+    const clearBrandTimer = window.setTimeout(() => setStage("cleared"), 2050);
+    const taglineTimer = window.setTimeout(() => setStage("tagline"), 2350);
+    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4900);
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 5380);
 
     return () => {
+      window.clearTimeout(brandWipeTimer);
       window.clearTimeout(clearBrandTimer);
       window.clearTimeout(taglineTimer);
       window.clearTimeout(leaveTimer);

@@ -14,6 +14,9 @@ describe("TesEntrance", () => {
 
     expect(source).toContain("hasShownEntranceInDocument");
     expect(source).not.toContain("sessionStorage");
+    expect(source).toContain('setStage("wiping"), 1500');
+    expect(source).toContain('setStage("cleared"), 2050');
+    expect(source).toContain('setStage("tagline"), 2350');
   });
 
   it("uses only the TES brand lockup first, then only the sequential tagline scene", () => {

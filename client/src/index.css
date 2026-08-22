@@ -569,6 +569,7 @@ html {
   }
 
   .tes-entrance-tagline {
+    visibility: hidden;
     opacity: 0;
     transform: translateY(1.2rem);
     transition:
@@ -576,13 +577,20 @@ html {
       transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .tes-entrance[data-stage="clearing"] .tes-entrance-mark,
+  .tes-entrance[data-stage="wiping"] .tes-entrance-mark,
+  .tes-entrance[data-stage="cleared"] .tes-entrance-mark,
   .tes-entrance[data-stage="tagline"] .tes-entrance-mark {
     opacity: 0;
-    transform: translateY(-4.5rem) scale(0.98);
+    transform: translateY(-5rem) scale(0.98);
+  }
+
+  .tes-entrance[data-stage="cleared"] .tes-entrance-mark,
+  .tes-entrance[data-stage="tagline"] .tes-entrance-mark {
+    visibility: hidden;
   }
 
   .tes-entrance[data-stage="tagline"] .tes-entrance-tagline {
+    visibility: visible;
     opacity: 1;
     transform: translateY(0);
   }
