@@ -11,6 +11,7 @@ import ContactPage from "./pages/ContactPage";
 import ProjectCaseStudy from "./pages/ProjectCaseStudy";
 import ProjectsIndex from "./pages/ProjectsIndex";
 import ServicePage from "./pages/ServicePage";
+import ServicesIndex from "./pages/ServicesIndex";
 import InformationPage from "./pages/InformationPage";
 import AboutPage from "./pages/AboutPage";
 import ProcessPage from "./pages/ProcessPage";
@@ -23,6 +24,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/projects"} component={ProjectsIndex} />
       <Route path={"/projects/:slug"} component={ProjectCaseStudy} />
+      <Route path={"/services"} component={ServicesIndex} />
       <Route path={"/services/:slug"} component={ServicePage} />
       <Route path={"/process"} component={ProcessPage} />
       <Route path={"/about"} component={AboutPage} />

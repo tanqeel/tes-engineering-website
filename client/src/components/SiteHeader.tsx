@@ -12,12 +12,13 @@ import { Link, useLocation } from "wouter";
 import BrandMark from "./BrandMark";
 
 const navigation = [
-  { id: "services", label: "Services", routePrefix: "/services" },
-  { id: "projects", label: "Projects", routePrefix: "/projects" },
-  { id: "process", label: "Our Process", routePrefix: "/process" },
-  { id: "reviews", label: "Client Reviews", routePrefix: "/reviews" },
-  { id: "about", label: "About TES", routePrefix: "/about" },
-  { id: "contact", label: "Contact", routePrefix: "/contact" },
+  { id: "home", label: "Home", route: "/" },
+  { id: "services", label: "Services", route: "/services" },
+  { id: "projects", label: "Projects", route: "/projects" },
+  { id: "process", label: "Our Process", route: "/process" },
+  { id: "reviews", label: "Client Reviews", route: "/reviews" },
+  { id: "about", label: "About TES", route: "/about" },
+  { id: "contact", label: "Contact", route: "/contact" },
 ] as const;
 
 type NavigationId = (typeof navigation)[number]["id"];
@@ -42,50 +43,10 @@ export default function SiteHeader() {
       return;
     }
 
-    const matched = navigation.find(item =>
-      location.startsWith(item.routePrefix)
+    const matched = navigation.find(
+      item => item.route !== "/" && location.startsWith(item.route)
     );
     setActiveId(matched?.id ?? null);
-  }, [location]);
-
-  useEffect(() => {
-    if (location !== "/" || typeof window === "undefined") return;
-
-    const sections = navigation
-      .map(item => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => section !== null);
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        if (window.scrollY < window.innerHeight * 0.35) {
-          setActiveId(null);
-          return;
-        }
-
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveId(visible[0].target.id as NavigationId);
-        }
-      },
-      { rootMargin: "-32% 0px -54% 0px", threshold: [0.08, 0.28, 0.56] }
-    );
-
-    const resetIndicatorInHero = () => {
-      if (window.scrollY < window.innerHeight * 0.35) {
-        setActiveId(null);
-      }
-    };
-
-    sections.forEach(section => observer.observe(section));
-    window.addEventListener("scroll", resetIndicatorInHero, { passive: true });
-    resetIndicatorInHero();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", resetIndicatorInHero);
-    };
   }, [location]);
 
   useEffect(() => {
@@ -110,23 +71,6 @@ export default function SiteHeader() {
     return () => window.removeEventListener("resize", updateIndicator);
   }, [displayId]);
 
-  const handleSectionNavigation = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    id: NavigationId
-  ) => {
-    if (location !== "/") return;
-
-    event.preventDefault();
-    setActiveId(id);
-    window.history.replaceState(null, "", `/#${id}`);
-    document.getElementById(id)?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "start",
-    });
-  };
-
   return (
     <header className="sticky top-0 z-40 border-b border-[oklch(0.18_0.02_246_/_0.14)] bg-[oklch(0.955_0.01_88_/_0.96)] text-[var(--tes-deep)] backdrop-blur-xl">
       <div className="container flex min-h-[4.75rem] items-center justify-between gap-5 sm:min-h-20">
@@ -147,7 +91,7 @@ export default function SiteHeader() {
           {navigation.map(item => (
             <Link
               className="text-xs font-semibold tracking-[0.08em] text-[oklch(0.31_0.035_226)] transition-colors hover:text-[var(--tes-deep)]"
-              href={`/#${item.id}`}
+              href={item.route}
               key={item.id}
               onBlur={() => {
                 window.requestAnimationFrame(() => {
@@ -156,7 +100,6 @@ export default function SiteHeader() {
                   }
                 });
               }}
-              onClick={event => handleSectionNavigation(event, item.id)}
               onFocus={() => setFocusedId(item.id)}
               onMouseEnter={() => setHoveredId(item.id)}
               ref={node => {
@@ -211,8 +154,7 @@ export default function SiteHeader() {
                 <SheetClose asChild key={item.id}>
                   <Link
                     className="flex items-center justify-between border-b border-[var(--tes-line)] py-5 font-['Space_Grotesk'] text-xl tracking-[-0.04em] text-[var(--tes-paper)]"
-                    href={`/#${item.id}`}
-                    onClick={event => handleSectionNavigation(event, item.id)}
+                    href={item.route}
                   >
                     <span>{item.label}</span>
                     <span className="text-xs tracking-[0.14em] text-[var(--tes-orange)]">

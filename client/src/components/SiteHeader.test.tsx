@@ -7,7 +7,7 @@ import { Router } from "wouter";
 import SiteHeader from "./SiteHeader";
 
 describe("SiteHeader", () => {
-  it("uses in-app links so primary and mobile navigation do not trigger a full-page loader", () => {
+  it("uses in-app links to dedicated full-page destinations without a route-loading screen", () => {
     const source = readFileSync(
       fileURLToPath(new URL("./SiteHeader.tsx", import.meta.url)),
       "utf8"
@@ -16,27 +16,34 @@ describe("SiteHeader", () => {
     expect(source).toContain('import { Link, useLocation } from "wouter"');
     expect(source).toContain("<Link");
     expect(source).toContain("tes-nav-indicator");
-    expect(source).toContain("IntersectionObserver");
-    expect(source).toContain("window.scrollY < window.innerHeight * 0.35");
     expect(source).toContain(
       '<a\n          className="group inline-flex items-center gap-3"'
     );
     expect(source).toContain('aria-label="Top Engineering Solutions home"');
-    expect(source).toContain("<Link");
+    expect(source).toContain('{ id: "home", label: "Home", route: "/" }');
+    expect(source).toContain(
+      '{ id: "services", label: "Services", route: "/services" }'
+    );
+    expect(source).toContain("href={item.route}");
     expect(source.indexOf('label: "Client Reviews"')).toBeLessThan(
       source.indexOf('label: "About TES"')
     );
   });
 
-  it("includes the approved Client Reviews destination in shared navigation", () => {
+  it("includes Home and direct full-page destinations in shared navigation", () => {
     const markup = renderToStaticMarkup(
       <Router ssrPath="/">
         <SiteHeader />
       </Router>
     );
 
-    expect(markup).toContain("Client Reviews");
-    expect(markup).toContain('href="/#reviews"');
+    expect(markup).toContain("Home");
+    expect(markup).toContain('href="/services"');
+    expect(markup).toContain('href="/projects"');
+    expect(markup).toContain('href="/process"');
+    expect(markup).toContain('href="/reviews"');
+    expect(markup).toContain('href="/about"');
+    expect(markup).toContain('href="/contact"');
     expect(markup).toContain("min-h-[4.75rem]");
     expect(markup).toContain("sm:min-h-20");
   });

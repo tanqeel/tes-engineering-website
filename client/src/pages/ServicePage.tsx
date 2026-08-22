@@ -20,7 +20,8 @@ import {
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
 
-const serviceDetails: Record<
+// eslint-disable-next-line react-refresh/only-export-components
+export const serviceDetails: Record<
   string,
   {
     name: string;
@@ -194,7 +195,7 @@ export default function ServicePage() {
           <div className="container py-9 lg:py-14">
             <Link
               className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-ice)] transition-colors hover:text-[var(--tes-orange)]"
-              href="/"
+              href="/services"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" /> TES SERVICES
             </Link>
