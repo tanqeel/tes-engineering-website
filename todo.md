@@ -171,3 +171,4 @@
 - [x] Replace external-profile specialist details with TES-specific CEO and Director responsibilities, leadership vision, and profile links only.
 - [x] Add a directly clickable LinkedIn action inside each revealed leadership information panel.
 - [x] Remove the cursor-following technical glow while preserving normal hover and focus states.
+- [x] Adapt the observable loading rhythm from the supplied Infinity reference into an original TES first-visit entrance.
