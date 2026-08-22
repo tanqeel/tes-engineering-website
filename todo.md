@@ -148,3 +148,4 @@
 - [x] Add an accessible first-visit TES brand entrance that shows the logo, wordmark, and “Engineering built on precision” before revealing the homepage.
 - [x] Refine all TES logo placements so the approved mark reads as a native design element rather than a pasted image on light and dark surfaces.
 - [x] Add a Client Reviews navigation item linking directly to the approved TES testimonial page on desktop and mobile.
+- [x] Reduce the shared TES header to a balanced medium height while preserving responsive brand and navigation proportions.

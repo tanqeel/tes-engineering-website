@@ -9,5 +9,7 @@ describe("SiteHeader", () => {
 
     expect(markup).toContain("Client Reviews");
     expect(markup).toContain('href="/reviews"');
+    expect(markup).toContain("min-h-[4.75rem]");
+    expect(markup).toContain("sm:min-h-20");
   });
 });
