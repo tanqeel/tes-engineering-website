@@ -7,6 +7,8 @@ type TesEntranceProps = {
   forceOpen?: boolean;
 };
 
+type EntranceStage = "brand" | "tagline";
+
 function shouldOpenEntrance() {
   if (typeof window === "undefined") return false;
   return window.sessionStorage.getItem(entranceKey) !== "true";
@@ -15,6 +17,7 @@ function shouldOpenEntrance() {
 export default function TesEntrance({ forceOpen }: TesEntranceProps) {
   const [isOpen, setIsOpen] = useState(() => forceOpen ?? shouldOpenEntrance());
   const [isLeaving, setIsLeaving] = useState(false);
+  const [stage, setStage] = useState<EntranceStage>("brand");
 
   useEffect(() => {
     if (!isOpen || forceOpen) return;
@@ -29,10 +32,12 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
       return;
     }
 
-    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4200);
-    const closeTimer = window.setTimeout(() => setIsOpen(false), 4680);
+    const taglineTimer = window.setTimeout(() => setStage("tagline"), 1650);
+    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4250);
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 4730);
 
     return () => {
+      window.clearTimeout(taglineTimer);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(closeTimer);
     };
@@ -44,6 +49,7 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
     <div
       className="tes-entrance fixed inset-0 z-[100] grid place-items-center bg-[var(--tes-deep)] px-6 text-[var(--tes-paper)]"
       data-leaving={isLeaving}
+      data-stage={stage}
       role="status"
       aria-label="Opening Top Engineering Solutions"
     >
@@ -72,8 +78,14 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
             </p>
           </div>
         </div>
-        <div className="tes-entrance-rule relative mt-12 h-px w-16 bg-[var(--tes-orange)]" />
-        <p className="tes-entrance-tagline relative mt-8 font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-paper)]">
+        <div
+          className="tes-entrance-rule relative mt-12 h-px w-16 bg-[var(--tes-orange)]"
+          aria-hidden="true"
+        />
+        <p
+          className="tes-entrance-tagline relative mt-8 font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-paper)]"
+          aria-hidden={stage !== "tagline"}
+        >
           Engineering built on precision.
         </p>
       </div>

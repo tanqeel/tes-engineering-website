@@ -603,18 +603,31 @@ html {
     filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.12));
   }
 
-  .tes-entrance-mark,
+  .tes-entrance-mark {
+    animation: tes-entrance-reveal 720ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    transition:
+      opacity 420ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
   .tes-entrance-rule,
   .tes-entrance-tagline {
-    animation: tes-entrance-reveal 720ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    opacity: 0;
+    transform: translateY(0.85rem);
+    transition:
+      opacity 520ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .tes-entrance-rule {
-    animation-delay: 180ms;
+  .tes-entrance[data-stage="tagline"] .tes-entrance-mark {
+    opacity: 0;
+    transform: translateY(-0.75rem) scale(0.98);
   }
 
-  .tes-entrance-tagline {
-    animation-delay: 280ms;
+  .tes-entrance[data-stage="tagline"] .tes-entrance-rule,
+  .tes-entrance[data-stage="tagline"] .tes-entrance-tagline {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   @keyframes tes-entrance-reveal {
