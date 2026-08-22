@@ -186,3 +186,4 @@
 - [x] Set the entrance descriptor and “precision.” emphasis to the cyan TES accent.
 - [x] Add Home to the primary navigation and route every primary link to its dedicated full-page view.
 - [x] Remove the blank grid-only phase before the homepage entrance logo and wordmark.
+- [x] Replace the thin workflow media with a cohesive rotating generated engineering visual sequence, verified at desktop and mobile widths.

@@ -16,7 +16,7 @@ import SectionIntro from "@/components/SectionIntro";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import TesEntrance from "@/components/TesEntrance";
-import VideoModule from "@/components/VideoModule";
+import WorkflowVisualSequence from "@/components/WorkflowVisualSequence";
 import WorkflowRail from "@/components/WorkflowRail";
 import { approvedReviews } from "@/content/reviews";
 import { reviewPresentation } from "@/content/reviewPresentation";
@@ -27,7 +27,7 @@ import {
   loadPublicProjectLibrary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
-import { heroMedia, videoPoster, videoSrc } from "@/content/heroMedia";
+import { heroMedia } from "@/content/heroMedia";
 
 const servicePillars = [
   {
@@ -465,18 +465,13 @@ export default function Home() {
                 From model to deliverable.
               </h2>
               <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
-                A silent TES-branded workflow visual introduces the relationship
-                between structural linework, steel context, quantities, and
-                delivery without making a project-specific claim.
+                A paced visual sequence introduces the relationship between
+                structural context, coordinated models, technical detailing, and
+                fabrication-ready output without making a project-specific
+                claim.
               </p>
             </div>
-            <VideoModule
-              title="From Model to Deliverable"
-              caption="A representative TES workflow visual. It is muted by default and can be paused at any time."
-              videoSrc={videoSrc}
-              posterSrc={videoPoster}
-              mediaDisclosure="ai-assisted-representative"
-            />
+            <WorkflowVisualSequence />
           </div>
         </section>
 
