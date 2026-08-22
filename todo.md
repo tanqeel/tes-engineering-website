@@ -154,3 +154,4 @@
 - [x] Add a pointer-responsive orange highlight treatment to key TES headlines without affecting normal text selection.
 - [x] Extend the first-visit TES brand entrance so visitors can comfortably read the logo, wordmark, and tagline before it reveals the homepage.
 - [x] Restore the exact approved TES logo artwork across all placements, retaining only format, sizing, loading, and surface-presentation improvements.
+- [x] Add a carefully generated, realistic illustrative engineering visual beside the controlled project-output gallery without presenting it as project evidence.

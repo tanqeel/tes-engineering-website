@@ -20,6 +20,7 @@ import TesEntrance from "@/components/TesEntrance";
 import VideoModule from "@/components/VideoModule";
 import WorkflowRail from "@/components/WorkflowRail";
 import { approvedReviews } from "@/content/reviews";
+import { illustrativeCoordinationVisual } from "@/content/illustrativeVisuals";
 import {
   loadPublicProjectLibrary,
   type PublicLibraryProject,
@@ -310,9 +311,20 @@ export default function Home() {
                 context. The public display stays focused on selected outputs
                 rather than raw source files.
               </p>
+              <figure className="mt-7 overflow-hidden border border-[var(--tes-line)] bg-[oklch(0.13_0.02_247)]">
+                <img
+                  className="aspect-[1.7] w-full object-cover"
+                  src={illustrativeCoordinationVisual.src}
+                  alt={illustrativeCoordinationVisual.alt}
+                  loading="lazy"
+                />
+                <figcaption className="border-t border-[var(--tes-line)] px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.13em] text-[var(--tes-mist)]">
+                  {illustrativeCoordinationVisual.caption}
+                </figcaption>
+              </figure>
               {paulMezzanine && (
                 <a
-                  className="tes-button-primary mt-9"
+                  className="tes-button-primary mt-7"
                   href={`/projects/${paulMezzanine.slug}`}
                 >
                   Explore project outputs{" "}
