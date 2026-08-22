@@ -111,6 +111,12 @@ describe("TES experience primitives", () => {
     expect(leadershipMarkup).toContain("Clear coordination");
     expect(leadershipMarkup).toContain("TES CEO");
     expect(leadershipMarkup).toContain("Professional profile");
+    expect(leadershipMarkup).toContain("View LinkedIn profile");
+    expect(leadershipMarkup).toContain(
+      'href="https://www.linkedin.com/in/engr-muhammad-imran-92a49921a"'
+    );
+    expect(leadershipMarkup).toContain('target="_blank"');
+    expect(leadershipMarkup).toContain('rel="noreferrer"');
     expect(sectionMarkup).toContain("Selected project outputs");
     expect(sectionMarkup).toContain('href="/projects"');
     expect(workflowMarkup).toContain("ACTIVE STAGE / 01");
