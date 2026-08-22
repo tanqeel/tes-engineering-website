@@ -54,13 +54,9 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
       role="status"
       aria-label="Opening Top Engineering Solutions"
     >
-      <div className="relative flex max-w-2xl flex-col items-center text-center">
+      <div className="relative flex min-h-[13rem] w-full max-w-2xl items-center justify-center text-center sm:min-h-[15rem]">
         <div
-          className="tes-entrance-grid absolute inset-x-[-16vw] top-1/2 h-[60vh] -translate-y-1/2"
-          aria-hidden="true"
-        />
-        <div
-          className="tes-entrance-mark relative flex items-center gap-4"
+          className="tes-entrance-mark absolute flex items-center gap-4"
           aria-hidden={stage !== "brand"}
         >
           <img
@@ -82,12 +78,8 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
             </p>
           </div>
         </div>
-        <div
-          className="tes-entrance-rule relative mt-12 h-px w-16 bg-[var(--tes-orange)]"
-          aria-hidden="true"
-        />
         <p
-          className="tes-entrance-tagline relative mt-8 font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-paper)]"
+          className="tes-entrance-tagline absolute font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-paper)]"
           aria-hidden={stage !== "tagline"}
         >
           <span className="tes-entrance-tagline-word" data-order="0">

@@ -16,7 +16,7 @@ describe("TesEntrance", () => {
     expect(source).not.toContain("sessionStorage");
   });
 
-  it("starts with the TES brand lockup before the clearing and sequential tagline scenes", () => {
+  it("uses only the TES brand lockup first, then only the sequential tagline scene", () => {
     const markup = renderToStaticMarkup(<TesEntrance forceOpen />);
 
     expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
@@ -28,6 +28,8 @@ describe("TesEntrance", () => {
     expect(markup).toContain('data-stage="brand"');
     expect(markup).toContain('aria-hidden="false"');
     expect(markup).toContain('aria-hidden="true"');
+    expect(markup).not.toContain("tes-entrance-grid");
+    expect(markup).not.toContain("tes-entrance-rule");
     expect(markup).toContain('role="status"');
   });
 });

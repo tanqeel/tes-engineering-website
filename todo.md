@@ -176,3 +176,4 @@
 - [x] Keep the TES entrance wordmark typography consistent throughout the loading sequence.
 - [x] Show the TES entrance on every direct homepage load and refresh, without delaying internal navigation.
 - [x] Remove route-loading screens from secondary pages while keeping the entrance on direct homepage loads and refreshes.
+- [x] Make the homepage entrance strictly logo-and-wordmark only, then tagline only, before the website appears.
