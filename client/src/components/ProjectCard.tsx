@@ -1,5 +1,6 @@
 import { ArrowUpRight, Boxes } from "lucide-react";
 import React from "react";
+import { getProjectCapabilityVisual } from "@/content/capabilityVisuals";
 import type { PublicLibraryProject } from "@/lib/publicProjectLibrary";
 
 export default function ProjectCard({
@@ -10,32 +11,30 @@ export default function ProjectCard({
   priority?: boolean;
 }) {
   const modelAvailable = Boolean(project.modelUrl);
+  const capabilityVisual = getProjectCapabilityVisual(project.serviceSlugs);
   return (
     <article className="tes-project-card group overflow-hidden">
       <a
         href={`/projects/${project.slug}`}
         className="block focus-visible:outline-none"
       >
-        <div className="relative aspect-[1.3] overflow-hidden bg-[var(--tes-paper)] p-2">
-          {project.imageUrl ? (
-            <img
-              className="size-full object-contain object-center mix-blend-multiply transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
-              src={project.imageUrl}
-              alt={`${project.title}: selected ${project.outputs[0]?.title || "project output"}`}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : "auto"}
-            />
-          ) : (
-            <div
-              className="tes-grid-surface size-full bg-[var(--tes-paper)]"
-              aria-hidden="true"
-            />
-          )}
+        <div className="relative aspect-[1.3] overflow-hidden bg-[var(--tes-deep)]">
+          <img
+            className="size-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.035]"
+            src={capabilityVisual.imageUrl}
+            alt={capabilityVisual.alt}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-[oklch(0.1_0.018_247_/_0.58)] via-transparent to-[oklch(0.1_0.018_247_/_0.16)]"
+            aria-hidden="true"
+          />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
             <span className="tes-project-chip">
               {project.tier === "flagship"
                 ? "Featured project"
-                : "Project output"}
+                : "Project context"}
             </span>
             {modelAvailable && (
               <span

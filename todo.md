@@ -142,3 +142,4 @@
 - [x] Organize every validated quote submission into a professional, complete WhatsApp and email draft that opens in the visitor’s chosen app without paid APIs.
 - [x] Remove the unstyled white/text-and-logo flash that appears during navigation across public TES routes.
 - [x] Replace public country-limited availability wording with accurate worldwide TES service language.
+- [x] Replace Services and Projects section imagery with a coherent original generated engineering visual system while retaining evidence-safe project detail boundaries.

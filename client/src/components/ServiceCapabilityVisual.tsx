@@ -1,69 +1,12 @@
 import React from "react";
-
-type ServiceVisual = {
-  imageUrl: string;
-  title: string;
-  description: string;
-  alt: string;
-};
-
-const visuals: Record<string, ServiceVisual> = {
-  "structural-steel-detailing": {
-    imageUrl:
-      "/manus-storage/tes-service-model-coordination-explainer_47647bdd.png",
-    title: "Structural design context",
-    description:
-      "A visual explanation of how drawing context can transition into a coordinated structural frame.",
-    alt: "Illustrative structural steel frame transitioning from 2D drafting context to a coordinated model.",
-  },
-  "3d-modeling": {
-    imageUrl:
-      "/manus-storage/tes-service-model-coordination-explainer_47647bdd.png",
-    title: "Model and detailing context",
-    description:
-      "A visual explanation of coordinated structural members and model-led spatial review.",
-    alt: "Illustrative coordinated structural steel model with drafting context.",
-  },
-  "shop-drawing-production": {
-    imageUrl:
-      "/manus-storage/tes-service-fabrication-output-explainer_2c6edb31.png",
-    title: "Detail and drawing context",
-    description:
-      "A visual explanation of how connection and drawing context can support fabrication-oriented communication.",
-    alt: "Illustrative steel connection with simplified fabrication drawing context.",
-  },
-  "quantity-takeoff-estimation": {
-    imageUrl:
-      "/manus-storage/tes-service-quantity-context-explainer_88523225.png",
-    title: "Quantity and material context",
-    description:
-      "A visual explanation of how structural members can be organized for quantity and material context.",
-    alt: "Illustrative structural steel frame with abstract material-quantity organization context.",
-  },
-  "ifc-bim-coordination": {
-    imageUrl:
-      "/manus-storage/tes-service-model-coordination-explainer_47647bdd.png",
-    title: "Cost and procurement context",
-    description:
-      "A visual explanation of how coordinated steel information can support cost and procurement decisions.",
-    alt: "Illustrative coordinated structural steel model with drafting context.",
-  },
-  "fabrication-ready-output": {
-    imageUrl:
-      "/manus-storage/tes-service-fabrication-output-explainer_2c6edb31.png",
-    title: "Fabrication data context",
-    description:
-      "A visual explanation of connection detail and fabrication-oriented output context.",
-    alt: "Illustrative steel connection with simplified fabrication drawing context.",
-  },
-};
+import { getCapabilityVisual } from "@/content/capabilityVisuals";
 
 export default function ServiceCapabilityVisual({
   serviceSlug,
 }: {
   serviceSlug: string;
 }) {
-  const visual = visuals[serviceSlug];
+  const visual = getCapabilityVisual(serviceSlug);
   if (!visual) return null;
 
   return (

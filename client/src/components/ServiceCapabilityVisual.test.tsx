@@ -13,7 +13,7 @@ describe("ServiceCapabilityVisual", () => {
     expect(markup).toContain("Model and detailing context");
     expect(markup).toContain("Relevant public project work is presented below");
     expect(markup).toContain(
-      "/manus-storage/tes-service-model-coordination-explainer_47647bdd.png"
+      "/manus-storage/tes-service-3d-modeling_474ac772.jpg"
     );
   });
 
