@@ -1,7 +1,8 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
+import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AnalyticsEvents from "./components/AnalyticsEvents";
 import SeoHead from "./components/SeoHead";
@@ -39,6 +40,20 @@ function Router() {
   );
 }
 
+function ScrollToTop() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    if (location.includes("#")) {
+      return;
+    }
+
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  return null;
+}
+
 // NOTE: About Theme
 // - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
 //   to keep consistent foreground/background color across components
@@ -55,6 +70,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <SeoHead />
+          <ScrollToTop />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

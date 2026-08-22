@@ -190,3 +190,4 @@
 - [x] Review the attached TES website instructions and complete the requested read-only audit without implementation.
 - [x] Perform a read-only cross-device TES audit and report findings without changing implementation. Desktop, laptop, tablet, and mobile rendered-route checks; live navigation; visible keyboard focus; form validation; and responsive case-study inspection are documented in the audit report. No website implementation changes were made.
 - [x] Remove the duplicate TES logo-and-wordmark stage during the homepage opening sequence.
+- [x] Reset scroll to the top whenever a primary navigation item opens a different full page, verified by navigating from a deep homepage position to Services.
