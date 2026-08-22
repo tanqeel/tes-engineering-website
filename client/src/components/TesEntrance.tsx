@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { TES_CLIENT_LOGO_SRC } from "./BrandMark";
 
-const entranceKey = "tes-home-entrance-seen";
+let hasShownEntranceInDocument = false;
 
 type TesEntranceProps = {
   forceOpen?: boolean;
@@ -10,8 +10,7 @@ type TesEntranceProps = {
 type EntranceStage = "brand" | "clearing" | "tagline";
 
 function shouldOpenEntrance() {
-  if (typeof window === "undefined") return false;
-  return window.sessionStorage.getItem(entranceKey) !== "true";
+  return !hasShownEntranceInDocument;
 }
 
 export default function TesEntrance({ forceOpen }: TesEntranceProps) {
@@ -22,7 +21,7 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
   useEffect(() => {
     if (!isOpen || forceOpen) return;
 
-    window.sessionStorage.setItem(entranceKey, "true");
+    hasShownEntranceInDocument = true;
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
