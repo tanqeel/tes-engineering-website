@@ -568,6 +568,12 @@ html {
     mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
   }
 
+  .tes-brand-symbol {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.12));
+  }
+
   .tes-entrance-mark,
   .tes-entrance-rule,
   .tes-entrance-tagline {
