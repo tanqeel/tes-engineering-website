@@ -87,4 +87,11 @@ export const approvedReviews: ApprovedReview[] = [
       "The main thing we needed was accurate shop drawings delivered on time because our own customer schedules were tight. TES consistently met the drawing deadlines and the quality was where we needed it to be. Having the drawings ready when promised helped us keep our fabrication schedule on track.",
     services: ["Shop Drawings", "Steel Detailing", "Schedule Support"],
   },
+  {
+    id: "review-12",
+    name: "Kevin Adam",
+    quote:
+      "We needed detailed shop drawings for a steel project and TES delivered exactly what our team needed. The detailing was clear, practical and required very little follow-up from our side. Good work and a smooth process overall.",
+    services: ["Shop Drawings", "Steel Detailing"],
+  },
 ];
