@@ -32,10 +32,10 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
     }
 
     const brandWipeTimer = window.setTimeout(() => setStage("wiping"), 1500);
-    const clearBrandTimer = window.setTimeout(() => setStage("cleared"), 2050);
-    const taglineTimer = window.setTimeout(() => setStage("tagline"), 2350);
-    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4900);
-    const closeTimer = window.setTimeout(() => setIsOpen(false), 5380);
+    const clearBrandTimer = window.setTimeout(() => setStage("cleared"), 2020);
+    const taglineTimer = window.setTimeout(() => setStage("tagline"), 2200);
+    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 3700);
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 4220);
 
     return () => {
       window.clearTimeout(brandWipeTimer);
@@ -84,22 +84,9 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
           className="tes-entrance-tagline absolute font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-paper)]"
           aria-hidden={stage !== "tagline"}
         >
-          <span className="tes-entrance-tagline-word" data-order="0">
-            Engineering
-          </span>{" "}
-          <span className="tes-entrance-tagline-word" data-order="1">
-            built
-          </span>
+          Engineering built
           <br />
-          <span className="tes-entrance-tagline-word" data-order="2">
-            on
-          </span>{" "}
-          <span
-            className="tes-entrance-tagline-word text-[var(--tes-orange)]"
-            data-order="3"
-          >
-            precision.
-          </span>
+          on <span className="text-[var(--tes-orange)]">precision.</span>
         </p>
       </div>
     </div>

@@ -15,19 +15,20 @@ describe("TesEntrance", () => {
     expect(source).toContain("hasShownEntranceInDocument");
     expect(source).not.toContain("sessionStorage");
     expect(source).toContain('setStage("wiping"), 1500');
-    expect(source).toContain('setStage("cleared"), 2050');
-    expect(source).toContain('setStage("tagline"), 2350');
+    expect(source).toContain('setStage("cleared"), 2020');
+    expect(source).toContain('setStage("tagline"), 2200');
+    expect(source).toContain("setIsLeaving(true), 3700");
+    expect(source).toContain("setIsOpen(false), 4220");
   });
 
-  it("uses only the TES brand lockup first, then only the sequential tagline scene", () => {
+  it("uses only the TES brand lockup first, then only the complete tagline scene", () => {
     const markup = renderToStaticMarkup(<TesEntrance forceOpen />);
 
     expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
-    expect(markup).toContain(">Engineering</span>");
+    expect(markup).toContain("Engineering built");
     expect(markup).toContain(">precision.</span>");
     expect(markup).toContain("tes-entrance-wordmark");
-    expect(markup).toContain('data-order="0"');
-    expect(markup).toContain('data-order="3"');
+    expect(markup).not.toContain("tes-entrance-tagline-word");
     expect(markup).toContain('data-stage="brand"');
     expect(markup).toContain('aria-hidden="false"');
     expect(markup).toContain('aria-hidden="true"');

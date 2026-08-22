@@ -23,3 +23,16 @@ describe("TES entrance wordmark treatment", () => {
     expect(stylesheet).not.toContain("clip-path: inset(0 100% 0 0)");
   });
 });
+
+describe("TES entrance exit timing", () => {
+  it("allows the tagline to finish its upward exit before the entrance closes", () => {
+    expect(stylesheet).toContain(
+      '.tes-entrance[data-leaving="true"] .tes-entrance-tagline'
+    );
+    expect(stylesheet).toContain("transform: translateY(-5rem)");
+    expect(stylesheet).toContain("pointer-events: none");
+    expect(stylesheet).not.toContain(
+      '.tes-entrance[data-leaving="true"] {\n    visibility: hidden'
+    );
+  });
+});

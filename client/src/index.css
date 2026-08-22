@@ -559,8 +559,7 @@ html {
   }
 
   .tes-entrance[data-leaving="true"] {
-    visibility: hidden;
-    opacity: 0;
+    pointer-events: none;
   }
 
   .tes-brand-symbol {
@@ -570,11 +569,11 @@ html {
   }
 
   .tes-entrance-mark {
-    animation: tes-entrance-brand-resolve 860ms cubic-bezier(0.23, 1, 0.32, 1)
+    animation: tes-entrance-brand-resolve 520ms cubic-bezier(0.23, 1, 0.32, 1)
       both;
     transition:
-      opacity 420ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+      opacity 520ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .tes-entrance-wordmark {
@@ -609,30 +608,9 @@ html {
     transform: translateY(0);
   }
 
-  .tes-entrance-tagline-word {
-    display: inline-block;
+  .tes-entrance[data-leaving="true"] .tes-entrance-tagline {
     opacity: 0;
-    transform: translateY(0.58em);
-    transition:
-      opacity 430ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 430ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .tes-entrance[data-stage="tagline"] .tes-entrance-tagline-word {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .tes-entrance-tagline-word[data-order="1"] {
-    transition-delay: 85ms;
-  }
-
-  .tes-entrance-tagline-word[data-order="2"] {
-    transition-delay: 170ms;
-  }
-
-  .tes-entrance-tagline-word[data-order="3"] {
-    transition-delay: 255ms;
+    transform: translateY(-5rem);
   }
 
   @keyframes tes-entrance-brand-resolve {
