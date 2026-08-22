@@ -17,7 +17,11 @@ describe("SiteHeader", () => {
     expect(source).toContain("<Link");
     expect(source).toContain("tes-nav-indicator");
     expect(source).toContain("IntersectionObserver");
+    expect(source).toContain("window.scrollY < window.innerHeight * 0.35");
     expect(source).not.toContain("<a\n              className=");
+    expect(source.indexOf('label: "Client Reviews"')).toBeLessThan(
+      source.indexOf('label: "About TES"')
+    );
   });
 
   it("includes the approved Client Reviews destination in shared navigation", () => {

@@ -15,8 +15,8 @@ const navigation = [
   { id: "services", label: "Services", routePrefix: "/services" },
   { id: "projects", label: "Projects", routePrefix: "/projects" },
   { id: "process", label: "Our Process", routePrefix: "/process" },
-  { id: "about", label: "About TES", routePrefix: "/about" },
   { id: "reviews", label: "Client Reviews", routePrefix: "/reviews" },
+  { id: "about", label: "About TES", routePrefix: "/about" },
   { id: "contact", label: "Contact", routePrefix: "/contact" },
 ] as const;
 
@@ -58,6 +58,11 @@ export default function SiteHeader() {
 
     const observer = new IntersectionObserver(
       entries => {
+        if (window.scrollY < window.innerHeight * 0.35) {
+          setActiveId(null);
+          return;
+        }
+
         const visible = entries
           .filter(entry => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -68,8 +73,19 @@ export default function SiteHeader() {
       { rootMargin: "-32% 0px -54% 0px", threshold: [0.08, 0.28, 0.56] }
     );
 
+    const resetIndicatorInHero = () => {
+      if (window.scrollY < window.innerHeight * 0.35) {
+        setActiveId(null);
+      }
+    };
+
     sections.forEach(section => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", resetIndicatorInHero, { passive: true });
+    resetIndicatorInHero();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", resetIndicatorInHero);
+    };
   }, [location]);
 
   useEffect(() => {

@@ -179,3 +179,4 @@
 - [x] Make the homepage entrance strictly logo-and-wordmark only, then tagline only, before the website appears.
 - [x] Prevent any overlap between the TES logo-and-wordmark scene and the tagline scene.
 - [x] Add one animated desktop navigation indicator driven by hover, keyboard focus, active route, and homepage section visibility.
+- [x] Reorder primary navigation as Services, Projects, Our Process, Client Reviews, About TES, and Contact.
