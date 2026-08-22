@@ -99,7 +99,7 @@ export default function Home() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(
       () => setHeroIndex(index => (index + 1) % heroMedia.length),
-      6500
+      4600
     );
     return () => window.clearInterval(timer);
   }, []);
