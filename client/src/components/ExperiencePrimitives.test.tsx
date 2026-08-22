@@ -2,7 +2,6 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { approvedReviews } from "@/content/reviews";
-import EngineeringPointerField from "./EngineeringPointerField";
 import LeadershipCard from "./LeadershipCard";
 import ProjectCard from "./ProjectCard";
 import ProjectOutputGallery from "./ProjectOutputGallery";
@@ -91,7 +90,6 @@ describe("TES experience primitives", () => {
     const emptyGalleryMarkup = renderToStaticMarkup(
       <ProjectOutputGallery projectTitle="Test Frame" outputs={[]} />
     );
-    const pointerMarkup = renderToStaticMarkup(<EngineeringPointerField />);
     const storyMarkup = renderToStaticMarkup(
       <ProjectStoryBlocks
         evidence={{
@@ -134,8 +132,6 @@ describe("TES experience primitives", () => {
       "Public project output is being prepared."
     );
     expect(emptyGalleryMarkup).toContain("Source files are not exposed");
-    expect(pointerMarkup).toContain("tes-pointer-field");
-    expect(pointerMarkup).toContain('aria-hidden="true"');
     expect(storyMarkup).toContain("CHALLENGE");
     expect(storyMarkup).toContain("SOLUTION");
     expect(storyMarkup).toContain("PROCESS");

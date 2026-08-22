@@ -487,46 +487,6 @@ html {
     backdrop-filter: blur(0.75rem);
   }
 
-  .tes-pointer-field {
-    position: fixed;
-    z-index: 80;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background:
-      radial-gradient(
-        15rem circle at var(--tes-pointer-x, -20rem)
-          var(--tes-pointer-y, -20rem),
-        oklch(0.69 0.105 205 / 15%),
-        transparent 66%
-      ),
-      radial-gradient(
-        4rem circle at var(--tes-pointer-x, -20rem) var(--tes-pointer-y, -20rem),
-        oklch(0.76 0.155 53 / 14%),
-        transparent 75%
-      );
-    transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  html[data-tes-pointer="active"] .tes-pointer-field {
-    opacity: 1;
-  }
-
-  html[data-tes-pointer-zone="interactive"] .tes-pointer-field {
-    background:
-      radial-gradient(
-        17rem circle at var(--tes-pointer-x, -20rem)
-          var(--tes-pointer-y, -20rem),
-        oklch(0.76 0.155 53 / 18%),
-        transparent 66%
-      ),
-      radial-gradient(
-        4rem circle at var(--tes-pointer-x, -20rem) var(--tes-pointer-y, -20rem),
-        oklch(0.69 0.105 205 / 16%),
-        transparent 75%
-      );
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .tes-project-card,
     .tes-tech-card {
