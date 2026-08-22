@@ -29,8 +29,8 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
       return;
     }
 
-    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 1650);
-    const closeTimer = window.setTimeout(() => setIsOpen(false), 2050);
+    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4200);
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 4680);
 
     return () => {
       window.clearTimeout(leaveTimer);

@@ -152,3 +152,4 @@
 - [x] Increase the homepage hero visual rotation to a normal-medium transition cadence without making it distracting.
 - [x] Replace repeated project-card capability thumbnails with distinct controlled project-specific visual derivatives and varied technical presentation.
 - [x] Add a pointer-responsive orange highlight treatment to key TES headlines without affecting normal text selection.
+- [x] Extend the first-visit TES brand entrance so visitors can comfortably read the logo, wordmark, and tagline before it reveals the homepage.
