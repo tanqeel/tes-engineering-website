@@ -155,3 +155,4 @@
 - [x] Extend the first-visit TES brand entrance so visitors can comfortably read the logo, wordmark, and tagline before it reveals the homepage.
 - [x] Restore the exact approved TES logo artwork across all placements, retaining only format, sizing, loading, and surface-presentation improvements.
 - [x] Add a carefully generated, realistic illustrative engineering visual beside the controlled project-output gallery without presenting it as project evidence.
+- [x] Add accessible hover and keyboard-focus leadership-focus reveals to the Imran and Aqeel cards without fabricated quotes or unsupported personal claims.

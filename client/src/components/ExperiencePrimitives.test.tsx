@@ -22,6 +22,7 @@ describe("TES experience primitives", () => {
         role="CEO"
         imageUrl="/manus-storage/muhammad-imran_3d79dd2d.webp"
         imageAlt="Engr. Muhammad Imran, TES CEO"
+        focusText="Clear conversations that help project teams move from questions to next steps."
       />
     );
     const sectionMarkup = renderToStaticMarkup(
@@ -104,6 +105,8 @@ describe("TES experience primitives", () => {
     expect(reviewMarkup).toContain(approvedReviews[0].quote);
     expect(reviewMarkup).toContain(approvedReviews[0].services[0]);
     expect(leadershipMarkup).toContain("Engr. Muhammad Imran");
+    expect(leadershipMarkup).toContain("TES leadership focus");
+    expect(leadershipMarkup).toContain("Clear conversations");
     expect(leadershipMarkup).toContain("TES CEO");
     expect(sectionMarkup).toContain("Selected project outputs");
     expect(sectionMarkup).toContain('href="/projects"');

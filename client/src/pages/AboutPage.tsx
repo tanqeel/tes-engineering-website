@@ -42,12 +42,14 @@ export default function AboutPage() {
               role="CEO"
               imageUrl="/manus-storage/muhammad-imran_3d79dd2d.webp"
               imageAlt="Engr. Muhammad Imran, CEO of Top Engineering Solutions"
+              focusText="Clear conversations that help project teams move from engineering questions to coordinated next steps."
             />
             <LeadershipCard
               name="Engr. Aqeel Arif"
               role="Director"
               imageUrl="/manus-storage/aqeel-arif_d3023106.webp"
               imageAlt="Engr. Aqeel Arif, Director of Top Engineering Solutions"
+              focusText="Practical coordination, precise information, and a responsive working relationship for every project conversation."
             />
           </div>
         </section>
