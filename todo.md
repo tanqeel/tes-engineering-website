@@ -151,3 +151,4 @@
 - [x] Reduce the shared TES header to a balanced medium height while preserving responsive brand and navigation proportions.
 - [x] Increase the homepage hero visual rotation to a normal-medium transition cadence without making it distracting.
 - [x] Replace repeated project-card capability thumbnails with distinct controlled project-specific visual derivatives and varied technical presentation.
+- [x] Add a pointer-responsive orange highlight treatment to key TES headlines without affecting normal text selection.
