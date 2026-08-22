@@ -168,3 +168,4 @@
 - [x] Refine the first-visit entrance into isolated logo-wordmark and tagline scenes with subtle engineering-line motion and phone-friendly timing.
 - [x] Complete a read-only audit of site-wide typography, UI, UX, motion, and route coherence before any further implementation.
 - [x] Enrich TES leadership cards with concise, publicly verifiable role-based information from the supplied LinkedIn profiles.
+- [x] Replace external-profile specialist details with TES-specific CEO and Director responsibilities, leadership vision, and profile links only.

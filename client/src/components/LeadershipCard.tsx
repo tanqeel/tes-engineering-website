@@ -5,9 +5,8 @@ type LeadershipCardProps = {
   role: string;
   imageUrl: string;
   imageAlt: string;
-  professionalLine: string;
-  focusText: string;
-  specialisms: string[];
+  roleSummary: string;
+  visionText: string;
   profileUrl: string;
 };
 
@@ -16,9 +15,8 @@ export default function LeadershipCard({
   role,
   imageUrl,
   imageAlt,
-  professionalLine,
-  focusText,
-  specialisms,
+  roleSummary,
+  visionText,
   profileUrl,
 }: LeadershipCardProps) {
   return (
@@ -43,7 +41,7 @@ export default function LeadershipCard({
           {name}
         </h3>
         <p className="mt-3 text-xs leading-5 text-[oklch(0.37_0.035_246)]">
-          {professionalLine}
+          {roleSummary}
         </p>
         <a
           className="mt-5 inline-flex text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-deep)] underline decoration-[var(--tes-orange)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--tes-cyan)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--tes-orange)]"
@@ -55,13 +53,10 @@ export default function LeadershipCard({
         </a>
         <div className="pointer-events-none absolute inset-0 flex translate-y-2 flex-col justify-end bg-[var(--tes-deep)] px-6 py-6 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover/leadership:translate-y-0 group-hover/leadership:opacity-100 group-focus/leadership:translate-y-0 group-focus/leadership:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none sm:px-7 sm:py-7">
           <p className="text-[0.58rem] font-bold uppercase tracking-[0.15em] text-[var(--tes-orange)]">
-            Professional focus
+            TES leadership vision
           </p>
           <p className="mt-3 max-w-[24rem] text-sm leading-5 text-[var(--tes-paper)]">
-            {focusText}
-          </p>
-          <p className="mt-4 text-[0.6rem] font-bold uppercase tracking-[0.11em] text-[var(--tes-cyan)]">
-            {specialisms.join(" · ")}
+            {visionText}
           </p>
         </div>
       </div>

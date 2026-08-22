@@ -22,9 +22,8 @@ describe("TES experience primitives", () => {
         role="CEO"
         imageUrl="/manus-storage/muhammad-imran_3d79dd2d.webp"
         imageAlt="Engr. Muhammad Imran, TES CEO"
-        professionalLine="Civil Engineer · Structural Steel Detailer"
-        focusText="Clear conversations that help project teams move from questions to next steps."
-        specialisms={["Advance Steel"]}
+        roleSummary="Leads TES delivery direction and technical standards."
+        visionText="Clear coordination turns complex steelwork into build-ready information."
         profileUrl="https://www.linkedin.com/in/engr-muhammad-imran-92a49921a"
       />
     );
@@ -108,8 +107,8 @@ describe("TES experience primitives", () => {
     expect(reviewMarkup).toContain(approvedReviews[0].quote);
     expect(reviewMarkup).toContain(approvedReviews[0].services[0]);
     expect(leadershipMarkup).toContain("Engr. Muhammad Imran");
-    expect(leadershipMarkup).toContain("Professional focus");
-    expect(leadershipMarkup).toContain("Clear conversations");
+    expect(leadershipMarkup).toContain("TES leadership vision");
+    expect(leadershipMarkup).toContain("Clear coordination");
     expect(leadershipMarkup).toContain("TES CEO");
     expect(leadershipMarkup).toContain("Professional profile");
     expect(sectionMarkup).toContain("Selected project outputs");
