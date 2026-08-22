@@ -15,3 +15,11 @@ describe("TES headline hover treatment", () => {
     expect(stylesheet).toContain("::selection");
   });
 });
+
+describe("TES entrance wordmark treatment", () => {
+  it("keeps the wordmark typography stable during the brand reveal", () => {
+    expect(stylesheet).toContain(".tes-entrance-wordmark");
+    expect(stylesheet).toContain("font-synthesis: none");
+    expect(stylesheet).not.toContain("clip-path: inset(0 100% 0 0)");
+  });
+});

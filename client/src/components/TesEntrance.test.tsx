@@ -10,6 +10,7 @@ describe("TesEntrance", () => {
     expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
     expect(markup).toContain(">Engineering</span>");
     expect(markup).toContain(">precision.</span>");
+    expect(markup).toContain("tes-entrance-wordmark");
     expect(markup).toContain('data-order="0"');
     expect(markup).toContain('data-order="3"');
     expect(markup).toContain('data-stage="brand"');

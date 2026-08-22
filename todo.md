@@ -173,3 +173,4 @@
 - [x] Remove the cursor-following technical glow while preserving normal hover and focus states.
 - [x] Adapt the observable loading rhythm from the supplied Infinity reference into an original TES first-visit entrance.
 - [x] Remove the duplicated TES logo lockup from the homepage hero.
+- [x] Keep the TES entrance wordmark typography consistent throughout the loading sequence.

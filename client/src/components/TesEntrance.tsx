@@ -74,7 +74,7 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
             fetchPriority="high"
             decoding="sync"
           />
-          <div className="text-left leading-none">
+          <div className="tes-entrance-wordmark text-left leading-none">
             <p className="font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.07em] text-[var(--tes-paper)] sm:text-4xl">
               TES
             </p>
