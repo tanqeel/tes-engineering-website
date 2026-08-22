@@ -158,3 +158,4 @@
 - [x] Add accessible hover and keyboard-focus leadership-focus reveals to the Imran and Aqeel cards without fabricated quotes or unsupported personal claims.
 - [x] Replace the compliance-style client-review copy with concise, polished review context while preserving approved testimonial boundaries.
 - [x] Add hover and keyboard-focus visual switching for TES service and workflow stages using relevant original capability imagery.
+- [x] Confirm that the targeted rollback preserves all approved work from before the dark-background request.
