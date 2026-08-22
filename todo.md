@@ -147,3 +147,4 @@
 - [x] Remove the homepage live-project panel and replace its rotating media with a smooth original generated engineering visual sequence that does not imply unverified project evidence.
 - [x] Add an accessible first-visit TES brand entrance that shows the logo, wordmark, and “Engineering built on precision” before revealing the homepage.
 - [x] Refine all TES logo placements so the approved mark reads as a native design element rather than a pasted image on light and dark surfaces.
+- [x] Add a Client Reviews navigation item linking directly to the approved TES testimonial page on desktop and mobile.

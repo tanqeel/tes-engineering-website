@@ -7,6 +7,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Menu, MoveUpRight } from "lucide-react";
+import React from "react";
 import BrandMark from "./BrandMark";
 
 const navigation = [
@@ -14,6 +15,7 @@ const navigation = [
   { label: "Projects", href: "/projects" },
   { label: "Our Process", href: "/process" },
   { label: "About TES", href: "/about" },
+  { label: "Client Reviews", href: "/reviews" },
   { label: "Contact", href: "/contact" },
 ];
 
