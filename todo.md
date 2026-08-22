@@ -181,3 +181,4 @@
 - [x] Add one animated desktop navigation indicator driven by hover, keyboard focus, active route, and homepage section visibility.
 - [x] Reorder primary navigation as Services, Projects, Our Process, Client Reviews, About TES, and Contact.
 - [x] Equalize the logo-and-wordmark and tagline entrance display and exit timing with no post-tagline delay.
+- [x] Set the entrance wordmark to warm off-white TES and orange Top Engineering Solutions text.

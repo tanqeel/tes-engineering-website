@@ -75,7 +75,7 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
             <p className="font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.07em] text-[var(--tes-paper)] sm:text-4xl">
               TES
             </p>
-            <p className="mt-2 whitespace-nowrap text-[0.51rem] font-bold tracking-[0.2em] text-[var(--tes-ice)] sm:text-[0.58rem]">
+            <p className="mt-2 whitespace-nowrap text-[0.51rem] font-bold tracking-[0.2em] text-[var(--tes-orange)] sm:text-[0.58rem]">
               TOP ENGINEERING SOLUTIONS
             </p>
           </div>
