@@ -140,3 +140,4 @@
 - [x] Add no-key visitor-controlled WhatsApp and email enquiry handoff after a saved message-only TES form submission.
 - [x] Correct obsolete privacy wording so it matches the public message-only enquiry contract.
 - [x] Organize every validated quote submission into a professional, complete WhatsApp and email draft that opens in the visitor’s chosen app without paid APIs.
+- [x] Remove the unstyled white/text-and-logo flash that appears during navigation across public TES routes.

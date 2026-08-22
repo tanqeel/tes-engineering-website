@@ -7,6 +7,36 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1"
     />
     <!--app-head-->
+    <style id="tes-critical-boot">
+      html,
+      body,
+      #root {
+        min-height: 100%;
+        margin: 0;
+        background: #05090e;
+      }
+
+      .tes-boot-shell {
+        min-height: 100vh;
+        background-color: #05090e;
+        background-image:
+          linear-gradient(rgba(114, 192, 202, 0.09) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(114, 192, 202, 0.09) 1px,
+            transparent 1px
+          ),
+          radial-gradient(
+            circle at 82% 0%,
+            rgba(33, 108, 123, 0.34),
+            transparent 34rem
+          );
+        background-size:
+          2rem 2rem,
+          2rem 2rem,
+          auto;
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
