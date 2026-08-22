@@ -1,3 +1,4 @@
+import React from "react";
 import BrandMark from "./BrandMark";
 
 export default function SiteFooter() {
@@ -8,8 +9,7 @@ export default function SiteFooter() {
           <BrandMark />
           <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
             Structural steel design, 3D modelling and detailing, fabrication and
-            shop drawings, and trade takeoffs for project teams across the USA,
-            Australia, New Zealand, and the UK.
+            shop drawings, and trade takeoffs for project teams worldwide.
           </p>
         </div>
         <div className="text-left sm:text-right">
