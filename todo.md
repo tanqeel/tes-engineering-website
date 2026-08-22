@@ -187,3 +187,6 @@
 - [x] Add Home to the primary navigation and route every primary link to its dedicated full-page view.
 - [x] Remove the blank grid-only phase before the homepage entrance logo and wordmark.
 - [x] Replace the thin workflow media with a cohesive rotating generated engineering visual sequence, verified at desktop and mobile widths.
+- [x] Review the attached TES website instructions and complete the requested read-only audit without implementation.
+- [x] Perform a read-only cross-device TES audit and report findings without changing implementation. Desktop, laptop, tablet, and mobile rendered-route checks; live navigation; visible keyboard focus; form validation; and responsive case-study inspection are documented in the audit report. No website implementation changes were made.
+- [x] Remove the duplicate TES logo-and-wordmark stage during the homepage opening sequence.
