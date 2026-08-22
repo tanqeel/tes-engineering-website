@@ -143,3 +143,4 @@
 - [x] Remove the unstyled white/text-and-logo flash that appears during navigation across public TES routes.
 - [x] Replace public country-limited availability wording with accurate worldwide TES service language.
 - [x] Replace Services and Projects section imagery with a coherent original generated engineering visual system while retaining evidence-safe project detail boundaries.
+- [x] Make the TES header logo load with the site shell and visually integrate with the navigation instead of appearing as a separate pasted image.
