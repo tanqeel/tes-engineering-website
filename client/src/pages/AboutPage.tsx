@@ -1,5 +1,6 @@
 import { ArrowUpRight, Globe2 } from "lucide-react";
 import LeadershipCard from "@/components/LeadershipCard";
+import { leadershipProfiles } from "@/content/leadership";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -37,20 +38,9 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
-            <LeadershipCard
-              name="Engr. Muhammad Imran"
-              role="CEO"
-              imageUrl="/manus-storage/muhammad-imran_3d79dd2d.webp"
-              imageAlt="Engr. Muhammad Imran, CEO of Top Engineering Solutions"
-              focusText="Clear conversations that help project teams move from engineering questions to coordinated next steps."
-            />
-            <LeadershipCard
-              name="Engr. Aqeel Arif"
-              role="Director"
-              imageUrl="/manus-storage/aqeel-arif_d3023106.webp"
-              imageAlt="Engr. Aqeel Arif, Director of Top Engineering Solutions"
-              focusText="Practical coordination, precise information, and a responsive working relationship for every project conversation."
-            />
+            {leadershipProfiles.map(profile => (
+              <LeadershipCard key={profile.name} {...profile} />
+            ))}
           </div>
         </section>
         <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">

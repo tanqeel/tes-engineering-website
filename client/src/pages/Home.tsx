@@ -21,6 +21,7 @@ import VideoModule from "@/components/VideoModule";
 import WorkflowRail from "@/components/WorkflowRail";
 import { approvedReviews } from "@/content/reviews";
 import { reviewPresentation } from "@/content/reviewPresentation";
+import { leadershipProfiles } from "@/content/leadership";
 import { illustrativeCoordinationVisual } from "@/content/illustrativeVisuals";
 import { getCapabilityVisual } from "@/content/capabilityVisuals";
 import {
@@ -434,20 +435,9 @@ export default function Home() {
               </a>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <LeadershipCard
-                name="Engr. Muhammad Imran"
-                role="CEO"
-                imageUrl="/manus-storage/muhammad-imran_3d79dd2d.webp"
-                imageAlt="Engr. Muhammad Imran, CEO of Top Engineering Solutions"
-                focusText="Clear conversations that help project teams move from engineering questions to coordinated next steps."
-              />
-              <LeadershipCard
-                name="Engr. Aqeel Arif"
-                role="Director"
-                imageUrl="/manus-storage/aqeel-arif_d3023106.webp"
-                imageAlt="Engr. Aqeel Arif, Director of Top Engineering Solutions"
-                focusText="Practical coordination, precise information, and a responsive working relationship for every project conversation."
-              />
+              {leadershipProfiles.map(profile => (
+                <LeadershipCard key={profile.name} {...profile} />
+              ))}
             </div>
           </div>
         </section>

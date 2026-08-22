@@ -166,3 +166,5 @@
 - [x] Simplify the successful enquiry confirmation and make the visitor’s preferred WhatsApp or email draft handoff explicit.
 - [x] Stage the first-visit entrance so the TES logo and wordmark appear before the tagline and full-site reveal.
 - [x] Refine the first-visit entrance into isolated logo-wordmark and tagline scenes with subtle engineering-line motion and phone-friendly timing.
+- [x] Complete a read-only audit of site-wide typography, UI, UX, motion, and route coherence before any further implementation.
+- [x] Enrich TES leadership cards with concise, publicly verifiable role-based information from the supplied LinkedIn profiles.
