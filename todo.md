@@ -171,4 +171,3 @@
 - [x] Replace external-profile specialist details with TES-specific CEO and Director responsibilities, leadership vision, and profile links only.
 - [x] Add a directly clickable LinkedIn action inside each revealed leadership information panel.
 - [x] Remove the cursor-following technical glow while preserving normal hover and focus states.
-- [x] Replace the display-heading orange background hover field with a text-only light-colour transition.

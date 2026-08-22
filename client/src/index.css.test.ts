@@ -8,11 +8,10 @@ const stylesheet = readFileSync(
 );
 
 describe("TES headline hover treatment", () => {
-  it("changes only display-heading text colour for precise pointer hover", () => {
+  it("applies the orange display-heading highlight only for precise pointer hover", () => {
     expect(stylesheet).toContain("@media (hover: hover) and (pointer: fine)");
-    expect(stylesheet).toContain(".tes-display:hover {");
-    expect(stylesheet).toContain("color: var(--tes-paper) !important");
-    expect(stylesheet).not.toContain(".tes-display:hover::before");
+    expect(stylesheet).toContain(".tes-display:hover::before");
+    expect(stylesheet).toContain("background: var(--tes-orange)");
     expect(stylesheet).toContain("::selection");
   });
 });
