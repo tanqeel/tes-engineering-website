@@ -20,6 +20,7 @@ import TesEntrance from "@/components/TesEntrance";
 import VideoModule from "@/components/VideoModule";
 import WorkflowRail from "@/components/WorkflowRail";
 import { approvedReviews } from "@/content/reviews";
+import { reviewPresentation } from "@/content/reviewPresentation";
 import { illustrativeCoordinationVisual } from "@/content/illustrativeVisuals";
 import {
   loadPublicProjectLibrary,
@@ -362,20 +363,19 @@ export default function Home() {
           <div className="container grid gap-8 py-16 lg:grid-cols-[0.76fr_1.24fr] lg:py-24">
             <div>
               <p className="tes-eyebrow !text-[var(--tes-deep)]">
-                Client perspective
+                {reviewPresentation.eyebrow}
               </p>
               <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] sm:text-5xl">
-                Practical output matters.
+                {reviewPresentation.title}
               </h2>
               <p className="mt-6 max-w-md text-sm leading-6 text-[oklch(0.31_0.03_246)]">
-                Approved client reviews sit independently from project identity
-                and support the broader TES service experience.
+                {reviewPresentation.description}
               </p>
               <a
                 className="mt-8 inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-deep)] underline decoration-[var(--tes-orange)] decoration-2 underline-offset-5"
                 href="/reviews"
               >
-                Read client reviews{" "}
+                {reviewPresentation.actionLabel}{" "}
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
