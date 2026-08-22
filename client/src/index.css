@@ -322,6 +322,20 @@ html {
     transform: scale(0.97);
   }
 
+  .tes-nav-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--tes-orange);
+    pointer-events: none;
+    transition:
+      transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+      width 240ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
   .tes-focus:focus-visible,
   a:focus-visible,
   button:focus-visible {
@@ -666,6 +680,7 @@ html {
   .tes-entrance,
   .tes-entrance-mark,
   .tes-entrance-tagline,
+  .tes-nav-indicator,
   .tes-display::before {
     animation: none;
     transition: none;

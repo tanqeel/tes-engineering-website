@@ -113,6 +113,22 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const targetId = window.location.hash.replace("#", "");
+    if (!targetId) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const paulMezzanine = projects.find(
     project => project.slug === "paul-mezzanine"
   );
@@ -203,7 +219,7 @@ export default function Home() {
         </EngineeringStoryMotion>
 
         <section
-          className="border-b border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]"
+          className="scroll-mt-24 border-b border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]"
           id="services"
         >
           <div className="container py-16 lg:py-24">
@@ -266,7 +282,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="container py-16 lg:py-24" id="process">
+        <section className="container scroll-mt-24 py-16 lg:py-24" id="process">
           <SectionIntro
             eyebrow="Our process"
             title="A clear route from input to project-ready output."
@@ -278,7 +294,7 @@ export default function Home() {
         </section>
 
         <section
-          className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]"
+          className="scroll-mt-24 border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]"
           id="projects"
         >
           <div className="container py-16 lg:py-24">
@@ -381,7 +397,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+        <section
+          className="scroll-mt-24 border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]"
+          id="reviews"
+        >
           <div className="container grid gap-8 py-16 lg:grid-cols-[0.76fr_1.24fr] lg:py-24">
             <div>
               <p className="tes-eyebrow !text-[var(--tes-deep)]">
@@ -411,7 +430,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="container py-16 lg:py-24">
+        <section className="container scroll-mt-24 py-16 lg:py-24" id="about">
           <div className="grid gap-9 lg:grid-cols-[0.72fr_1.28fr]">
             <div>
               <p className="tes-eyebrow">Leadership</p>
@@ -461,7 +480,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden border-t border-[var(--tes-line)]">
+        <section
+          className="relative scroll-mt-24 overflow-hidden border-t border-[var(--tes-line)]"
+          id="contact"
+        >
           <div
             className="tes-grid-surface absolute inset-0 opacity-60"
             aria-hidden="true"

@@ -13,8 +13,10 @@ describe("SiteHeader", () => {
       "utf8"
     );
 
-    expect(source).toContain('import { Link } from "wouter"');
+    expect(source).toContain('import { Link, useLocation } from "wouter"');
     expect(source).toContain("<Link");
+    expect(source).toContain("tes-nav-indicator");
+    expect(source).toContain("IntersectionObserver");
     expect(source).not.toContain("<a\n              className=");
   });
 
@@ -26,7 +28,7 @@ describe("SiteHeader", () => {
     );
 
     expect(markup).toContain("Client Reviews");
-    expect(markup).toContain('href="/reviews"');
+    expect(markup).toContain('href="/#reviews"');
     expect(markup).toContain("min-h-[4.75rem]");
     expect(markup).toContain("sm:min-h-20");
   });
