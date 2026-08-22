@@ -7,7 +7,7 @@ type TesEntranceProps = {
   forceOpen?: boolean;
 };
 
-type EntranceStage = "brand" | "tagline";
+type EntranceStage = "brand" | "clearing" | "tagline";
 
 function shouldOpenEntrance() {
   if (typeof window === "undefined") return false;
@@ -32,11 +32,13 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
       return;
     }
 
-    const taglineTimer = window.setTimeout(() => setStage("tagline"), 1650);
-    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4250);
-    const closeTimer = window.setTimeout(() => setIsOpen(false), 4730);
+    const clearBrandTimer = window.setTimeout(() => setStage("clearing"), 1450);
+    const taglineTimer = window.setTimeout(() => setStage("tagline"), 2000);
+    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 4500);
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 4980);
 
     return () => {
+      window.clearTimeout(clearBrandTimer);
       window.clearTimeout(taglineTimer);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(closeTimer);
@@ -55,10 +57,13 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
     >
       <div className="relative flex max-w-2xl flex-col items-center text-center">
         <div
-          className="tes-entrance-grid absolute inset-x-[-16vw] top-1/2 h-[60vh] -translate-y-1/2 opacity-60"
+          className="tes-entrance-grid absolute inset-x-[-16vw] top-1/2 h-[60vh] -translate-y-1/2"
           aria-hidden="true"
         />
-        <div className="tes-entrance-mark relative flex items-center gap-4">
+        <div
+          className="tes-entrance-mark relative flex items-center gap-4"
+          aria-hidden={stage !== "brand"}
+        >
           <img
             className="size-16 object-contain sm:size-20"
             src={TES_CLIENT_LOGO_SRC}

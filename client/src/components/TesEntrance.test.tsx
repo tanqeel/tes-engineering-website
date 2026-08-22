@@ -4,12 +4,13 @@ import { describe, expect, it } from "vitest";
 import TesEntrance from "./TesEntrance";
 
 describe("TesEntrance", () => {
-  it("starts with the TES brand lockup before the later tagline stage", () => {
+  it("starts with only the TES brand lockup before the clearing and tagline scenes", () => {
     const markup = renderToStaticMarkup(<TesEntrance forceOpen />);
 
     expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
     expect(markup).toContain("Engineering built on precision.");
     expect(markup).toContain('data-stage="brand"');
+    expect(markup).toContain('aria-hidden="false"');
     expect(markup).toContain('aria-hidden="true"');
     expect(markup).toContain('role="status"');
   });
