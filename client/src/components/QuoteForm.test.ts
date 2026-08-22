@@ -1,0 +1,23 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const componentSource = readFileSync(
+  fileURLToPath(new URL("./QuoteForm.tsx", import.meta.url)),
+  "utf8"
+);
+
+describe("QuoteForm enquiry handoff", () => {
+  it("uses a concise review-and-send confirmation without provider activation copy", () => {
+    expect(componentSource).toContain("Check your details below.");
+    expect(componentSource).toContain(
+      "Choose how you would like to send your enquiry"
+    );
+    expect(componentSource).toContain("Open WhatsApp draft");
+    expect(componentSource).toContain("Open email draft");
+    expect(componentSource).not.toContain("free email notification");
+    expect(componentSource).not.toContain(
+      "activate it from the first provider email"
+    );
+  });
+});

@@ -163,3 +163,4 @@
 - [x] Add Kevin Adam’s client-supplied approved review as the twelfth testimonial and complete the Client Reviews grid.
 - [x] Complete a production-readiness audit covering tests, debugging, performance, SEO, security, public routes, and domain go-live prerequisites.
 - [x] Remove unused chart and AI-chat template components and their vulnerable runtime dependencies without affecting any live TES route.
+- [x] Simplify the successful enquiry confirmation and make the visitor’s preferred WhatsApp or email draft handoff explicit.

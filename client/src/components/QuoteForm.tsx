@@ -44,9 +44,6 @@ function asOptional(value: string) {
 export default function QuoteForm() {
   const [success, setSuccess] = useState(false);
   const [handoff, setHandoff] = useState<EnquiryHandoffDetails | null>(null);
-  const [emailDelivery, setEmailDelivery] = useState<
-    "queued" | "unavailable" | null
-  >(null);
   const form = useForm<QuoteFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -63,14 +60,12 @@ export default function QuoteForm() {
   const submitQuote = trpc.quote.submit.useMutation({
     onSuccess: result => {
       form.reset();
-      setEmailDelivery(result.emailDelivery);
       setSuccess(true);
     },
   });
 
   function onSubmit(values: QuoteFormValues) {
     setSuccess(false);
-    setEmailDelivery(null);
     const details = {
       name: values.name.trim(),
       company: asOptional(values.company),
@@ -173,13 +168,10 @@ export default function QuoteForm() {
               aria-hidden="true"
             />
             <span>
-              Your enquiry has been saved and organized into the draft below.
-              {emailDelivery === "queued"
-                ? " TES has also requested a free email notification; the recipient must activate it from the first provider email before future inbox delivery begins."
-                : " The free email provider could not confirm delivery right now, so please use WhatsApp or email below as a direct follow-up."}{" "}
-              Choose an app to open the complete pre-filled message. You can
-              review and send it yourself; nothing is sent a second time
-              automatically.
+              <strong>Check your details below.</strong> Your enquiry is ready
+              as a complete draft. Choose your preferred option to open it in
+              WhatsApp or email, make any final edits, and send it directly to
+              TES.
             </span>
           </p>
           <div className="mt-4 grid gap-px border border-[var(--tes-line)] bg-[var(--tes-line)] sm:grid-cols-2">
@@ -205,23 +197,28 @@ export default function QuoteForm() {
               </p>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2 pl-6">
-            <a
-              className="tes-button-primary !px-3 !py-2 !text-[0.67rem]"
-              href={whatsappHandoffHref(handoff)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <MessageCircle className="size-3.5" aria-hidden="true" />
-              Open prepared WhatsApp draft
-            </a>
-            <a
-              className="tes-button-secondary !px-3 !py-2 !text-[0.67rem]"
-              href={emailHandoffHref(handoff)}
-            >
-              <Mail className="size-3.5" aria-hidden="true" />
-              Open prepared email draft
-            </a>
+          <div className="mt-4 pl-6">
+            <p className="mb-2 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-ice)]">
+              Choose how you would like to send your enquiry
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <a
+                className="tes-button-primary !px-3 !py-2 !text-[0.67rem]"
+                href={whatsappHandoffHref(handoff)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle className="size-3.5" aria-hidden="true" />
+                Open WhatsApp draft
+              </a>
+              <a
+                className="tes-button-secondary !px-3 !py-2 !text-[0.67rem]"
+                href={emailHandoffHref(handoff)}
+              >
+                <Mail className="size-3.5" aria-hidden="true" />
+                Open email draft
+              </a>
+            </div>
           </div>
         </div>
       )}
