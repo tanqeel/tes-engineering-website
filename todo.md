@@ -161,3 +161,5 @@
 - [x] Confirm that the targeted rollback preserves all approved work from before the dark-background request.
 - [x] Balance the final empty Client Reviews grid space with an approved non-duplicative testimonial or an approved alternative treatment.
 - [x] Add Kevin Adam’s client-supplied approved review as the twelfth testimonial and complete the Client Reviews grid.
+- [x] Complete a production-readiness audit covering tests, debugging, performance, SEO, security, public routes, and domain go-live prerequisites.
+- [x] Remove unused chart and AI-chat template components and their vulnerable runtime dependencies without affecting any live TES route.
