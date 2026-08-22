@@ -8,6 +8,9 @@ describe("TES hero media registry", () => {
     expect(heroMedia.every(item => item.title && item.detail && item.src)).toBe(
       true
     );
+    expect(heroMedia.map(item => item.title).join(" ")).not.toMatch(
+      /Paul|Tukwila/i
+    );
   });
 
   it("wraps automated rotation indexes without selecting an invalid frame", () => {

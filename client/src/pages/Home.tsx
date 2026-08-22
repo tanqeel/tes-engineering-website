@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import BrandMark from "@/components/BrandMark";
-import EngineeringFieldLedger from "@/components/EngineeringFieldLedger";
 import EngineeringStoryMotion from "@/components/EngineeringStoryMotion";
 import LeadershipCard from "@/components/LeadershipCard";
 import ProjectCard from "@/components/ProjectCard";
@@ -94,7 +93,6 @@ export default function Home() {
     [projects]
   );
   const [heroIndex, setHeroIndex] = useState(0);
-  const activeHeroMedia = heroMedia[heroIndex % heroMedia.length];
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -119,29 +117,22 @@ export default function Home() {
               className="absolute inset-0 overflow-hidden"
               aria-hidden="true"
             >
-              {activeHeroMedia.type === "image" ? (
+              {heroMedia.map((media, index) => (
                 <img
-                  key={activeHeroMedia.id}
                   className="tes-hero-media absolute inset-0 size-full object-cover object-center"
-                  src={activeHeroMedia.src}
+                  data-active={index === heroIndex}
+                  src={media.src}
                   alt=""
+                  aria-hidden="true"
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  key={media.id}
+                  loading={index === 0 ? "eager" : "lazy"}
                 />
-              ) : (
-                <video
-                  className="size-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster={activeHeroMedia.poster}
-                >
-                  <source src={activeHeroMedia.src} type="video/mp4" />
-                </video>
-              )}
+              ))}
               <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.11_0.018_247_/_0.98)_0%,oklch(0.11_0.018_247_/_0.88)_42%,oklch(0.11_0.018_247_/_0.58)_100%)]" />
               <div className="tes-grid-surface absolute inset-0 opacity-55" />
             </div>
-            <div className="container relative grid min-h-[calc(100svh-4.5rem)] items-end gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.02fr)_minmax(19rem,0.54fr)] lg:py-20">
+            <div className="container relative flex min-h-[calc(100svh-4.5rem)] items-end py-12 sm:py-16 lg:py-20">
               <div className="max-w-4xl pb-2 lg:pb-7">
                 <div className="mb-8" data-tes-hero-reveal>
                   <BrandMark compact tone="light" />
@@ -165,7 +156,7 @@ export default function Home() {
                 >
                   TES turns project inputs into coordinated models, detailing,
                   fabrication drawings, and structured quantity information for
-                  steelwork teams across international markets.
+                  steelwork teams worldwide.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3" data-tes-hero-reveal>
                   <a className="tes-button-primary" href="/projects">
@@ -184,12 +175,20 @@ export default function Home() {
                   <span>DELIVERY</span>
                 </div>
               </div>
-              <div data-tes-hero-reveal>
-                <EngineeringFieldLedger
-                  media={heroMedia}
-                  activeIndex={heroIndex}
-                  onSelect={setHeroIndex}
-                />
+              <div
+                className="absolute bottom-12 right-4 flex items-center gap-2 sm:right-6 lg:bottom-20 lg:right-8"
+                data-tes-hero-reveal
+              >
+                {heroMedia.map((media, index) => (
+                  <button
+                    aria-label={`Show ${media.title}`}
+                    aria-pressed={index === heroIndex}
+                    className={`h-1.5 transition-all duration-500 motion-reduce:transition-none ${index === heroIndex ? "w-10 bg-[var(--tes-orange)]" : "w-4 bg-[oklch(0.92_0.018_90_/_0.48)] hover:bg-[var(--tes-paper)]"}`}
+                    key={media.id}
+                    onClick={() => setHeroIndex(index)}
+                    type="button"
+                  />
+                ))}
               </div>
             </div>
           </section>

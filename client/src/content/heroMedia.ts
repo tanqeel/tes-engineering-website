@@ -13,34 +13,32 @@ const videoPoster =
 
 export const heroMedia: readonly HeroMedia[] = [
   {
-    id: "workflow-visual",
-    type: "video",
-    title: "From Model to Deliverable",
-    detail:
-      "A connected view of the TES workflow from model context to deliverable.",
-    src: videoSrc,
-    poster: videoPoster,
+    id: "structural-design-context",
+    type: "image",
+    title: "Structural design context",
+    detail: "Structural frame study",
+    src: "/manus-storage/tes-service-structural-design_dce4ee17.jpg",
   },
   {
-    id: "paul-mezzanine-overview",
+    id: "model-coordination-context",
     type: "image",
-    title: "Paul Mezzanine Structural Model",
-    detail: "3D modeling and detailing context",
-    src: "/manus-storage/paul-mezzanine-model-overview_13e4d41a.webp",
+    title: "Model coordination context",
+    detail: "Coordinated steel model study",
+    src: "/manus-storage/tes-service-3d-modeling_474ac772.jpg",
   },
   {
-    id: "tukwila-structural-frame",
+    id: "connection-detail-context",
     type: "image",
-    title: "Tukwila Structural Frame",
-    detail: "Structural detailing and shop-drawing context",
-    src: "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp",
+    title: "Connection detail context",
+    detail: "Member and connection study",
+    src: "/manus-storage/tes-service-shop-drawings_c7ae4c1c.jpg",
   },
   {
-    id: "paul-mezzanine-detail",
+    id: "fabrication-readiness-context",
     type: "image",
-    title: "Paul Mezzanine Framing Detail",
-    detail: "Model, member, and connection context",
-    src: "/manus-storage/paul-mezzanine-model-detail_d25f15d4.webp",
+    title: "Fabrication readiness context",
+    detail: "Prepared steel assembly study",
+    src: "/manus-storage/tes-service-fabrication-cnc_3da0356b.jpg",
   },
 ] as const;
 
