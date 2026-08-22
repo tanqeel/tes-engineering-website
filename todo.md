@@ -192,3 +192,4 @@
 - [x] Remove the duplicate TES logo-and-wordmark stage during the homepage opening sequence.
 - [x] Reset scroll to the top whenever a primary navigation item opens a different full page, verified by navigating from a deep homepage position to Services.
 - [x] Replace the free-email-delivery disclosure with the approved privacy and enquiry-handling copy.
+- [x] Restore the standard black arrow cursor while retaining pointer feedback for interactive controls.

@@ -36,3 +36,11 @@ describe("TES entrance exit timing", () => {
     );
   });
 });
+
+describe("TES cursor behavior", () => {
+  it("uses the native arrow across the site while retaining pointer feedback for controls", () => {
+    expect(stylesheet).toContain("cursor: default");
+    expect(stylesheet).toContain("@apply cursor-pointer");
+    expect(stylesheet).not.toContain("cursor: none");
+  });
+});
