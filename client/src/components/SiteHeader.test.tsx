@@ -18,7 +18,11 @@ describe("SiteHeader", () => {
     expect(source).toContain("tes-nav-indicator");
     expect(source).toContain("IntersectionObserver");
     expect(source).toContain("window.scrollY < window.innerHeight * 0.35");
-    expect(source).not.toContain("<a\n              className=");
+    expect(source).toContain(
+      '<a\n          className="group inline-flex items-center gap-3"'
+    );
+    expect(source).toContain('aria-label="Top Engineering Solutions home"');
+    expect(source).toContain("<Link");
     expect(source.indexOf('label: "Client Reviews"')).toBeLessThan(
       source.indexOf('label: "About TES"')
     );

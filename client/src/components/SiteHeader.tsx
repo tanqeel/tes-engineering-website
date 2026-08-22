@@ -130,13 +130,13 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-[oklch(0.18_0.02_246_/_0.14)] bg-[oklch(0.955_0.01_88_/_0.96)] text-[var(--tes-deep)] backdrop-blur-xl">
       <div className="container flex min-h-[4.75rem] items-center justify-between gap-5 sm:min-h-20">
-        <Link
+        <a
           className="group inline-flex items-center gap-3"
           href="/"
           aria-label="Top Engineering Solutions home"
         >
           <BrandMark tone="dark" priority />
-        </Link>
+        </a>
 
         <nav
           className="relative hidden items-center gap-5 pb-2 pt-2 xl:flex"
