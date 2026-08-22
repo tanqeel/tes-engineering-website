@@ -548,6 +548,51 @@ html {
     filter: saturate(0.78) contrast(1.06) blur(0);
   }
 
+  .tes-entrance {
+    opacity: 1;
+    transition:
+      opacity 380ms cubic-bezier(0.23, 1, 0.32, 1),
+      visibility 380ms linear;
+  }
+
+  .tes-entrance[data-leaving="true"] {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .tes-entrance-grid {
+    background-image:
+      linear-gradient(oklch(0.54 0.075 213 / 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.54 0.075 213 / 0.16) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  }
+
+  .tes-entrance-mark,
+  .tes-entrance-rule,
+  .tes-entrance-tagline {
+    animation: tes-entrance-reveal 720ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .tes-entrance-rule {
+    animation-delay: 180ms;
+  }
+
+  .tes-entrance-tagline {
+    animation-delay: 280ms;
+  }
+
+  @keyframes tes-entrance-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(0.85rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   @media (min-width: 640px) {
     .container {
       padding-right: 1.5rem;
@@ -575,6 +620,14 @@ html {
   }
 
   .tes-hero-media {
+    animation: none;
+    transition: none;
+  }
+
+  .tes-entrance,
+  .tes-entrance-mark,
+  .tes-entrance-rule,
+  .tes-entrance-tagline {
     animation: none;
     transition: none;
   }

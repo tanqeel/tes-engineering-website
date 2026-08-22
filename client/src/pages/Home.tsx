@@ -16,6 +16,7 @@ import ReviewQuote from "@/components/ReviewQuote";
 import SectionIntro from "@/components/SectionIntro";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import TesEntrance from "@/components/TesEntrance";
 import VideoModule from "@/components/VideoModule";
 import WorkflowRail from "@/components/WorkflowRail";
 import { approvedReviews } from "@/content/reviews";
@@ -109,6 +110,7 @@ export default function Home() {
 
   return (
     <div className="tes-site">
+      <TesEntrance />
       <SiteHeader />
       <main>
         <EngineeringStoryMotion>

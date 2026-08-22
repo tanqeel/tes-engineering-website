@@ -1,0 +1,82 @@
+import React, { useEffect, useState } from "react";
+import { tesHeaderIconUrl } from "./BrandMark";
+
+const entranceKey = "tes-home-entrance-seen";
+
+type TesEntranceProps = {
+  forceOpen?: boolean;
+};
+
+function shouldOpenEntrance() {
+  if (typeof window === "undefined") return false;
+  return window.sessionStorage.getItem(entranceKey) !== "true";
+}
+
+export default function TesEntrance({ forceOpen }: TesEntranceProps) {
+  const [isOpen, setIsOpen] = useState(() => forceOpen ?? shouldOpenEntrance());
+  const [isLeaving, setIsLeaving] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen || forceOpen) return;
+
+    window.sessionStorage.setItem(entranceKey, "true");
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+      setIsOpen(false);
+      return;
+    }
+
+    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 1650);
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 2050);
+
+    return () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(closeTimer);
+    };
+  }, [forceOpen, isOpen]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="tes-entrance fixed inset-0 z-[100] grid place-items-center bg-[var(--tes-deep)] px-6 text-[var(--tes-paper)]"
+      data-leaving={isLeaving}
+      role="status"
+      aria-label="Opening Top Engineering Solutions"
+    >
+      <div className="relative flex max-w-2xl flex-col items-center text-center">
+        <div
+          className="tes-entrance-grid absolute inset-x-[-16vw] top-1/2 h-[60vh] -translate-y-1/2 opacity-60"
+          aria-hidden="true"
+        />
+        <div className="tes-entrance-mark relative flex items-center gap-4">
+          <img
+            className="size-16 object-contain sm:size-20"
+            src={tesHeaderIconUrl}
+            alt=""
+            aria-hidden="true"
+            width="192"
+            height="192"
+            decoding="sync"
+            fetchPriority="high"
+          />
+          <div className="text-left leading-none">
+            <p className="font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.07em] text-[var(--tes-paper)] sm:text-4xl">
+              TES
+            </p>
+            <p className="mt-2 whitespace-nowrap text-[0.51rem] font-bold tracking-[0.2em] text-[var(--tes-ice)] sm:text-[0.58rem]">
+              TOP ENGINEERING SOLUTIONS
+            </p>
+          </div>
+        </div>
+        <div className="tes-entrance-rule relative mt-12 h-px w-16 bg-[var(--tes-orange)]" />
+        <p className="tes-entrance-tagline relative mt-8 font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-paper)]">
+          Engineering built on precision.
+        </p>
+      </div>
+    </div>
+  );
+}
