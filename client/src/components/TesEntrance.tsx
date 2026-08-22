@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { TesBrandSymbol } from "./BrandMark";
+import { TES_CLIENT_LOGO_SRC } from "./BrandMark";
 
 const entranceKey = "tes-home-entrance-seen";
 
@@ -53,7 +53,16 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
           aria-hidden="true"
         />
         <div className="tes-entrance-mark relative flex items-center gap-4">
-          <TesBrandSymbol className="size-16 text-[var(--tes-cyan)] sm:size-20" />
+          <img
+            className="size-16 object-contain sm:size-20"
+            src={TES_CLIENT_LOGO_SRC}
+            width={80}
+            height={80}
+            alt="Top Engineering Solutions logo"
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+          />
           <div className="text-left leading-none">
             <p className="font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.07em] text-[var(--tes-paper)] sm:text-4xl">
               TES

@@ -28,7 +28,7 @@ export default function SiteHeader() {
           href="/"
           aria-label="Top Engineering Solutions home"
         >
-          <BrandMark tone="dark" />
+          <BrandMark tone="dark" priority />
         </a>
 
         <nav

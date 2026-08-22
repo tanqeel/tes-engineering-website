@@ -1,32 +1,31 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import BrandMark, { TesBrandSymbol } from "./BrandMark";
+import BrandMark, { TES_CLIENT_LOGO_SRC } from "./BrandMark";
 
 describe("TES brand mark", () => {
-  it("renders a native building-and-connection symbol with the TES wordmark", () => {
+  it("renders the exact approved client logo artwork with the TES wordmark", () => {
     const markup = renderToStaticMarkup(<BrandMark tone="dark" />);
 
-    expect(markup).toContain("tes-brand-symbol");
+    expect(markup).toContain(TES_CLIENT_LOGO_SRC);
     expect(markup).toContain(">TES<");
     expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
-    expect(markup).not.toContain("<img");
+    expect(markup).toContain("<img");
+    expect(markup).not.toContain("<svg");
   });
 
-  it("keeps the client logo and restored wordmark in the compact hero treatment", () => {
+  it("keeps the approved client logo and wordmark in the compact hero treatment", () => {
     const markup = renderToStaticMarkup(<BrandMark compact tone="light" />);
 
-    expect(markup).toContain("tes-brand-symbol");
+    expect(markup).toContain(TES_CLIENT_LOGO_SRC);
     expect(markup).toContain(">TES<");
     expect(markup).toContain("TOP ENGINEERING SOLUTIONS");
   });
 
-  it("keeps the standalone symbol accessible when it carries its own label", () => {
-    const markup = renderToStaticMarkup(
-      <TesBrandSymbol title="Top Engineering Solutions logo" />
-    );
+  it("keeps the standalone approved logo accessible", () => {
+    const markup = renderToStaticMarkup(<BrandMark iconOnly />);
 
     expect(markup).toContain("Top Engineering Solutions logo");
-    expect(markup).toContain('role="img"');
+    expect(markup).toContain('alt="Top Engineering Solutions logo"');
   });
 });
