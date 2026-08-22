@@ -8,7 +8,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import BrandMark from "@/components/BrandMark";
 import EngineeringStoryMotion from "@/components/EngineeringStoryMotion";
 import LeadershipCard from "@/components/LeadershipCard";
 import ProjectCard from "@/components/ProjectCard";
@@ -146,9 +145,6 @@ export default function Home() {
             </div>
             <div className="container relative flex min-h-[calc(100svh-4.5rem)] items-end py-12 sm:py-16 lg:py-20">
               <div className="max-w-4xl pb-2 lg:pb-7">
-                <div className="mb-8" data-tes-hero-reveal>
-                  <BrandMark compact tone="light" />
-                </div>
                 <div
                   className="flex flex-wrap items-center gap-x-4 gap-y-2"
                   data-tes-hero-reveal
