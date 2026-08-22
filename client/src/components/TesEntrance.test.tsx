@@ -28,7 +28,7 @@ describe("TesEntrance", () => {
     expect(markup).toContain("Engineering built");
     expect(markup).toContain(">precision.</span>");
     expect(markup).toContain("tes-entrance-wordmark");
-    expect(markup).toContain("text-[var(--tes-orange)]");
+    expect(markup).toContain("text-[var(--tes-ice)]");
     expect(markup).not.toContain("tes-entrance-tagline-word");
     expect(markup).toContain('data-stage="brand"');
     expect(markup).toContain('aria-hidden="false"');
