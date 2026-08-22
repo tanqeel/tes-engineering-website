@@ -3,6 +3,43 @@ import React from "react";
 import { getProjectCapabilityVisual } from "@/content/capabilityVisuals";
 import type { PublicLibraryProject } from "@/lib/publicProjectLibrary";
 
+function stableVisualIndex(value: string, length: number) {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+  }
+  return hash % length;
+}
+
+function getProjectVisual(project: PublicLibraryProject) {
+  const approvedViews = project.outputs.filter(output => output.imageUrl);
+
+  if (approvedViews.length > 0) {
+    const output =
+      approvedViews[stableVisualIndex(project.slug, approvedViews.length)]!;
+    return {
+      src: output.imageUrl!,
+      alt: output.altText,
+      label: "Selected project view",
+    };
+  }
+
+  if (project.imageUrl) {
+    return {
+      src: project.imageUrl,
+      alt: `${project.title}: selected public project view`,
+      label: "Selected project view",
+    };
+  }
+
+  const capabilityVisual = getProjectCapabilityVisual(project.serviceSlugs);
+  return {
+    src: capabilityVisual.imageUrl,
+    alt: capabilityVisual.alt,
+    label: "Service context",
+  };
+}
+
 export default function ProjectCard({
   project,
   priority = false,
@@ -11,7 +48,7 @@ export default function ProjectCard({
   priority?: boolean;
 }) {
   const modelAvailable = Boolean(project.modelUrl);
-  const capabilityVisual = getProjectCapabilityVisual(project.serviceSlugs);
+  const visual = getProjectVisual(project);
   return (
     <article className="tes-project-card group overflow-hidden">
       <a
@@ -21,8 +58,8 @@ export default function ProjectCard({
         <div className="relative aspect-[1.3] overflow-hidden bg-[var(--tes-deep)]">
           <img
             className="size-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.035]"
-            src={capabilityVisual.imageUrl}
-            alt={capabilityVisual.alt}
+            src={visual.src}
+            alt={visual.alt}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
           />
@@ -32,9 +69,7 @@ export default function ProjectCard({
           />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
             <span className="tes-project-chip">
-              {project.tier === "flagship"
-                ? "Featured project"
-                : "Project context"}
+              {project.tier === "flagship" ? "Featured project" : visual.label}
             </span>
             {modelAvailable && (
               <span

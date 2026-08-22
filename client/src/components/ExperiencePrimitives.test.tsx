@@ -110,10 +110,8 @@ describe("TES experience primitives", () => {
     expect(workflowMarkup).toContain("ACTIVE STAGE / 01");
     expect(workflowMarkup).toContain('aria-pressed="true"');
     expect(projectMarkup).toContain('href="/projects/test-frame"');
-    expect(projectMarkup).toContain(
-      "/manus-storage/tes-service-structural-design_dce4ee17.jpg"
-    );
-    expect(projectMarkup).not.toContain("/manus-storage/test-frame.webp");
+    expect(projectMarkup).toContain("/manus-storage/test-frame.webp");
+    expect(projectMarkup).toContain("Featured project");
     expect(projectMarkup).toContain("Interactive model available");
     expect(galleryMarkup).toContain("Selected output");
     expect(galleryMarkup).toContain('aria-pressed="true"');

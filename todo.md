@@ -150,3 +150,4 @@
 - [x] Add a Client Reviews navigation item linking directly to the approved TES testimonial page on desktop and mobile.
 - [x] Reduce the shared TES header to a balanced medium height while preserving responsive brand and navigation proportions.
 - [x] Increase the homepage hero visual rotation to a normal-medium transition cadence without making it distracting.
+- [x] Replace repeated project-card capability thumbnails with distinct controlled project-specific visual derivatives and varied technical presentation.

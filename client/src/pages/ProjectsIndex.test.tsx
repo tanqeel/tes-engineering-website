@@ -24,18 +24,16 @@ const publishedProject: PublicLibraryProject = {
 };
 
 describe("project index presentation states", () => {
-  it("renders a unified public project card with original capability art and no raw source information", () => {
+  it("renders a unified public project card with its controlled project view and no raw source information", () => {
     const publishedMarkup = renderToStaticMarkup(
       <ProjectCard project={publishedProject} priority />
     );
 
     expect(publishedMarkup).toContain("/projects/the-place-tukwila");
     expect(publishedMarkup).toContain(
-      "/manus-storage/tes-service-structural-design_dce4ee17.jpg"
-    );
-    expect(publishedMarkup).not.toContain(
       "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp"
     );
+    expect(publishedMarkup).toContain("Featured project");
     expect(publishedMarkup).toContain("Steel detailing · Shop drawings");
     expect(publishedMarkup).not.toContain("archiveRoot");
     expect(publishedMarkup).not.toContain(".dwg");
