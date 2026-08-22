@@ -23,24 +23,45 @@
       }
 
       .tes-boot-shell {
+        display: grid;
         min-height: 100vh;
+        place-items: center;
         background-color: #05090e;
-        background-image:
-          linear-gradient(rgba(114, 192, 202, 0.09) 1px, transparent 1px),
-          linear-gradient(
-            90deg,
-            rgba(114, 192, 202, 0.09) 1px,
-            transparent 1px
-          ),
-          radial-gradient(
-            circle at 82% 0%,
-            rgba(33, 108, 123, 0.34),
-            transparent 34rem
-          );
-        background-size:
-          2rem 2rem,
-          2rem 2rem,
-          auto;
+      }
+
+      .tes-boot-lockup {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .tes-boot-logo {
+        width: 4rem;
+        height: 4rem;
+        object-fit: contain;
+      }
+
+      .tes-boot-wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        color: #f4f1e8;
+        font-family: "Space Grotesk", sans-serif;
+        line-height: 1;
+      }
+
+      .tes-boot-name {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.07em;
+      }
+
+      .tes-boot-descriptor {
+        margin-top: 0.5rem;
+        color: #72c0ca;
+        font-size: 0.51rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
       }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
