@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { trpc } from "@/lib/trpc";
 import {
   emailHandoffHref,
+  enquiryHandoffSummary,
   type EnquiryHandoffDetails,
   whatsappHandoffHref,
 } from "@/lib/enquiryHandoff";
@@ -172,14 +173,38 @@ export default function QuoteForm() {
               aria-hidden="true"
             />
             <span>
-              Your enquiry has been saved.
+              Your enquiry has been saved and organized into the draft below.
               {emailDelivery === "queued"
                 ? " TES has also requested a free email notification; the recipient must activate it from the first provider email before future inbox delivery begins."
                 : " The free email provider could not confirm delivery right now, so please use WhatsApp or email below as a direct follow-up."}{" "}
-              The options below open your own app; they do not send another
-              message automatically.
+              Choose an app to open the complete pre-filled message. You can
+              review and send it yourself; nothing is sent a second time
+              automatically.
             </span>
           </p>
+          <div className="mt-4 grid gap-px border border-[var(--tes-line)] bg-[var(--tes-line)] sm:grid-cols-2">
+            {enquiryHandoffSummary(handoff).map(item => (
+              <div
+                className="bg-[var(--tes-deep)] px-3 py-2.5"
+                key={item.label}
+              >
+                <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-ice)]">
+                  {item.label}
+                </p>
+                <p className="mt-1 break-words text-xs leading-5 text-[var(--tes-paper)]">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+            <div className="bg-[var(--tes-deep)] px-3 py-2.5 sm:col-span-2">
+              <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-ice)]">
+                Project message
+              </p>
+              <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-[var(--tes-paper)]">
+                {handoff.projectScope}
+              </p>
+            </div>
+          </div>
           <div className="mt-4 flex flex-wrap gap-2 pl-6">
             <a
               className="tes-button-primary !px-3 !py-2 !text-[0.67rem]"
@@ -188,14 +213,14 @@ export default function QuoteForm() {
               rel="noreferrer"
             >
               <MessageCircle className="size-3.5" aria-hidden="true" />
-              Open WhatsApp
+              Open prepared WhatsApp draft
             </a>
             <a
               className="tes-button-secondary !px-3 !py-2 !text-[0.67rem]"
               href={emailHandoffHref(handoff)}
             >
               <Mail className="size-3.5" aria-hidden="true" />
-              Open email
+              Open prepared email draft
             </a>
           </div>
         </div>

@@ -139,3 +139,4 @@
 - [x] Document external hosting, custom-domain, and backup/restore handoff responsibilities without replacing the active Manus deployment architecture.
 - [x] Add no-key visitor-controlled WhatsApp and email enquiry handoff after a saved message-only TES form submission.
 - [x] Correct obsolete privacy wording so it matches the public message-only enquiry contract.
+- [x] Organize every validated quote submission into a professional, complete WhatsApp and email draft that opens in the visitor’s chosen app without paid APIs.

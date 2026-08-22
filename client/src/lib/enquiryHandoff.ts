@@ -11,26 +11,45 @@ export type EnquiryHandoffDetails = {
 export const TES_ENQUIRY_EMAIL = "topengineeringsolutions25@gamil.com";
 export const TES_WHATSAPP_NUMBER = "923005357598";
 
+export function enquiryHandoffSubject(details: EnquiryHandoffDetails) {
+  return `New TES project enquiry — ${details.projectType}`;
+}
+
+export function enquiryHandoffSummary(details: EnquiryHandoffDetails) {
+  return [
+    { label: "Name", value: details.name },
+    details.company ? { label: "Company", value: details.company } : null,
+    { label: "Email", value: details.email },
+    details.phone ? { label: "Phone", value: details.phone } : null,
+    { label: "Project type", value: details.projectType },
+    { label: "Requested service", value: details.service },
+  ].filter((item): item is { label: string; value: string } => Boolean(item));
+}
+
 export function enquiryHandoffText(details: EnquiryHandoffDetails) {
   return [
-    "New TES project enquiry",
+    "TES PROJECT ENQUIRY",
     "",
-    `Name: ${details.name}`,
-    details.company ? `Company: ${details.company}` : null,
-    `Email: ${details.email}`,
-    details.phone ? `Phone: ${details.phone}` : null,
+    "CONTACT DETAILS",
+    ...enquiryHandoffSummary(details).map(
+      item => `${item.label}: ${item.value}`
+    ),
+    "",
+    "PROJECT REQUIREMENT",
     `Project type: ${details.projectType}`,
-    `Service: ${details.service}`,
+    `Requested service: ${details.service}`,
     "",
     "Project message:",
     details.projectScope,
+    "",
+    `Please reply directly to: ${details.email}`,
   ]
-    .filter(Boolean)
+    .filter((line): line is string => line !== null)
     .join("\n");
 }
 
 export function emailHandoffHref(details: EnquiryHandoffDetails) {
-  const subject = `TES enquiry: ${details.projectType}`;
+  const subject = enquiryHandoffSubject(details);
   const body = enquiryHandoffText(details);
   return `mailto:${TES_ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
