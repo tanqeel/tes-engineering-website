@@ -1,11 +1,29 @@
 import React from "react";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { Router } from "wouter";
 import SiteHeader from "./SiteHeader";
 
 describe("SiteHeader", () => {
+  it("uses in-app links so primary and mobile navigation do not trigger a full-page loader", () => {
+    const source = readFileSync(
+      fileURLToPath(new URL("./SiteHeader.tsx", import.meta.url)),
+      "utf8"
+    );
+
+    expect(source).toContain('import { Link } from "wouter"');
+    expect(source).toContain("<Link");
+    expect(source).not.toContain("<a\n              className=");
+  });
+
   it("includes the approved Client Reviews destination in shared navigation", () => {
-    const markup = renderToStaticMarkup(<SiteHeader />);
+    const markup = renderToStaticMarkup(
+      <Router ssrPath="/">
+        <SiteHeader />
+      </Router>
+    );
 
     expect(markup).toContain("Client Reviews");
     expect(markup).toContain('href="/reviews"');
