@@ -43,11 +43,11 @@ export default function ProjectStoryBlocks({
   return (
     <div className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-2">
       {entries.map(entry => (
-        <article className="bg-[var(--tes-panel)] p-6" key={entry.key}>
+        <article className="bg-[var(--tes-surface-raised)] p-6" key={entry.key}>
           <p className="text-[0.62rem] font-bold tracking-[0.13em] text-[var(--tes-orange)]">
             {entry.label.toUpperCase()}
           </p>
-          <p className="mt-4 text-sm leading-6 text-[var(--tes-ice)]">
+          <p className="mt-4 text-sm leading-6 text-[var(--tes-muted)]">
             {entry.value}
           </p>
         </article>

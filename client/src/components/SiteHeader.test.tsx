@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Router } from "wouter";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import SiteHeader from "./SiteHeader";
 
 describe("SiteHeader", () => {
@@ -28,13 +29,20 @@ describe("SiteHeader", () => {
     expect(source.indexOf('label: "Client Reviews"')).toBeLessThan(
       source.indexOf('label: "About TES"')
     );
+    expect(source).toContain('setActiveId("home")');
+    expect(source).toContain(
+      'onClick={item.id === "home" ? handleHomeNavigation : undefined}'
+    );
+    expect(source).toContain("window.scrollTo({ top: 0, behavior:");
   });
 
   it("includes Home and direct full-page destinations in shared navigation", () => {
     const markup = renderToStaticMarkup(
-      <Router ssrPath="/">
-        <SiteHeader />
-      </Router>
+      <ThemeProvider defaultTheme="dark" switchable>
+        <Router ssrPath="/">
+          <SiteHeader />
+        </Router>
+      </ThemeProvider>
     );
 
     expect(markup).toContain("Home");
@@ -46,5 +54,7 @@ describe("SiteHeader", () => {
     expect(markup).toContain('href="/contact"');
     expect(markup).toContain("min-h-[4.75rem]");
     expect(markup).toContain("sm:min-h-20");
+    expect(markup).toContain("Color theme:");
+    expect(markup).toContain("Dark Mode");
   });
 });

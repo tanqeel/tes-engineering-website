@@ -49,11 +49,11 @@ export default function ProcessPage() {
           <div className="container grid gap-9 py-16 lg:grid-cols-[0.82fr_1.18fr] lg:py-24">
             <div>
               <p className="tes-eyebrow">Our process</p>
-              <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-paper)] sm:text-7xl">
+              <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
                 A connected technical delivery path.
               </h1>
             </div>
-            <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-ice)]">
+            <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
               TES work is organized around a clear progression from project
               information through model and detailing context to the outputs a
               project team has agreed to receive.
@@ -63,7 +63,7 @@ export default function ProcessPage() {
         <section className="container py-16 lg:py-24">
           <WorkflowRail />
         </section>
-        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]">
           <div className="container py-16 lg:py-24">
             <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
@@ -79,9 +79,9 @@ export default function ProcessPage() {
                   Each experience retains labels and static alternatives.
                 </p>
               </div>
-              <div className="grid gap-px bg-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 lg:grid-cols-5">
+              <div className="grid gap-px bg-[var(--tes-surface-technical)] sm:grid-cols-2 lg:grid-cols-5">
                 {sequence.map(([number, title, body], index) => (
-                  <article className="bg-[var(--tes-paper)] p-5" key={title}>
+                  <article className="bg-[var(--tes-surface-soft)] p-5" key={title}>
                     {index === 1 ? (
                       <FileText
                         className="size-5 text-[var(--tes-cyan)]"
@@ -119,21 +119,21 @@ export default function ProcessPage() {
             <IllustrativeStructuralSequence />
           </div>
         </section>
-        <section className="border-b border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)]">
+        <section className="border-b border-[var(--tes-line)] bg-[var(--tes-surface)]">
           <div className="container py-16 lg:py-24">
             <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
               <div>
                 <p className="tes-eyebrow">TES demonstrations</p>
-                <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+                <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
                   See the delivery path in full.
                 </h2>
-                <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+                <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
                   Three complete demonstrations show how TES frames scope,
                   develops technical context, and prepares information for the
                   next project step.
                 </p>
               </div>
-              <p className="max-w-2xl text-sm leading-6 text-[var(--tes-ice)]">
+              <p className="max-w-2xl text-sm leading-6 text-[var(--tes-muted)]">
                 Use the built-in player controls to start audio, pause, seek,
                 adjust playback, or open fullscreen. These demonstrations
                 explain the TES delivery approach; project dossiers remain the
@@ -172,7 +172,7 @@ export default function ProcessPage() {
           <div className="tes-tech-card grid gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="tes-eyebrow">Discuss a project</p>
-              <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+              <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
                 The best starting point is the real project brief.
               </h2>
             </div>

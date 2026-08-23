@@ -169,13 +169,13 @@ export default function Home() {
                   <span className="tes-hero-coordinate">TES / INTL / 2026</span>
                 </div>
                 <h1
-                  className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-paper)]"
+                  className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-on-surface)]"
                   data-tes-hero-reveal
                 >
                   Engineering built on precision.
                 </h1>
                 <p
-                  className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-paper)] sm:text-lg"
+                  className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-on-surface)] sm:text-lg"
                   data-tes-hero-reveal
                 >
                   TES turns project inputs into coordinated models, detailing,
@@ -192,7 +192,7 @@ export default function Home() {
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </a>
                 </div>
-                <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-ice)]">
+                <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-muted)]">
                   <span>DESIGN</span>
                   <span>COORDINATION</span>
                   <span>DETAILING</span>
@@ -207,11 +207,16 @@ export default function Home() {
                   <button
                     aria-label={`Show ${media.title}`}
                     aria-pressed={index === heroIndex}
-                    className={`h-1.5 transition-all duration-500 motion-reduce:transition-none ${index === heroIndex ? "w-10 bg-[var(--tes-orange)]" : "w-4 bg-[oklch(0.92_0.018_90_/_0.48)] hover:bg-[var(--tes-paper)]"}`}
+                    className="grid size-11 place-items-center transition-transform active:scale-95 motion-reduce:transition-none"
                     key={media.id}
                     onClick={() => setHeroIndex(index)}
                     type="button"
-                  />
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-1.5 transition-all duration-500 motion-reduce:transition-none ${index === heroIndex ? "w-10 bg-[var(--tes-orange)]" : "w-4 bg-[oklch(0.92_0.018_90_/_0.48)] hover:bg-[var(--tes-surface-soft)]"}`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
@@ -219,7 +224,7 @@ export default function Home() {
         </EngineeringStoryMotion>
 
         <section
-          className="scroll-mt-24 border-b border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]"
+          className="scroll-mt-24 border-b border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]"
           id="services"
         >
           <div className="container py-16 lg:py-24">
@@ -262,13 +267,13 @@ export default function Home() {
                         />
                       </>
                     )}
-                    <span className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)] group-hover:text-[var(--tes-ice)] group-focus:text-[var(--tes-ice)]">
+                    <span className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)] group-hover:text-[var(--tes-muted)] group-focus:text-[var(--tes-muted)]">
                       {service.number}
                     </span>
-                    <h3 className="mt-10 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] group-hover:text-[var(--tes-paper)] group-focus:text-[var(--tes-paper)]">
+                    <h3 className="mt-10 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] group-hover:text-[var(--tes-on-surface)] group-focus:text-[var(--tes-on-surface)]">
                       {service.title}
                     </h3>
-                    <p className="mt-4 text-sm leading-6 text-[oklch(0.31_0.03_246)] group-hover:text-[var(--tes-ice)] group-focus:text-[var(--tes-ice)]">
+                    <p className="mt-4 text-sm leading-6 text-[oklch(0.31_0.03_246)] group-hover:text-[var(--tes-muted)] group-focus:text-[var(--tes-muted)]">
                       {service.body}
                     </p>
                     <ArrowUpRight
@@ -294,7 +299,7 @@ export default function Home() {
         </section>
 
         <section
-          className="scroll-mt-24 border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]"
+          className="scroll-mt-24 border-y border-[var(--tes-line)] bg-[var(--tes-surface-raised)]"
           id="projects"
         >
           <div className="container py-16 lg:py-24">
@@ -341,10 +346,10 @@ export default function Home() {
                 aria-hidden="true"
               />
               <p className="tes-eyebrow mt-10">Paul mezzanine</p>
-              <h3 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">
+              <h3 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)]">
                 From structural frame to detailing context.
               </h3>
-              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
                 A supplied model set gives this project a clearer view of the
                 platform, joist layout, stairs, supports, and detailed framing
                 context. The public display stays focused on selected outputs
@@ -377,7 +382,7 @@ export default function Home() {
                 .slice(-3)
                 .map((output, index) => (
                   <figure
-                    className={`relative overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-paper)] ${index === 0 ? "sm:col-span-2" : ""}`}
+                    className={`relative overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-surface-soft)] ${index === 0 ? "sm:col-span-2" : ""}`}
                     key={output.id}
                   >
                     <img
@@ -398,7 +403,7 @@ export default function Home() {
         </section>
 
         <section
-          className="scroll-mt-24 border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]"
+          className="scroll-mt-24 border-y border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]"
           id="reviews"
         >
           <div className="container grid gap-8 py-16 lg:grid-cols-[0.76fr_1.24fr] lg:py-24">
@@ -434,10 +439,10 @@ export default function Home() {
           <div className="grid gap-9 lg:grid-cols-[0.72fr_1.28fr]">
             <div>
               <p className="tes-eyebrow">Leadership</p>
-              <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+              <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
                 Direct engineering leadership.
               </h2>
-              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
                 TES is led by an engineering-focused team with a clear point of
                 contact for every project conversation.
               </p>
@@ -457,14 +462,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-t border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]">
+        <section className="border-t border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
           <div className="container grid gap-9 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
             <div className="self-center">
               <p className="tes-eyebrow">Workflow visual</p>
-              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
                 From model to deliverable.
               </h2>
-              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
                 A paced visual sequence introduces the relationship between
                 structural context, coordinated models, technical detailing, and
                 fabrication-ready output without making a project-specific
@@ -486,10 +491,10 @@ export default function Home() {
           <div className="container relative grid gap-8 py-20 lg:grid-cols-[1fr_auto] lg:items-end lg:py-28">
             <div>
               <p className="tes-eyebrow">Start a project discussion</p>
-              <h2 className="tes-display mt-4 max-w-3xl text-5xl font-semibold leading-[0.89] text-[var(--tes-paper)] sm:text-7xl">
+              <h2 className="tes-display mt-4 max-w-3xl text-5xl font-semibold leading-[0.89] text-[var(--tes-on-surface)] sm:text-7xl">
                 Bring the scope. We will build the next technical step.
               </h2>
-              <p className="mt-6 max-w-xl text-sm leading-6 text-[var(--tes-ice)]">
+              <p className="mt-6 max-w-xl text-sm leading-6 text-[var(--tes-muted)]">
                 Tell TES about the project, required service, and delivery
                 timeline. Supporting files remain private within the secure
                 enquiry process.

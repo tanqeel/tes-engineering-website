@@ -11,7 +11,7 @@ export default function ServiceCapabilityVisual({
 
   return (
     <aside
-      className="overflow-hidden border border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)] text-[var(--tes-paper)]"
+      className="overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-surface-raised)] text-[var(--tes-on-surface)]"
       aria-label="Service capability overview"
     >
       <div className="relative aspect-[16/8] min-h-64 overflow-hidden">
@@ -24,13 +24,13 @@ export default function ServiceCapabilityVisual({
           <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
             SERVICE CAPABILITY
           </p>
-          <h2 className="mt-2 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+          <h2 className="mt-2 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
             {visual.title}
           </h2>
         </div>
       </div>
       <div className="border-t border-[var(--tes-line)] p-5 sm:p-6">
-        <p className="max-w-2xl text-sm leading-6 text-[var(--tes-ice)]">
+        <p className="max-w-2xl text-sm leading-6 text-[var(--tes-muted)]">
           {visual.description} Relevant public project work is presented below.
         </p>
       </div>

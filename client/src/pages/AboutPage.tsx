@@ -13,11 +13,11 @@ export default function AboutPage() {
           <div className="container grid gap-9 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
             <div>
               <p className="tes-eyebrow">About TES</p>
-              <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-paper)] sm:text-7xl">
+              <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
                 Built for the technical decisions behind steelwork.
               </h1>
             </div>
-            <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-ice)]">
+            <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
               Top Engineering Solutions supports structural-steel project teams
               with coordinated modeling, detailing, drawings, and quantity
               information. The public site focuses on the technical outputs TES
@@ -28,10 +28,10 @@ export default function AboutPage() {
         <section className="container grid gap-8 py-16 lg:grid-cols-[0.72fr_1.28fr] lg:py-24">
           <div>
             <p className="tes-eyebrow">Leadership</p>
-            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
               A direct point of contact for project conversations.
             </h2>
-            <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+            <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
               TES currently presents verified leadership roles and supplied
               portraits only. Additional biographies, credentials, and
               professional links will be added only when approved.
@@ -43,7 +43,7 @@ export default function AboutPage() {
             ))}
           </div>
         </section>
-        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]">
           <div className="container grid gap-8 py-16 lg:grid-cols-[0.68fr_1.32fr] lg:py-20">
             <div>
               <Globe2
@@ -57,7 +57,7 @@ export default function AboutPage() {
                 International project support.
               </h2>
             </div>
-            <div className="grid gap-px bg-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2">
+            <div className="grid gap-px bg-[var(--tes-surface-technical)] sm:grid-cols-2">
               <Market label="USA" />
               <Market label="Australia" />
               <Market label="New Zealand" />
@@ -69,7 +69,7 @@ export default function AboutPage() {
           <div className="tes-tech-card grid gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="tes-eyebrow">Work with TES</p>
-              <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+              <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
                 Start with the scope and the information your team already has.
               </h2>
             </div>
@@ -87,7 +87,7 @@ export default function AboutPage() {
 
 function Market({ label }: { label: string }) {
   return (
-    <div className="bg-[var(--tes-paper)] p-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.04em]">
+    <div className="bg-[var(--tes-surface-soft)] p-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.04em]">
       {label}
     </div>
   );

@@ -25,7 +25,7 @@ export default function EngineeringFieldLedger({
       <div className="tes-field-ledger__head">
         <div>
           <p className="tes-field-ledger__kicker">FIELD SHEET / 001</p>
-          <h2 className="mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+          <h2 className="mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
             Live project context
           </h2>
         </div>
@@ -56,10 +56,10 @@ export default function EngineeringFieldLedger({
         <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
           MEDIA / {String(activeIndex + 1).padStart(2, "0")}
         </p>
-        <p className="mt-3 font-['Space_Grotesk'] text-lg font-semibold leading-[1.05] tracking-[-0.045em] text-[var(--tes-paper)]">
+        <p className="mt-3 font-['Space_Grotesk'] text-lg font-semibold leading-[1.05] tracking-[-0.045em] text-[var(--tes-on-surface)]">
           {activeMedia.title}
         </p>
-        <p className="mt-2 text-sm leading-5 text-[var(--tes-ice)]">
+        <p className="mt-2 text-sm leading-5 text-[var(--tes-muted)]">
           {activeMedia.detail}
         </p>
       </div>

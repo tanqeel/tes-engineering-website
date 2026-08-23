@@ -99,10 +99,10 @@ export default function WorkflowVisualSequence() {
             <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
               WORKFLOW SEQUENCE · {activeSlide.stage}
             </p>
-            <h3 className="mt-2 font-['Space_Grotesk'] text-3xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)] sm:text-4xl">
+            <h3 className="mt-2 font-['Space_Grotesk'] text-3xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)] sm:text-4xl">
               {activeSlide.title}
             </h3>
-            <p className="mt-2 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+            <p className="mt-2 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
               {activeSlide.description}
             </p>
           </div>
@@ -119,7 +119,7 @@ export default function WorkflowVisualSequence() {
                   className={
                     index === activeIndex
                       ? "h-1.5 w-8 bg-[var(--tes-orange)] transition-[width,background-color] duration-200"
-                      : "size-1.5 bg-[var(--tes-paper)]/50 transition-colors duration-200 hover:bg-[var(--tes-paper)]"
+                      : "size-1.5 bg-[var(--tes-surface-soft)]/50 transition-colors duration-200 hover:bg-[var(--tes-surface-soft)]"
                   }
                   key={slide.id}
                   onClick={() => selectSlide(index)}
@@ -130,7 +130,7 @@ export default function WorkflowVisualSequence() {
             <div className="flex items-center gap-2">
               <button
                 aria-label="Show previous workflow visual"
-                className="grid size-10 place-items-center border border-[var(--tes-paper)]/30 bg-[oklch(0.09_0.02_246_/_0.6)] text-[var(--tes-paper)] transition-colors hover:border-[var(--tes-ice)]"
+                className="grid size-10 place-items-center border border-[var(--tes-paper)]/30 bg-[oklch(0.09_0.02_246_/_0.6)] text-[var(--tes-on-surface)] transition-colors hover:border-[var(--tes-ice)]"
                 onClick={() => moveSlide(-1)}
                 type="button"
               >
@@ -142,7 +142,7 @@ export default function WorkflowVisualSequence() {
                     ? "Pause workflow visual sequence"
                     : "Play workflow visual sequence"
                 }
-                className="grid size-10 place-items-center border border-[var(--tes-paper)]/30 bg-[oklch(0.09_0.02_246_/_0.6)] text-[var(--tes-paper)] transition-colors hover:border-[var(--tes-ice)]"
+                className="grid size-10 place-items-center border border-[var(--tes-paper)]/30 bg-[oklch(0.09_0.02_246_/_0.6)] text-[var(--tes-on-surface)] transition-colors hover:border-[var(--tes-ice)]"
                 onClick={() => setIsPlaying(playing => !playing)}
                 type="button"
               >
@@ -154,7 +154,7 @@ export default function WorkflowVisualSequence() {
               </button>
               <button
                 aria-label="Show next workflow visual"
-                className="grid size-10 place-items-center border border-[var(--tes-paper)]/30 bg-[oklch(0.09_0.02_246_/_0.6)] text-[var(--tes-paper)] transition-colors hover:border-[var(--tes-ice)]"
+                className="grid size-10 place-items-center border border-[var(--tes-paper)]/30 bg-[oklch(0.09_0.02_246_/_0.6)] text-[var(--tes-on-surface)] transition-colors hover:border-[var(--tes-ice)]"
                 onClick={() => moveSlide(1)}
                 type="button"
               >
@@ -164,7 +164,7 @@ export default function WorkflowVisualSequence() {
           </div>
         </div>
       </div>
-      <figcaption className="border-t border-[var(--tes-line)] px-5 py-4 text-sm leading-6 text-[var(--tes-ice)] sm:px-7">
+      <figcaption className="border-t border-[var(--tes-line)] px-5 py-4 text-sm leading-6 text-[var(--tes-muted)] sm:px-7">
         An illustrative visual sequence for the relationship between coordinated
         steel scope, model context, technical detailing, and fabrication-ready
         outputs.

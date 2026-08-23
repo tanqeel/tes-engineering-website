@@ -53,7 +53,7 @@ export default function IllustrativeStructuralSequence() {
 
   return (
     <section
-      className="mt-10 overflow-hidden border border-[oklch(0.25_0.025_246_/_0.16)] bg-[oklch(0.205_0.024_246)] text-[var(--tes-paper)]"
+      className="mt-10 overflow-hidden border border-[oklch(0.25_0.025_246_/_0.16)] bg-[var(--tes-surface-raised)] text-[var(--tes-on-surface)]"
       aria-label="Structural delivery sequence"
     >
       <figure>
@@ -67,7 +67,7 @@ export default function IllustrativeStructuralSequence() {
             <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
               STRUCTURAL DELIVERY SEQUENCE
             </p>
-            <figcaption className="mt-3 max-w-2xl text-sm leading-6 text-[var(--tes-ice)]">
+            <figcaption className="mt-3 max-w-2xl text-sm leading-6 text-[var(--tes-muted)]">
               A four-step view of drafting, coordinated model, and detail
               context across the TES delivery path.
             </figcaption>
@@ -80,16 +80,16 @@ export default function IllustrativeStructuralSequence() {
             <Layers3 className="size-4" aria-hidden="true" /> PROCESS STAGE{" "}
             {stage.number} / {String(stages.length).padStart(2, "0")}
           </div>
-          <h3 className="mt-3 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+          <h3 className="mt-3 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
             {stage.title}
           </h3>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--tes-ice)]">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--tes-muted)]">
             {stage.description}
           </p>
         </div>
         <div className="flex gap-2">
           <button
-            className="grid size-10 place-items-center border border-[var(--tes-line)] text-[var(--tes-paper)] disabled:opacity-40"
+            className="grid size-10 place-items-center border border-[var(--tes-line)] text-[var(--tes-on-surface)] disabled:opacity-40"
             type="button"
             onClick={() => setActiveStage(index => Math.max(0, index - 1))}
             disabled={activeStage === 0}
@@ -98,7 +98,7 @@ export default function IllustrativeStructuralSequence() {
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
           <button
-            className="grid size-10 place-items-center border border-[var(--tes-line)] text-[var(--tes-paper)] disabled:opacity-40"
+            className="grid size-10 place-items-center border border-[var(--tes-line)] text-[var(--tes-on-surface)] disabled:opacity-40"
             type="button"
             onClick={() =>
               setActiveStage(index => Math.min(stages.length - 1, index + 1))
@@ -115,7 +115,7 @@ export default function IllustrativeStructuralSequence() {
           <button
             type="button"
             key={item.id}
-            className={`border-r border-[var(--tes-line)] px-3 py-4 text-left text-[0.59rem] font-bold tracking-[0.1em] ${index === activeStage ? "bg-[oklch(0.26_0.045_228)] text-[var(--tes-paper)]" : "text-[var(--tes-ice)] hover:bg-[oklch(0.245_0.032_235)]"}`}
+            className={`border-r border-[var(--tes-line)] px-3 py-4 text-left text-[0.59rem] font-bold tracking-[0.1em] ${index === activeStage ? "bg-[oklch(0.26_0.045_228)] text-[var(--tes-on-surface)]" : "text-[var(--tes-muted)] hover:bg-[oklch(0.245_0.032_235)]"}`}
             onClick={() => setActiveStage(index)}
             aria-pressed={index === activeStage}
           >

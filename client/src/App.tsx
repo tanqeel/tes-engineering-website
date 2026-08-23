@@ -65,10 +65,7 @@ function App() {
     <ErrorBoundary>
       <ScrollProgressIndicator />
       <AnalyticsEvents />
-      <ThemeProvider
-        defaultTheme="dark"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="dark" switchable>
         <TooltipProvider>
           <Toaster />
           <SeoHead />

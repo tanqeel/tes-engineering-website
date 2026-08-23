@@ -44,8 +44,8 @@
 
 :root {
   --radius: 0.35rem;
-  --tes-ink: oklch(0.165 0.02 246);
   --tes-deep: oklch(0.125 0.018 247);
+  --tes-ink: oklch(0.165 0.02 246);
   --tes-panel: oklch(0.21 0.024 246);
   --tes-paper: oklch(0.945 0.01 88);
   --tes-ice: oklch(0.78 0.075 207);
@@ -54,18 +54,35 @@
   --tes-orange-soft: oklch(0.85 0.105 61);
   --tes-line: oklch(0.62 0.055 213 / 38%);
   --tes-grid: oklch(0.69 0.075 207 / 12%);
-  --background: var(--tes-ink);
-  --foreground: var(--tes-paper);
-  --card: var(--tes-panel);
-  --card-foreground: var(--tes-paper);
-  --popover: var(--tes-panel);
-  --popover-foreground: var(--tes-paper);
+
+  /* Default TES dark hierarchy: canvas → surface → raised technical panel. */
+  --tes-canvas: var(--tes-deep);
+  --tes-surface: var(--tes-ink);
+  --tes-surface-raised: var(--tes-panel);
+  --tes-surface-technical: oklch(0.245 0.025 246);
+  --tes-surface-soft: var(--tes-paper);
+  --tes-overlay: oklch(0.145 0.02 247);
+  --tes-on-surface: var(--tes-paper);
+  --tes-on-soft: var(--tes-deep);
+  --tes-muted: var(--tes-ice);
+  --tes-header: oklch(0.955 0.01 88 / 96%);
+  --tes-header-foreground: var(--tes-deep);
+  --tes-header-muted: oklch(0.31 0.035 226);
+  --tes-header-line: oklch(0.18 0.02 246 / 14%);
+  --tes-header-control: oklch(0.955 0.01 88 / 66%);
+
+  --background: var(--tes-canvas);
+  --foreground: var(--tes-on-surface);
+  --card: var(--tes-surface-raised);
+  --card-foreground: var(--tes-on-surface);
+  --popover: var(--tes-overlay);
+  --popover-foreground: var(--tes-on-surface);
   --primary: var(--tes-orange);
   --primary-foreground: var(--tes-deep);
-  --secondary: oklch(0.245 0.025 246);
-  --secondary-foreground: var(--tes-ice);
-  --muted: oklch(0.245 0.025 246);
-  --muted-foreground: oklch(0.72 0.018 215);
+  --secondary: var(--tes-surface-technical);
+  --secondary-foreground: var(--tes-muted);
+  --muted: var(--tes-surface-technical);
+  --muted-foreground: var(--tes-muted);
   --accent: var(--tes-cyan);
   --accent-foreground: var(--tes-deep);
   --destructive: oklch(0.67 0.21 28);
@@ -78,27 +95,72 @@
   --chart-3: oklch(0.64 0.11 218);
   --chart-4: oklch(0.82 0.05 96);
   --chart-5: oklch(0.58 0.06 230);
-  --sidebar: var(--tes-panel);
-  --sidebar-foreground: var(--tes-paper);
+  --sidebar: var(--tes-surface-raised);
+  --sidebar-foreground: var(--tes-on-surface);
   --sidebar-primary: var(--tes-orange);
   --sidebar-primary-foreground: var(--tes-deep);
-  --sidebar-accent: oklch(0.245 0.025 246);
-  --sidebar-accent-foreground: var(--tes-paper);
+  --sidebar-accent: var(--tes-surface-technical);
+  --sidebar-accent-foreground: var(--tes-on-surface);
   --sidebar-border: var(--tes-line);
   --sidebar-ring: var(--tes-cyan);
 }
 
+.light {
+  --tes-ink: oklch(0.965 0.008 88);
+  --tes-panel: oklch(0.925 0.016 94);
+  --tes-paper: oklch(0.985 0.007 88);
+  --tes-ice: oklch(0.39 0.045 215);
+  --tes-cyan: oklch(0.53 0.09 205);
+  --tes-orange: oklch(0.64 0.145 53);
+  --tes-orange-soft: oklch(0.72 0.12 61);
+  --tes-line: oklch(0.34 0.035 225 / 22%);
+  --tes-grid: oklch(0.43 0.05 210 / 11%);
+
+  /* Designed light hierarchy keeps warmth and technical contrast intact. */
+  --tes-canvas: oklch(0.965 0.008 88);
+  --tes-surface: var(--tes-paper);
+  --tes-surface-raised: var(--tes-panel);
+  --tes-surface-technical: oklch(0.89 0.024 210);
+  --tes-surface-soft: oklch(0.945 0.016 92);
+  --tes-overlay: oklch(0.98 0.006 88);
+  --tes-on-surface: var(--tes-deep);
+  --tes-on-soft: var(--tes-deep);
+  --tes-muted: oklch(0.36 0.035 225);
+  --tes-header: oklch(0.985 0.007 88 / 94%);
+  --tes-header-foreground: var(--tes-deep);
+  --tes-header-muted: oklch(0.31 0.035 226);
+  --tes-header-line: oklch(0.3 0.03 225 / 16%);
+  --tes-header-control: oklch(0.965 0.008 88 / 74%);
+
+  --background: var(--tes-canvas);
+  --foreground: var(--tes-on-surface);
+  --card: var(--tes-surface-raised);
+  --card-foreground: var(--tes-on-surface);
+  --popover: var(--tes-overlay);
+  --popover-foreground: var(--tes-on-surface);
+  --secondary: var(--tes-surface-technical);
+  --secondary-foreground: var(--tes-muted);
+  --muted: var(--tes-surface-technical);
+  --muted-foreground: var(--tes-muted);
+  --sidebar: var(--tes-surface-raised);
+  --sidebar-foreground: var(--tes-on-surface);
+  --sidebar-accent: var(--tes-surface-technical);
+  --sidebar-accent-foreground: var(--tes-on-surface);
+}
+
 .dark {
-  --background: var(--tes-ink);
-  --foreground: var(--tes-paper);
-  --card: var(--tes-panel);
-  --card-foreground: var(--tes-paper);
-  --popover: var(--tes-panel);
-  --popover-foreground: var(--tes-paper);
+  color-scheme: dark;
+}
+
+.light {
+  color-scheme: light;
 }
 
 html {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   scroll-behavior: smooth;
+  touch-action: pan-y pinch-zoom;
   background: var(--tes-ink);
   cursor: default;
 }
@@ -111,6 +173,7 @@ html {
   body {
     @apply bg-background text-foreground;
     min-width: 320px;
+    overflow-x: clip;
     font-family: "DM Sans", Arial, sans-serif;
     font-feature-settings:
       "kern" 1,
@@ -179,6 +242,12 @@ html {
 }
 
 @layer components {
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
   .container {
     width: 100%;
     margin-right: auto;
@@ -203,9 +272,9 @@ html {
       ),
       linear-gradient(
         180deg,
-        var(--tes-deep) 0%,
-        var(--tes-ink) 42rem,
-        var(--tes-ink) 100%
+        var(--tes-canvas) 0%,
+        var(--tes-surface) 42rem,
+        var(--tes-canvas) 100%
       );
   }
 
@@ -273,9 +342,9 @@ html {
     align-items: center;
     min-height: 1.4rem;
     padding: 0.25rem 0.45rem;
-    border: 1px solid oklch(0.94 0.01 88 / 24%);
-    background: oklch(0.125 0.018 247 / 58%);
-    color: var(--tes-ice);
+    border: 1px solid var(--tes-line);
+    background: color-mix(in oklch, var(--tes-overlay) 78%, transparent);
+    color: var(--tes-muted);
     font-size: 0.55rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -313,13 +382,13 @@ html {
 
   .tes-button-secondary {
     border-color: var(--tes-line);
-    background: oklch(0.23 0.024 246 / 55%);
-    color: var(--tes-paper);
+    background: color-mix(in oklch, var(--tes-surface-raised) 78%, transparent);
+    color: var(--tes-on-surface);
   }
 
   .tes-button-secondary:hover {
-    border-color: var(--tes-ice);
-    background: oklch(0.3 0.04 224 / 65%);
+    border-color: var(--tes-cyan);
+    background: var(--tes-surface-technical);
   }
 
   .tes-button-primary:active,
@@ -352,10 +421,10 @@ html {
     border: 1px solid var(--tes-line);
     background: linear-gradient(
       145deg,
-      oklch(0.23 0.028 246 / 88%),
-      oklch(0.18 0.02 246 / 84%)
+      color-mix(in oklch, var(--tes-surface-raised) 94%, transparent),
+      color-mix(in oklch, var(--tes-surface) 96%, transparent)
     );
-    box-shadow: inset 0 1px 0 oklch(0.95 0.01 88 / 4%);
+    box-shadow: inset 0 1px 0 color-mix(in oklch, var(--tes-on-surface) 6%, transparent);
   }
 
   .tes-field-ledger {
@@ -363,8 +432,8 @@ html {
     background:
       linear-gradient(
         145deg,
-        oklch(0.13 0.02 247 / 94%),
-        oklch(0.1 0.018 247 / 82%)
+        color-mix(in oklch, var(--tes-overlay) 94%, transparent),
+        color-mix(in oklch, var(--tes-surface-raised) 86%, transparent)
       ),
       linear-gradient(var(--tes-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--tes-grid) 1px, transparent 1px);
@@ -373,8 +442,8 @@ html {
       1.5rem 1.5rem,
       1.5rem 1.5rem;
     box-shadow:
-      inset 0 1px 0 oklch(0.95 0.01 88 / 6%),
-      0 1.25rem 3rem oklch(0.02 0.01 247 / 22%);
+      inset 0 1px 0 color-mix(in oklch, var(--tes-on-surface) 7%, transparent),
+      0 1.25rem 3rem color-mix(in oklch, var(--tes-deep) 22%, transparent);
     backdrop-filter: blur(0.9rem);
   }
 
@@ -422,7 +491,7 @@ html {
   .tes-field-ledger__facts dd {
     margin-top: 0.5rem;
     overflow: hidden;
-    color: var(--tes-paper);
+    color: var(--tes-on-surface);
     font-size: 0.61rem;
     font-weight: 700;
     letter-spacing: 0.075em;
@@ -440,7 +509,7 @@ html {
     min-height: 2.75rem;
     place-items: center;
     border: 1px solid var(--tes-line);
-    color: var(--tes-ice);
+    color: var(--tes-muted);
     font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -478,17 +547,17 @@ html {
     align-items: center;
     padding: 0.35rem 0.55rem;
     border: 1px solid var(--tes-line);
-    background: oklch(0.125 0.018 247 / 52%);
+    background: color-mix(in oklch, var(--tes-surface-raised) 68%, transparent);
   }
 
   .tes-project-card {
     border: 1px solid var(--tes-line);
     background: linear-gradient(
       145deg,
-      oklch(0.23 0.028 246 / 92%),
-      oklch(0.18 0.02 246 / 92%)
+      color-mix(in oklch, var(--tes-surface-raised) 96%, transparent),
+      color-mix(in oklch, var(--tes-surface) 96%, transparent)
     );
-    box-shadow: inset 0 1px 0 oklch(0.95 0.01 88 / 4%);
+    box-shadow: inset 0 1px 0 color-mix(in oklch, var(--tes-on-surface) 6%, transparent);
   }
 
   .tes-project-chip {
@@ -496,9 +565,9 @@ html {
     align-items: center;
     min-height: 1.8rem;
     padding: 0.35rem 0.6rem;
-    border: 1px solid oklch(0.94 0.01 88 / 28%);
-    background: oklch(0.125 0.018 247 / 82%);
-    color: var(--tes-paper);
+    border: 1px solid var(--tes-line);
+    background: color-mix(in oklch, var(--tes-overlay) 82%, transparent);
+    color: var(--tes-on-surface);
     font-size: 0.58rem;
     font-weight: 700;
     letter-spacing: 0.12em;

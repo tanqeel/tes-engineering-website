@@ -72,7 +72,7 @@ export default function StructuralModelViewer({
   if (state === "poster") {
     return (
       <div className="tes-tech-card overflow-hidden">
-        <div className="relative aspect-[1.45] overflow-hidden bg-[var(--tes-paper)]">
+        <div className="relative aspect-[1.45] overflow-hidden bg-[var(--tes-surface-soft)]">
           {posterSrc ? (
             <img
               className="size-full object-cover mix-blend-multiply"
@@ -92,7 +92,7 @@ export default function StructuralModelViewer({
             </button>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-ice)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-muted)]">
           <span>CLICK TO LOAD · ORBIT / ZOOM / RESET</span>
           <span>
             {model?.componentCount
@@ -171,7 +171,7 @@ export default function StructuralModelViewer({
           </span>
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-ice)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-muted)]">
         <span>
           DRAG TO ORBIT · WHEEL OR PINCH TO ZOOM · TWO-FINGER OR RIGHT-DRAG TO
           PAN
@@ -213,7 +213,7 @@ function LoadingState({
 }) {
   return (
     <div className="tes-tech-card overflow-hidden" aria-live="polite">
-      <div className="relative aspect-[1.45] overflow-hidden bg-[var(--tes-paper)]">
+      <div className="relative aspect-[1.45] overflow-hidden bg-[var(--tes-surface-soft)]">
         {posterSrc ? (
           <img
             className="size-full object-cover mix-blend-multiply"
@@ -229,7 +229,7 @@ function LoadingState({
           </span>
         </div>
       </div>
-      <div className="p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-ice)]">
+      <div className="p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-muted)]">
         PREPARING PUBLIC GLB DERIVATIVE
       </div>
     </div>
@@ -270,7 +270,7 @@ function StaticFallback({
 }) {
   return (
     <div className="tes-tech-card overflow-hidden">
-      <div className="relative aspect-[1.45] overflow-hidden bg-[var(--tes-paper)]">
+      <div className="relative aspect-[1.45] overflow-hidden bg-[var(--tes-surface-soft)]">
         {posterSrc ? (
           <img
             className="size-full object-cover mix-blend-multiply"
@@ -281,7 +281,7 @@ function StaticFallback({
           <div className="tes-grid-surface size-full" />
         )}
       </div>
-      <p className="flex items-center gap-2 border-t border-[var(--tes-line)] p-4 text-sm leading-6 text-[var(--tes-ice)]">
+      <p className="flex items-center gap-2 border-t border-[var(--tes-line)] p-4 text-sm leading-6 text-[var(--tes-muted)]">
         <AlertCircle
           className="size-4 shrink-0 text-[var(--tes-orange)]"
           aria-hidden="true"

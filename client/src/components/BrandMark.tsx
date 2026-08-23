@@ -21,9 +21,9 @@ export default function BrandMark({
   priority = false,
 }: BrandMarkProps) {
   const nameColor =
-    tone === "light" ? "text-[var(--tes-paper)]" : "text-[var(--tes-deep)]";
+    tone === "light" ? "text-[var(--tes-on-surface)]" : "text-[var(--tes-deep)]";
   const descriptorColor =
-    tone === "light" ? "text-[var(--tes-ice)]" : "text-[oklch(0.33_0.035_226)]";
+    tone === "light" ? "text-[var(--tes-muted)]" : "text-[oklch(0.33_0.035_226)]";
   const iconSize = iconOnly ? "w-9" : compact ? "w-11 sm:w-12" : "w-12 sm:w-14";
 
   return (

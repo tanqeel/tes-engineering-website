@@ -69,11 +69,11 @@ export default function ProjectsIndex() {
           <div className="container grid gap-9 py-16 lg:grid-cols-[0.82fr_1.18fr] lg:py-24">
             <div>
               <p className="tes-eyebrow">Project field</p>
-              <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-paper)] sm:text-7xl">
+              <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
                 Engineering work, made clear through selected outputs.
               </h1>
             </div>
-            <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-ice)]">
+            <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
               Explore the complete current approved public library of TES
               projects. Every entry comes from the same controlled project
               system used by services, project dossiers, technical outputs, and
@@ -82,18 +82,18 @@ export default function ProjectsIndex() {
           </div>
         </section>
         {!loading && !error && projects.length > 0 && (
-          <section className="border-b border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)]">
+          <section className="border-b border-[var(--tes-line)] bg-[var(--tes-surface)]">
             <div className="container grid gap-5 py-6 lg:grid-cols-[auto_1fr] lg:items-center">
               <div className="border-l-2 border-[var(--tes-orange)] pl-4">
                 <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
                   APPROVED PUBLIC LIBRARY
                 </p>
-                <p className="mt-1 font-['Space_Grotesk'] text-3xl font-semibold text-[var(--tes-paper)]">
+                <p className="mt-1 font-['Space_Grotesk'] text-3xl font-semibold text-[var(--tes-on-surface)]">
                   {archiveCoverage.projectCount} records
                 </p>
               </div>
               <div>
-                <p className="max-w-3xl text-sm leading-6 text-[var(--tes-ice)]">
+                <p className="max-w-3xl text-sm leading-6 text-[var(--tes-muted)]">
                   The full current public project field includes{" "}
                   {archiveCoverage.projectTypes.length} evidence-backed project
                   types and {archiveCoverage.modelReadyCount} managed
@@ -105,21 +105,21 @@ export default function ProjectsIndex() {
           </section>
         )}
         <section className="container py-12 lg:py-16">
-          <div className="grid gap-4 border border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)] p-4 lg:grid-cols-[1fr_0.55fr_auto] lg:items-center">
-            <label className="flex min-h-11 items-center gap-3 border border-[var(--tes-line)] bg-[var(--tes-deep)] px-3">
+          <div className="grid gap-4 border border-[var(--tes-line)] bg-[var(--tes-surface)] p-4 lg:grid-cols-[1fr_0.55fr_auto] lg:items-center">
+            <label className="flex min-h-11 items-center gap-3 border border-[var(--tes-line)] bg-[var(--tes-surface-raised)] px-3">
               <Search
                 className="size-4 text-[var(--tes-cyan)]"
                 aria-hidden="true"
               />
               <span className="sr-only">Search projects</span>
               <input
-                className="w-full bg-transparent text-sm text-[var(--tes-paper)] outline-none placeholder:text-[var(--tes-ice)]"
+                className="w-full bg-transparent text-sm text-[var(--tes-on-surface)] outline-none placeholder:text-[var(--tes-muted)]"
                 placeholder="Search projects, project types, or services"
                 value={query}
                 onChange={event => setQuery(event.target.value)}
               />
             </label>
-            <label className="flex min-h-11 items-center gap-2 border border-[var(--tes-line)] bg-[var(--tes-deep)] px-3 text-sm text-[var(--tes-paper)]">
+            <label className="flex min-h-11 items-center gap-2 border border-[var(--tes-line)] bg-[var(--tes-surface-raised)] px-3 text-sm text-[var(--tes-on-surface)]">
               <span className="sr-only">Filter by service</span>
               <select
                 className="w-full bg-transparent outline-none"
@@ -144,7 +144,7 @@ export default function ProjectsIndex() {
               className={`border px-4 py-2 text-[0.62rem] font-bold tracking-[0.12em] transition-colors ${
                 modelOnly
                   ? "border-[var(--tes-orange)] bg-[var(--tes-orange)] text-[var(--tes-deep)]"
-                  : "border-[var(--tes-line)] text-[var(--tes-ice)] hover:border-[var(--tes-cyan)] hover:text-[var(--tes-paper)]"
+                  : "border-[var(--tes-line)] text-[var(--tes-muted)] hover:border-[var(--tes-cyan)] hover:text-[var(--tes-on-surface)]"
               }`}
               type="button"
               aria-pressed={modelOnly}
@@ -152,24 +152,24 @@ export default function ProjectsIndex() {
             >
               INTERACTIVE MODELS · {archiveCoverage.modelReadyCount}
             </button>
-            <p className="text-xs text-[var(--tes-ice)]">
+            <p className="text-xs text-[var(--tes-muted)]">
               Shows only projects with a controlled web-ready model derivative.
             </p>
           </div>
         </section>
         <section className="container pb-16 lg:pb-24">
           {loading ? (
-            <div className="flex min-h-80 items-center justify-center gap-3 text-sm text-[var(--tes-ice)]">
+            <div className="flex min-h-80 items-center justify-center gap-3 text-sm text-[var(--tes-muted)]">
               <Loader2 className="size-5 animate-spin" aria-hidden="true" />
               Loading TES projects…
             </div>
           ) : error ? (
-            <div className="tes-tech-card p-8 text-sm text-[var(--tes-ice)]">
+            <div className="tes-tech-card p-8 text-sm text-[var(--tes-muted)]">
               The public project library is temporarily unavailable. Please try
               again shortly.
             </div>
           ) : filtered.length === 0 ? (
-            <div className="tes-tech-card p-8 text-sm text-[var(--tes-ice)]">
+            <div className="tes-tech-card p-8 text-sm text-[var(--tes-muted)]">
               No projects match these filters. Clear a filter or try a different
               search term.
             </div>
@@ -219,7 +219,7 @@ export default function ProjectsIndex() {
                         )}{" "}
                         more projects
                       </button>
-                      <p className="mt-4 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-ice)]">
+                      <p className="mt-4 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-muted)]">
                         SHOWING {visibleRepresentative.length} OF{" "}
                         {representative.length} REPRESENTATIVE PROJECTS
                       </p>
@@ -230,11 +230,11 @@ export default function ProjectsIndex() {
             </div>
           )}
         </section>
-        <section className="border-t border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]">
+        <section className="border-t border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
           <div className="container grid gap-8 py-16 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="tes-eyebrow">A project in mind?</p>
-              <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)] sm:text-5xl">
+              <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
                 Use the project field to find relevant work, then tell us about
                 the next scope.
               </h2>

@@ -23,7 +23,7 @@ export type FeaturedEvidenceProject = {
 export function EvidenceMetadata({ compact = false }: { compact?: boolean }) {
   return (
     <div
-      className={`grid items-center gap-3 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-ice)] ${compact ? "grid-cols-[auto_1fr]" : "grid-cols-[auto_1fr_auto]"}`}
+      className={`grid items-center gap-3 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-muted)] ${compact ? "grid-cols-[auto_1fr]" : "grid-cols-[auto_1fr_auto]"}`}
     >
       <span
         className="size-1.5 rounded-full bg-[var(--tes-orange)]"
@@ -52,7 +52,7 @@ export function EvidenceHero({
         aria-hidden="true"
       />
       <div className="tes-tech-card relative overflow-hidden p-2 sm:p-3">
-        <div className="relative aspect-[1.2] overflow-hidden bg-[var(--tes-paper)]">
+        <div className="relative aspect-[1.2] overflow-hidden bg-[var(--tes-surface-soft)]">
           {image ? (
             <img
               className="size-full object-cover object-center mix-blend-multiply"
@@ -62,7 +62,7 @@ export function EvidenceHero({
               }
             />
           ) : (
-            <div className="tes-grid-surface grid size-full place-items-center bg-[var(--tes-paper)] px-8 text-center text-sm font-semibold text-[var(--tes-deep)]">
+            <div className="tes-grid-surface grid size-full place-items-center bg-[var(--tes-surface-soft)] px-8 text-center text-sm font-semibold text-[var(--tes-deep)]">
               {loading
                 ? "Loading project evidence…"
                 : "No public drawing derivative is connected yet."}
@@ -73,11 +73,11 @@ export function EvidenceHero({
               <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
                 {project ? "REVIEWED PROJECT EVIDENCE" : "CATALOGUE CONNECTING"}
               </p>
-              <p className="mt-1 font-['Space_Grotesk'] text-lg font-semibold tracking-[-0.04em] text-[var(--tes-paper)]">
+              <p className="mt-1 font-['Space_Grotesk'] text-lg font-semibold tracking-[-0.04em] text-[var(--tes-on-surface)]">
                 {project?.title || "Structural drawing derivative"}
               </p>
             </div>
-            <span className="rounded-full border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.55)] p-2 text-[var(--tes-paper)]">
+            <span className="rounded-full border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.55)] p-2 text-[var(--tes-on-surface)]">
               <MoveUpRight className="size-4" aria-hidden="true" />
             </span>
           </div>
@@ -102,7 +102,7 @@ export function EvidenceCard({
   const image = project?.hero?.storageUrl;
   return (
     <article className="tes-tech-card group overflow-hidden">
-      <div className="relative aspect-[1.32] overflow-hidden bg-[var(--tes-paper)]">
+      <div className="relative aspect-[1.32] overflow-hidden bg-[var(--tes-surface-soft)]">
         {image ? (
           <img
             className="size-full object-cover mix-blend-multiply transition-transform duration-500 motion-safe:group-hover:scale-[1.035]"
@@ -112,13 +112,13 @@ export function EvidenceCard({
             }
           />
         ) : (
-          <div className="tes-grid-surface grid size-full place-items-center bg-[var(--tes-paper)] px-6 text-center text-sm font-semibold text-[var(--tes-deep)]">
+          <div className="tes-grid-surface grid size-full place-items-center bg-[var(--tes-surface-soft)] px-6 text-center text-sm font-semibold text-[var(--tes-deep)]">
             {loading
               ? "Loading reviewed evidence…"
               : "No public derivative connected"}
           </div>
         )}
-        <span className="absolute left-4 top-4 inline-flex items-center gap-2 border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.8)] px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-paper)]">
+        <span className="absolute left-4 top-4 inline-flex items-center gap-2 border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.8)] px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-on-surface)]">
           <FileCheck2
             className="size-3 text-[var(--tes-orange)]"
             aria-hidden="true"
@@ -128,10 +128,10 @@ export function EvidenceCard({
       </div>
       <div className="p-5">
         <EvidenceMetadata compact />
-        <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+        <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
           {project?.title || "Project evidence pending"}
         </h3>
-        <p className="mt-2 text-sm leading-6 text-[var(--tes-ice)]">
+        <p className="mt-2 text-sm leading-6 text-[var(--tes-muted)]">
           {project?.projectType ||
             "Selected archive evidence is being prepared for controlled public use."}
         </p>
@@ -159,15 +159,15 @@ export function EvidenceProcessBlock({
   body: string;
 }) {
   return (
-    <article className="bg-[var(--tes-ink)] p-6">
+    <article className="bg-[var(--tes-surface)] p-6">
       <Layers3 className="size-5 text-[var(--tes-cyan)]" aria-hidden="true" />
       <span className="mt-12 block text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
         {number}
       </span>
-      <h3 className="mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-paper)]">
+      <h3 className="mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-on-surface)]">
         {title}
       </h3>
-      <p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">{body}</p>
+      <p className="mt-3 text-sm leading-6 text-[var(--tes-muted)]">{body}</p>
     </article>
   );
 }
