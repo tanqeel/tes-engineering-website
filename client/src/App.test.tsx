@@ -9,8 +9,10 @@ const appSource = readFileSync(
 
 describe("global interface behavior", () => {
   it("renders the scroll-progress indicator at the application shell", () => {
-    expect(appSource).toContain("import ScrollProgressIndicator");
-    expect(appSource).toContain("<ScrollProgressIndicator />");
+    expect(appSource).toContain(
+      'import ScrollProgress from "./components/ScrollProgress";'
+    );
+    expect(appSource).toContain("<ScrollProgress />");
   });
 
   it("resets full-page route changes to the document start without overriding explicit hash navigation", () => {
