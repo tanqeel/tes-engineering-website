@@ -5,6 +5,7 @@ import { Route, Switch, useLocation } from "wouter";
 import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AnalyticsEvents from "./components/AnalyticsEvents";
+import ScrollProgressIndicator from "./components/ScrollProgressIndicator";
 import SeoHead from "./components/SeoHead";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -62,6 +63,7 @@ function ScrollToTop() {
 function App() {
   return (
     <ErrorBoundary>
+      <ScrollProgressIndicator />
       <AnalyticsEvents />
       <ThemeProvider
         defaultTheme="dark"
