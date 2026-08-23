@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AnalyticsEvents from "./components/AnalyticsEvents";
 import SeoHead from "./components/SeoHead";
+import ScrollProgress from "./components/ScrollProgress";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import ContactPage from "./pages/ContactPage";
@@ -70,6 +71,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <SeoHead />
+          <ScrollProgress />
           <ScrollToTop />
           <Router />
         </TooltipProvider>

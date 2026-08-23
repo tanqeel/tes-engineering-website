@@ -15,3 +15,13 @@ describe("route scroll restoration", () => {
     expect(appSource).toContain("<ScrollToTop />");
   });
 });
+
+describe("global scroll progress", () => {
+  it("mounts the shared indicator alongside routing so every route receives it", () => {
+    expect(appSource).toContain('import ScrollProgress from "./components/ScrollProgress";');
+    expect(appSource).toContain("<ScrollProgress />");
+    expect(appSource.indexOf("<ScrollProgress />")).toBeLessThan(
+      appSource.indexOf("<Router />")
+    );
+  });
+});
