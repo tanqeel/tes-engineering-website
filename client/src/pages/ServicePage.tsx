@@ -194,7 +194,7 @@ export default function ServicePage() {
         <section className="border-b border-[var(--tes-line)]">
           <div className="container py-9 lg:py-14">
             <Link
-              className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-ice)] transition-colors hover:text-[var(--tes-orange)]"
+              className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-muted)] transition-colors hover:text-[var(--tes-orange)]"
               href="/services"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" /> TES SERVICES
@@ -202,10 +202,10 @@ export default function ServicePage() {
             <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
               <div>
                 <p className="tes-eyebrow">{detail.overline}</p>
-                <h1 className="tes-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.88] text-[var(--tes-paper)] sm:text-7xl">
+                <h1 className="tes-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.88] text-[var(--tes-on-surface)] sm:text-7xl">
                   {detail.name}
                 </h1>
-                <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-ice)]">
+                <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-muted)]">
                   {detail.summary}
                 </p>
               </div>
@@ -213,7 +213,7 @@ export default function ServicePage() {
                 <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
                   SERVICE DELIVERY
                 </p>
-                <p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">
+                <p className="mt-3 text-sm leading-6 text-[var(--tes-muted)]">
                   Each scope is shaped around the agreed deliverables, real
                   project inputs, and clear boundaries for public or private
                   material.
@@ -229,24 +229,24 @@ export default function ServicePage() {
               aria-hidden="true"
             />
             <p className="tes-eyebrow mt-9">Main deliverables</p>
-            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-paper)]">
+            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-on-surface)]">
               What this service can include.
             </h2>
           </div>
           <ul className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-2">
             {detail.deliverables.map((item, index) => (
-              <li className="flex gap-4 bg-[var(--tes-ink)] p-6" key={item}>
+              <li className="flex gap-4 bg-[var(--tes-surface)] p-6" key={item}>
                 <span className="text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.045em] text-[var(--tes-paper)]">
+                <span className="font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.045em] text-[var(--tes-on-surface)]">
                   {item}
                 </span>
               </li>
             ))}
           </ul>
         </section>
-        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]">
           <div className="container grid gap-8 py-14 lg:grid-cols-[0.76fr_1.24fr] lg:py-20">
             <div>
               <p className="tes-eyebrow !text-[var(--tes-deep)]">
@@ -260,8 +260,8 @@ export default function ServicePage() {
                 keeps the core work visible and structured from input to issue.
               </p>
             </div>
-            <div className="grid gap-px bg-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2">
-              <div className="bg-[var(--tes-paper)] p-6">
+            <div className="grid gap-px bg-[var(--tes-surface-technical)] sm:grid-cols-2">
+              <div className="bg-[var(--tes-surface-soft)] p-6">
                 <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)]">
                   PROCESS
                 </p>
@@ -276,7 +276,7 @@ export default function ServicePage() {
                   ))}
                 </ol>
               </div>
-              <div className="bg-[var(--tes-paper)] p-6">
+              <div className="bg-[var(--tes-surface-soft)] p-6">
                 <MonitorCog
                   className="size-6 text-[var(--tes-cyan)]"
                   aria-hidden="true"
@@ -314,12 +314,12 @@ export default function ServicePage() {
             }
           />
           {loading ? (
-            <div className="mt-10 flex min-h-48 items-center gap-3 text-sm text-[var(--tes-ice)]">
+            <div className="mt-10 flex min-h-48 items-center gap-3 text-sm text-[var(--tes-muted)]">
               <Loader2 className="size-5 animate-spin" aria-hidden="true" />
               Loading relevant projects…
             </div>
           ) : failed ? (
-            <p className="mt-10 text-sm text-[var(--tes-ice)]">
+            <p className="mt-10 text-sm text-[var(--tes-muted)]">
               Project mapping is temporarily unavailable.
             </p>
           ) : (
@@ -335,11 +335,11 @@ export default function ServicePage() {
           )}
         </section>
         {review && (
-          <section className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)]">
+          <section className="border-y border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
             <div className="container grid gap-8 py-14 lg:grid-cols-[0.72fr_1.28fr] lg:py-20">
               <div>
                 <p className="tes-eyebrow">Client perspective</p>
-                <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">
+                <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)]">
                   Service experience, independently stated.
                 </h2>
                 <Link
@@ -353,14 +353,14 @@ export default function ServicePage() {
               <ReviewQuote
                 review={review}
                 className="border-l-2 border-[var(--tes-orange)] pl-6"
-                quoteClassName="font-['Space_Grotesk'] text-2xl font-medium leading-[1.26] tracking-[-0.04em] text-[var(--tes-paper)] sm:text-3xl"
-                attributionClassName="mt-7 font-['DM_Sans'] text-sm font-semibold tracking-normal text-[var(--tes-ice)]"
+                quoteClassName="font-['Space_Grotesk'] text-2xl font-medium leading-[1.26] tracking-[-0.04em] text-[var(--tes-on-surface)] sm:text-3xl"
+                attributionClassName="mt-7 font-['DM_Sans'] text-sm font-semibold tracking-normal text-[var(--tes-muted)]"
                 metadataClassName="ml-2 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
               />
             </div>
           </section>
         )}
-        <section className="border-t border-[var(--tes-line)] bg-[var(--tes-paper)] text-[var(--tes-deep)]">
+        <section className="border-t border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]">
           <div className="container grid gap-8 py-14 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="tes-eyebrow !text-[var(--tes-deep)]">Next step</p>
@@ -390,7 +390,7 @@ function Unavailable() {
       <SiteHeader />
       <main className="container grid min-h-[70vh] place-items-center">
         <div className="tes-tech-card max-w-xl p-8">
-          <h1 className="tes-display text-4xl font-semibold text-[var(--tes-paper)]">
+          <h1 className="tes-display text-4xl font-semibold text-[var(--tes-on-surface)]">
             This service is not published.
           </h1>
           <Link className="tes-button-primary mt-6" href="/">

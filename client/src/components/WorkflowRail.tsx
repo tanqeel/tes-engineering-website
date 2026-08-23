@@ -59,8 +59,8 @@ export default function WorkflowRail() {
   const activeStage = stages[activeIndex];
   const activeVisual = getCapabilityVisual(activeStage.visualSlug);
   return (
-    <div className="grid overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-panel)] lg:grid-cols-[minmax(16rem,0.52fr)_minmax(0,1fr)]">
-      <div className="relative isolate overflow-hidden border-b border-[var(--tes-line)] bg-[oklch(0.18_0.022_246)] p-6 sm:p-8 lg:border-b-0 lg:border-r">
+    <div className="grid overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-surface-raised)] lg:grid-cols-[minmax(16rem,0.52fr)_minmax(0,1fr)]">
+      <div className="relative isolate overflow-hidden border-b border-[var(--tes-line)] bg-[var(--tes-surface)] p-6 sm:p-8 lg:border-b-0 lg:border-r">
         {activeVisual && (
           <>
             <img
@@ -79,10 +79,10 @@ export default function WorkflowRail() {
         <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
           ACTIVE STAGE / {activeStage.number}
         </p>
-        <h3 className="tes-display mt-7 text-4xl font-semibold text-[var(--tes-paper)]">
+        <h3 className="tes-display mt-7 text-4xl font-semibold text-[var(--tes-on-surface)]">
           {activeStage.title}
         </h3>
-        <p className="mt-4 max-w-sm text-sm leading-6 text-[var(--tes-ice)]">
+        <p className="mt-4 max-w-sm text-sm leading-6 text-[var(--tes-muted)]">
           {activeStage.description}
         </p>
         <div className="mt-9 flex items-center gap-3 text-[0.66rem] font-bold tracking-[0.1em] text-[var(--tes-cyan)]">
@@ -93,7 +93,7 @@ export default function WorkflowRail() {
       <div className="grid sm:grid-cols-2 xl:grid-cols-4">
         {stages.map((stage, index) => (
           <button
-            className={`group min-h-40 border-b border-r border-[var(--tes-line)] p-5 text-left transition-colors focus-visible:outline-none sm:nth-[n+7]:border-b-0 xl:nth-[n+5]:border-b-0 ${activeIndex === index ? "bg-[oklch(0.26_0.045_228)]" : "bg-[var(--tes-panel)] hover:bg-[oklch(0.245_0.032_235)]"}`}
+            className={`group min-h-40 border-b border-r border-[var(--tes-line)] p-5 text-left transition-colors focus-visible:outline-none sm:nth-[n+7]:border-b-0 xl:nth-[n+5]:border-b-0 ${activeIndex === index ? "bg-[oklch(0.26_0.045_228)]" : "bg-[var(--tes-surface-raised)] hover:bg-[oklch(0.245_0.032_235)]"}`}
             type="button"
             onClick={() => setActiveIndex(index)}
             onMouseEnter={() => setActiveIndex(index)}
@@ -106,12 +106,12 @@ export default function WorkflowRail() {
             <span className="text-[0.61rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">
               {stage.number}
             </span>
-            <span className="mt-7 block font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-paper)]">
+            <span className="mt-7 block font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-on-surface)]">
               {stage.title}
             </span>
             <span className="sr-only">{stage.description}</span>
             <ArrowUpRight
-              className={`mt-5 size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 ${activeIndex === index ? "text-[var(--tes-cyan)]" : "text-[var(--tes-ice)]"}`}
+              className={`mt-5 size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 ${activeIndex === index ? "text-[var(--tes-cyan)]" : "text-[var(--tes-muted)]"}`}
               aria-hidden="true"
             />
           </button>

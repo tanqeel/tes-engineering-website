@@ -64,10 +64,7 @@ function App() {
   return (
     <ErrorBoundary>
       <AnalyticsEvents />
-      <ThemeProvider
-        defaultTheme="dark"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="dark" switchable>
         <TooltipProvider>
           <Toaster />
           <SeoHead />

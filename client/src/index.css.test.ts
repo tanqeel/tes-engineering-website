@@ -44,3 +44,18 @@ describe("TES cursor behavior", () => {
     expect(stylesheet).not.toContain("cursor: none");
   });
 });
+
+
+describe("TES mobile touch hardening", () => {
+  it("clips accidental horizontal overflow without blocking vertical touch panning", () => {
+    expect(stylesheet).toContain("overflow-x: clip");
+    expect(stylesheet).toContain("overscroll-behavior-x: none");
+    expect(stylesheet).toContain("touch-action: pan-y pinch-zoom");
+    expect(stylesheet).toContain("@media (prefers-reduced-motion: reduce)");
+  });
+
+  it("keeps common responsive media within the available inline width", () => {
+    expect(stylesheet).toContain("img,\n  video,\n  iframe");
+    expect(stylesheet).toContain("max-width: 100%");
+  });
+});

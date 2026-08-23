@@ -94,10 +94,10 @@ export default function VideoModule({
           <p className="text-[0.61rem] font-bold tracking-[0.13em] text-[var(--tes-orange)]">
             {isComplete ? "COMPLETE TES DEMONSTRATION" : "WORKFLOW VISUAL"}
           </p>
-          <p className="mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-paper)]">
+          <p className="mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-on-surface)]">
             {title}
           </p>
-          <p className="mt-2 max-w-xl text-sm leading-5 text-[var(--tes-ice)]">
+          <p className="mt-2 max-w-xl text-sm leading-5 text-[var(--tes-muted)]">
             {caption}
           </p>
           {durationLabel && (
@@ -119,7 +119,7 @@ export default function VideoModule({
         </div>
         {!isComplete && (
           <button
-            className="grid size-11 place-items-center rounded-full border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.72)] text-[var(--tes-paper)] transition-colors hover:border-[var(--tes-ice)]"
+            className="grid size-11 place-items-center rounded-full border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.72)] text-[var(--tes-on-surface)] transition-colors hover:border-[var(--tes-ice)]"
             type="button"
             onClick={togglePlayback}
             aria-label={

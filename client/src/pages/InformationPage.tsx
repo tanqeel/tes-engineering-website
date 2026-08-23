@@ -65,10 +65,10 @@ export default function InformationPage() {
         <section className="border-b border-[var(--tes-line)]">
           <div className="container py-14 lg:py-20">
             <p className="tes-eyebrow">{page.eyebrow}</p>
-            <h1 className="tes-display mt-5 max-w-5xl text-5xl font-semibold leading-[0.88] text-[var(--tes-paper)] sm:text-7xl">
+            <h1 className="tes-display mt-5 max-w-5xl text-5xl font-semibold leading-[0.88] text-[var(--tes-on-surface)] sm:text-7xl">
               {page.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-ice)]">
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-muted)]">
               {page.intro}
             </p>
           </div>
@@ -76,14 +76,14 @@ export default function InformationPage() {
         <section className="container py-14 lg:py-20">
           <div className="grid gap-px bg-[var(--tes-line)] md:grid-cols-2">
             {page.sections.map(([heading, body], index) => (
-              <article className="bg-[var(--tes-ink)] p-7 sm:p-9" key={heading}>
+              <article className="bg-[var(--tes-surface)] p-7 sm:p-9" key={heading}>
                 <span className="text-[0.63rem] font-bold tracking-[0.13em] text-[var(--tes-orange)]">
                   0{index + 1}
                 </span>
-                <h2 className="mt-8 font-['Space_Grotesk'] text-3xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+                <h2 className="mt-8 font-['Space_Grotesk'] text-3xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
                   {heading}
                 </h2>
-                <p className="mt-4 text-sm leading-7 text-[var(--tes-ice)]">
+                <p className="mt-4 text-sm leading-7 text-[var(--tes-muted)]">
                   {body}
                 </p>
               </article>

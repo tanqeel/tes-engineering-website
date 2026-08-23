@@ -143,7 +143,7 @@ export default function QuoteForm() {
         </Field>
       </div>
 
-      <label className="flex items-start gap-3 text-xs leading-5 text-[var(--tes-ice)]">
+      <label className="flex items-start gap-3 text-xs leading-5 text-[var(--tes-muted)]">
         <input
           className="mt-1 size-4 accent-[var(--tes-orange)]"
           type="checkbox"
@@ -161,7 +161,7 @@ export default function QuoteForm() {
       )}
 
       {success && handoff && (
-        <div className="border border-[var(--tes-cyan)] bg-[oklch(0.3_0.05_205_/_0.25)] p-4 text-sm text-[var(--tes-paper)]">
+        <div className="border border-[var(--tes-cyan)] bg-[oklch(0.3_0.05_205_/_0.25)] p-4 text-sm text-[var(--tes-on-surface)]">
           <p className="flex items-start gap-2">
             <CheckCircle2
               className="mt-0.5 size-4 shrink-0 text-[var(--tes-cyan)]"
@@ -177,28 +177,28 @@ export default function QuoteForm() {
           <div className="mt-4 grid gap-px border border-[var(--tes-line)] bg-[var(--tes-line)] sm:grid-cols-2">
             {enquiryHandoffSummary(handoff).map(item => (
               <div
-                className="bg-[var(--tes-deep)] px-3 py-2.5"
+                className="bg-[var(--tes-surface-raised)] px-3 py-2.5"
                 key={item.label}
               >
-                <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-ice)]">
+                <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-muted)]">
                   {item.label}
                 </p>
-                <p className="mt-1 break-words text-xs leading-5 text-[var(--tes-paper)]">
+                <p className="mt-1 break-words text-xs leading-5 text-[var(--tes-on-surface)]">
                   {item.value}
                 </p>
               </div>
             ))}
-            <div className="bg-[var(--tes-deep)] px-3 py-2.5 sm:col-span-2">
-              <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-ice)]">
+            <div className="bg-[var(--tes-surface-raised)] px-3 py-2.5 sm:col-span-2">
+              <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-muted)]">
                 Project message
               </p>
-              <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-[var(--tes-paper)]">
+              <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-[var(--tes-on-surface)]">
                 {handoff.projectScope}
               </p>
             </div>
           </div>
           <div className="mt-4 pl-6">
-            <p className="mb-2 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-ice)]">
+            <p className="mb-2 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-muted)]">
               Choose how you would like to send your enquiry
             </p>
             <div className="flex flex-wrap gap-2">
@@ -223,7 +223,7 @@ export default function QuoteForm() {
         </div>
       )}
       {submitQuote.error && (
-        <p className="flex items-center gap-2 border border-[var(--tes-orange)] bg-[oklch(0.32_0.06_45_/_0.2)] p-3 text-sm text-[var(--tes-paper)]">
+        <p className="flex items-center gap-2 border border-[var(--tes-orange)] bg-[oklch(0.32_0.06_45_/_0.2)] p-3 text-sm text-[var(--tes-on-surface)]">
           <AlertCircle
             className="size-4 text-[var(--tes-orange)]"
             aria-hidden="true"
@@ -261,10 +261,10 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-2 block text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-ice)]">
+      <span className="mb-2 block text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-muted)]">
         {label}
       </span>
-      <span className="block [&_input]:w-full [&_input]:border [&_input]:border-[var(--tes-line)] [&_input]:bg-[oklch(0.125_0.018_247_/_0.25)] [&_input]:px-3 [&_input]:py-3 [&_input]:text-sm [&_input]:text-[var(--tes-paper)] [&_input]:outline-none [&_input:focus]:border-[var(--tes-cyan)] [&_select]:w-full [&_select]:border [&_select]:border-[var(--tes-line)] [&_select]:bg-[var(--tes-deep)] [&_select]:px-3 [&_select]:py-3 [&_select]:text-sm [&_select]:text-[var(--tes-paper)] [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:border [&_textarea]:border-[var(--tes-line)] [&_textarea]:bg-[oklch(0.125_0.018_247_/_0.25)] [&_textarea]:px-3 [&_textarea]:py-3 [&_textarea]:text-sm [&_textarea]:leading-6 [&_textarea]:text-[var(--tes-paper)] [&_textarea]:outline-none [&_textarea:focus]:border-[var(--tes-cyan)]">
+      <span className="block [&_input]:w-full [&_input]:border [&_input]:border-[var(--tes-line)] [&_input]:bg-[var(--tes-surface)] [&_input]:px-3 [&_input]:py-3 [&_input]:text-sm [&_input]:text-[var(--tes-on-surface)] [&_input]:outline-none [&_input:focus]:border-[var(--tes-cyan)] [&_select]:w-full [&_select]:border [&_select]:border-[var(--tes-line)] [&_select]:bg-[var(--tes-surface)] [&_select]:px-3 [&_select]:py-3 [&_select]:text-sm [&_select]:text-[var(--tes-on-surface)] [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:border [&_textarea]:border-[var(--tes-line)] [&_textarea]:bg-[var(--tes-surface)] [&_textarea]:px-3 [&_textarea]:py-3 [&_textarea]:text-sm [&_textarea]:leading-6 [&_textarea]:text-[var(--tes-on-surface)] [&_textarea]:outline-none [&_textarea:focus]:border-[var(--tes-cyan)]">
         {children}
       </span>
       {error && (

@@ -7,7 +7,12 @@ const appSource = readFileSync(
   "utf8"
 );
 
-describe("route scroll restoration", () => {
+describe("global interface behavior", () => {
+  it("renders the scroll-progress indicator at the application shell", () => {
+    expect(appSource).toContain("import ScrollProgressIndicator");
+    expect(appSource).toContain("<ScrollProgressIndicator />");
+  });
+
   it("resets full-page route changes to the document start without overriding explicit hash navigation", () => {
     expect(appSource).toContain("function ScrollToTop()");
     expect(appSource).toContain('if (location.includes("#"))');

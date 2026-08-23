@@ -73,7 +73,7 @@ export default function ProjectCard({
             </span>
             {modelAvailable && (
               <span
-                className="grid size-9 place-items-center rounded-full border border-white/30 bg-[oklch(0.125_0.018_247_/_0.76)] text-[var(--tes-paper)]"
+                className="grid size-9 place-items-center rounded-full border border-white/30 bg-[oklch(0.125_0.018_247_/_0.76)] text-[var(--tes-on-surface)]"
                 title="Interactive model available"
               >
                 <Boxes className="size-4" aria-hidden="true" />
@@ -85,10 +85,10 @@ export default function ProjectCard({
           <div className="flex flex-wrap items-center gap-3 text-[0.62rem] font-bold tracking-[0.13em] text-[var(--tes-cyan)]">
             <span>{project.projectType.toUpperCase()}</span>
           </div>
-          <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+          <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
             {project.title}
           </h3>
-          <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--tes-ice)]">
+          <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--tes-muted)]">
             {project.services.slice(0, 3).join(" · ")}
           </p>
           <span className="mt-7 inline-flex items-center gap-2 text-[0.66rem] font-bold tracking-[0.11em] text-[var(--tes-orange)] transition-colors group-hover:text-[var(--tes-orange-soft)]">

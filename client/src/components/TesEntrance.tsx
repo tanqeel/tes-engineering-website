@@ -50,7 +50,7 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
 
   return (
     <div
-      className="tes-entrance fixed inset-0 z-[100] grid place-items-center bg-[var(--tes-deep)] px-6 text-[var(--tes-paper)]"
+      className="tes-entrance fixed inset-0 z-[100] grid place-items-center bg-[var(--tes-canvas)] px-6 text-[var(--tes-on-surface)]"
       data-leaving={isLeaving}
       data-stage={stage}
       role="status"
@@ -72,7 +72,7 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
             decoding="sync"
           />
           <div className="tes-entrance-wordmark text-left leading-none">
-            <p className="font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.07em] text-[var(--tes-paper)] sm:text-4xl">
+            <p className="font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.07em] text-[var(--tes-on-surface)] sm:text-4xl">
               TES
             </p>
             <p className="mt-2 whitespace-nowrap text-[0.51rem] font-bold tracking-[0.2em] text-[var(--tes-ice)] sm:text-[0.58rem]">
@@ -81,7 +81,7 @@ export default function TesEntrance({ forceOpen }: TesEntranceProps) {
           </div>
         </div>
         <p
-          className="tes-entrance-tagline absolute font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-paper)]"
+          className="tes-entrance-tagline absolute font-['Space_Grotesk'] text-[clamp(2.15rem,7vw,4.7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-[var(--tes-on-surface)]"
           aria-hidden={stage !== "tagline"}
         >
           Engineering built

@@ -1,4 +1,8 @@
 import { useEffect } from "react";
+import {
+  resolveTesAnalyticsConfig,
+  resolveTesAnalyticsEvent,
+} from "@/lib/analytics";
 
 declare global {
   interface Window {
@@ -6,23 +10,26 @@ declare global {
   }
 }
 
-export function resolveTesAnalyticsEvent(href: string) {
-  if (href.startsWith("mailto:")) return "contact_email_click";
-  if (href.startsWith("tel:")) return "contact_phone_click";
-  if (href.includes("wa.me") || href.includes("whatsapp")) {
-    return "contact_whatsapp_click";
-  }
-  if (href === "/contact" || href.startsWith("/contact?")) {
-    return "quote_cta_click";
-  }
-  if (href === "/projects" || href.startsWith("/projects/")) {
-    return "project_explore_click";
-  }
-  if (href.startsWith("/services/")) return "service_explore_click";
-  return null;
-}
-
 export default function AnalyticsEvents() {
+  useEffect(() => {
+    const analytics = resolveTesAnalyticsConfig(import.meta.env);
+    if (!analytics) return;
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[data-tes-analytics="umami"]'
+    );
+    if (existingScript) return;
+
+    const script = document.createElement("script");
+    script.defer = true;
+    script.src = analytics.scriptSrc;
+    script.dataset.websiteId = analytics.websiteId;
+    script.dataset.tesAnalytics = "umami";
+    document.head.appendChild(script);
+
+    return () => script.remove();
+  }, []);
+
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
       const anchor = (event.target as Element | null)?.closest("a[href]");

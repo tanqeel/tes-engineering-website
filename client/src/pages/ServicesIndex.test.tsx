@@ -2,14 +2,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import React from "react";
 import { describe, expect, it } from "vitest";
 import { Router } from "wouter";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import ServicesIndex from "./ServicesIndex";
 
 describe("ServicesIndex", () => {
   it("provides a dedicated overview with routes to every published service page", () => {
     const markup = renderToStaticMarkup(
-      <Router ssrPath="/services">
-        <ServicesIndex />
-      </Router>
+      <ThemeProvider defaultTheme="dark" switchable>
+        <Router ssrPath="/services">
+          <ServicesIndex />
+        </Router>
+      </ThemeProvider>
     );
 
     expect(markup).toContain("TES services");

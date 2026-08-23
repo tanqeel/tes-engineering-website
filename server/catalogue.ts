@@ -6,13 +6,14 @@ import {
   projects,
   services,
 } from "../drizzle/schema";
+import { publicServiceCatalog } from "@shared/publicServiceCatalog";
 import { getDb } from "./db";
 
 const published = "published" as const;
 
 export async function listPublishedServices() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return [...publicServiceCatalog];
 
   return db
     .select({

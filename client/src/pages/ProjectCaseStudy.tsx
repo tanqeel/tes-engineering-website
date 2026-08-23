@@ -104,7 +104,7 @@ export default function ProjectCaseStudy() {
         <section className="border-b border-[var(--tes-line)]">
           <div className="container py-8 lg:py-12">
             <Link
-              className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-ice)] transition-colors hover:text-[var(--tes-orange)]"
+              className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-muted)] transition-colors hover:text-[var(--tes-orange)]"
               href="/projects"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" /> PROJECT
@@ -117,10 +117,10 @@ export default function ProjectCaseStudy() {
                     ? "Featured project"
                     : "Selected project"}
                 </p>
-                <h1 className="tes-display mt-5 max-w-3xl text-5xl font-semibold leading-[0.88] text-[var(--tes-paper)] sm:text-7xl">
+                <h1 className="tes-display mt-5 max-w-3xl text-5xl font-semibold leading-[0.88] text-[var(--tes-on-surface)] sm:text-7xl">
                   {project.title}
                 </h1>
-                <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-ice)]">
+                <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-muted)]">
                   {publicProjectSummary(project)}
                 </p>
                 <dl className="mt-9 grid max-w-xl grid-cols-2 gap-px bg-[var(--tes-line)] sm:grid-cols-3">
@@ -145,7 +145,7 @@ export default function ProjectCaseStudy() {
                 <p className="text-[0.64rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
                   PUBLIC PROJECT BOUNDARY
                 </p>
-                <p className="mt-3 text-sm leading-6 text-[var(--tes-ice)]">
+                <p className="mt-3 text-sm leading-6 text-[var(--tes-muted)]">
                   This dossier uses public-safe project derivatives. Original
                   DWG, DXF, IFC, PDFs, archived source files, private client
                   names, and address-led metadata are not made available here.
@@ -179,10 +179,10 @@ export default function ProjectCaseStudy() {
         <section className="container grid gap-8 py-14 lg:grid-cols-[0.72fr_1.28fr] lg:py-20">
           <div>
             <p className="tes-eyebrow">Project context</p>
-            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-paper)]">
+            <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)]">
               Evidence-aware project storytelling.
             </h2>
-            <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-ice)]">
+            <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
               Story stages are displayed only when they are supported by the
               project’s approved public record. This project currently publishes
               its type, selected outputs, model availability, and service links.
@@ -194,7 +194,7 @@ export default function ProjectCaseStudy() {
           </div>
           <ProjectStoryBlocks evidence={project.story || {}} />
         </section>
-        <section className="border-y border-[var(--tes-line)] bg-[oklch(0.205_0.024_246)] py-14 lg:py-20">
+        <section className="border-y border-[var(--tes-line)] bg-[var(--tes-surface-raised)] py-14 lg:py-20">
           <div className="container grid gap-7 lg:grid-cols-[0.78fr_1.22fr]">
             <div className="tes-tech-card p-7">
               <Boxes
@@ -202,12 +202,12 @@ export default function ProjectCaseStudy() {
                 aria-hidden="true"
               />
               <p className="tes-eyebrow mt-9">Interactive model</p>
-              <h2 className="tes-display mt-4 text-3xl font-semibold leading-[0.94] text-[var(--tes-paper)]">
+              <h2 className="tes-display mt-4 text-3xl font-semibold leading-[0.94] text-[var(--tes-on-surface)]">
                 {model
                   ? "Inspect the public GLB derivative."
                   : "A public model is not available yet."}
               </h2>
-              <p className="mt-5 text-sm leading-6 text-[var(--tes-ice)]">
+              <p className="mt-5 text-sm leading-6 text-[var(--tes-muted)]">
                 {model
                   ? posterSrc
                     ? "Load the optimized derivative when you choose to inspect it. The model experience keeps static output alternatives available."
@@ -243,10 +243,10 @@ export default function ProjectCaseStudy() {
                 <p className="mt-16 text-[0.64rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
                   DELIVERABLE CONTEXT
                 </p>
-                <h3 className="mt-2 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-paper)]">
+                <h3 className="mt-2 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
                   Technical output with clear boundaries.
                 </h3>
-                <p className="mt-4 text-sm leading-6 text-[var(--tes-ice)]">
+                <p className="mt-4 text-sm leading-6 text-[var(--tes-muted)]">
                   The displayed material communicates technical capability. It
                   does not distribute source files, assert unverified metrics,
                   or identify private clients.
@@ -262,10 +262,10 @@ export default function ProjectCaseStudy() {
           <div className="container grid gap-10 py-14 lg:grid-cols-[0.64fr_1.36fr] lg:py-20">
             <div>
               <p className="tes-eyebrow">Secure project enquiry</p>
-              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-paper)]">
+              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-on-surface)]">
                 Bring the next scope into focus.
               </h2>
-              <p className="mt-5 text-sm leading-6 text-[var(--tes-ice)]">
+              <p className="mt-5 text-sm leading-6 text-[var(--tes-muted)]">
                 Share the relevant service, project context, and delivery needs
                 in a direct message to TES.
               </p>
@@ -297,7 +297,7 @@ function StaticOutput({
 }) {
   return (
     <div className="tes-tech-card overflow-hidden">
-      <div className="aspect-[1.45] bg-[var(--tes-paper)] p-2">
+      <div className="aspect-[1.45] bg-[var(--tes-surface-soft)] p-2">
         {src ? (
           <img
             className="size-full object-contain mix-blend-multiply"
@@ -308,7 +308,7 @@ function StaticOutput({
           <div className="tes-grid-surface size-full" />
         )}
       </div>
-      <p className="p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-ice)]">
+      <p className="p-4 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--tes-muted)]">
         STATIC PROJECT OUTPUT
       </p>
     </div>
@@ -323,7 +323,7 @@ function ModelFallback() {
           className="mx-auto size-7 text-[var(--tes-orange)]"
           aria-hidden="true"
         />
-        <p className="mt-4 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-ice)]">
+        <p className="mt-4 text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-muted)]">
           INTERACTIVE MODEL AVAILABLE
         </p>
       </div>
@@ -332,7 +332,7 @@ function ModelFallback() {
 }
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-[var(--tes-paper)] p-3">
+    <div className="bg-[var(--tes-surface-soft)] p-3">
       <dt className="text-[0.56rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
         {label}
       </dt>
@@ -344,7 +344,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 }
 function StoryCard({ label, value }: { label: string; value: string }) {
   return (
-    <article className="bg-[var(--tes-paper)] p-5">
+    <article className="bg-[var(--tes-surface-soft)] p-5">
       <p className="text-[0.6rem] font-bold tracking-[0.13em] text-[var(--tes-cyan)]">
         {label}
       </p>
@@ -356,7 +356,7 @@ function StoryCard({ label, value }: { label: string; value: string }) {
 }
 function ServiceLinks({ serviceSlugs }: { serviceSlugs: string[] }) {
   return (
-    <article className="bg-[var(--tes-paper)] p-5">
+    <article className="bg-[var(--tes-surface-soft)] p-5">
       <p className="text-[0.6rem] font-bold tracking-[0.13em] text-[var(--tes-cyan)]">
         SERVICE CONTEXT
       </p>
@@ -379,7 +379,7 @@ function ProjectLoading() {
     <div className="tes-site">
       <SiteHeader />
       <main className="container grid min-h-[70vh] place-items-center">
-        <div className="flex items-center gap-3 text-sm text-[var(--tes-ice)]">
+        <div className="flex items-center gap-3 text-sm text-[var(--tes-muted)]">
           <Loader2 className="size-5 animate-spin" aria-hidden="true" />
           Loading project dossier…
         </div>
@@ -395,7 +395,7 @@ function ProjectUnavailable() {
       <main className="container grid min-h-[70vh] place-items-center py-20">
         <div className="tes-tech-card max-w-xl p-8">
           <p className="tes-eyebrow">Project unavailable</p>
-          <h1 className="tes-display mt-4 text-4xl font-semibold text-[var(--tes-paper)]">
+          <h1 className="tes-display mt-4 text-4xl font-semibold text-[var(--tes-on-surface)]">
             This public project record is not available.
           </h1>
           <Link className="tes-button-primary mt-7" href="/projects">
