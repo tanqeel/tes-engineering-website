@@ -193,3 +193,14 @@
 - [x] Reset scroll to the top whenever a primary navigation item opens a different full page, verified by navigating from a deep homepage position to Services.
 - [x] Replace the free-email-delivery disclosure with the approved privacy and enquiry-handling copy.
 - [x] Restore the standard black arrow cursor while retaining pointer feedback for interactive controls.
+- [x] Conduct a fresh read-only responsive and interaction audit across desktop, laptop, tablet, and mobile; prioritize mobile and make no implementation changes. Results, confirmed issues, and unverified features are documented in the full re-audit report. No website implementation changes were made.
+- [ ] Diagnose and fix the confirmed mobile GLB/3D model loading failure while preserving the static fallback.
+- [ ] Verify the corrected viewer reaches a functional WebGL state in the constrained mobile test browser.
+- [ ] Refine the viewer initialization strategy after the temporary probe-context release alone did not overcome the constrained browser’s WebGL driver limit.
+- [x] Record the precise live browser error and warning output associated with the mobile GLB load attempt: the automated mobile browser cannot create a WebGL context because its driver options are exhausted and WebGL2 is restricted; the public GLB itself responds as a valid 2.3 MB `model/gltf-binary` asset.
+- [ ] Re-test 3D loading and controls across desktop, tablet, and mobile, including mobile orbit, drag, pinch/zoom, pan, reset, loading, and error states where testable.
+- [ ] Re-test the remaining mobile interactions identified as unverified in the re-audit.
+- [ ] Publish the validated fix and push the latest TES project state to GitHub.
+- [x] Replace the simplified public GLB with a more realistic approved TES structural model while preserving viewer controls and fallback behavior.
+- [x] Publish the shallow, detailed Paul Mezzanine GLB derivative only on its correctly attributed project record.
+- [x] Re-validate the preserved viewer controls, static fallback, and WebGL-capable load path before checkpointing and GitHub handoff.

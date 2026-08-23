@@ -138,7 +138,7 @@ export default function StructuralModelViewer({
             <Suspense fallback={<CanvasLoader />}>
               <Bounds fit clip margin={1.16}>
                 <Center>
-                  <TukwilaModel url={modelUrl} />
+                  <StructuralProjectModel url={modelUrl} />
                 </Center>
                 <ViewerControls />
               </Bounds>
@@ -188,7 +188,7 @@ export default function StructuralModelViewer({
   );
 }
 
-function TukwilaModel({ url }: { url: string }) {
+function StructuralProjectModel({ url }: { url: string }) {
   const { scene } = useGLTF(url);
   const clone = useMemo(() => scene.clone(true), [scene]) as Group;
   return <primitive object={clone} />;
