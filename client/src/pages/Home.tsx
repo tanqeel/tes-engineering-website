@@ -160,7 +160,7 @@ export default function Home() {
               <div className="tes-grid-surface absolute inset-0 opacity-55" />
             </div>
             <div className="container relative flex min-h-[calc(100svh-4.5rem)] items-end py-12 sm:py-16 lg:py-20">
-              <div className="max-w-4xl pb-2 lg:pb-7">
+              <div className="tes-inverse-copy max-w-4xl pb-2 lg:pb-7">
                 <div
                   className="flex flex-wrap items-center gap-x-4 gap-y-2"
                   data-tes-hero-reveal
@@ -169,13 +169,13 @@ export default function Home() {
                   <span className="tes-hero-coordinate">TES / INTL / 2026</span>
                 </div>
                 <h1
-                  className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-on-surface)]"
+                  className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-on-inverse)]"
                   data-tes-hero-reveal
                 >
                   Engineering built on precision.
                 </h1>
                 <p
-                  className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-on-surface)] sm:text-lg"
+                  className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-on-inverse)] sm:text-lg"
                   data-tes-hero-reveal
                 >
                   TES turns project inputs into coordinated models, detailing,
@@ -192,7 +192,7 @@ export default function Home() {
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </a>
                 </div>
-                <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-muted)]">
+                <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-muted-on-inverse)]">
                   <span>DESIGN</span>
                   <span>COORDINATION</span>
                   <span>DETAILING</span>
@@ -248,7 +248,7 @@ export default function Home() {
                 const visual = getCapabilityVisual(service.visualSlug);
                 return (
                   <a
-                    className="group relative isolate overflow-hidden border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--tes-orange)]"
+                    className="tes-service-card group relative isolate overflow-hidden border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--tes-orange)]"
                     key={service.title}
                     href={service.href}
                   >
@@ -267,13 +267,13 @@ export default function Home() {
                         />
                       </>
                     )}
-                    <span className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)] group-hover:text-[var(--tes-muted)] group-focus:text-[var(--tes-muted)]">
+                    <span className="tes-service-card__number text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)]">
                       {service.number}
                     </span>
-                    <h3 className="mt-10 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] group-hover:text-[var(--tes-on-surface)] group-focus:text-[var(--tes-on-surface)]">
+                    <h3 className="tes-service-card__title mt-10 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em]">
                       {service.title}
                     </h3>
-                    <p className="mt-4 text-sm leading-6 text-[oklch(0.31_0.03_246)] group-hover:text-[var(--tes-muted)] group-focus:text-[var(--tes-muted)]">
+                    <p className="tes-service-card__body mt-4 text-sm leading-6 text-[oklch(0.31_0.03_246)]">
                       {service.body}
                     </p>
                     <ArrowUpRight
@@ -355,14 +355,14 @@ export default function Home() {
                 context. The public display stays focused on selected outputs
                 rather than raw source files.
               </p>
-              <figure className="mt-7 overflow-hidden border border-[var(--tes-line)] bg-[oklch(0.13_0.02_247)]">
+              <figure className="tes-inverse-surface mt-7 overflow-hidden border border-[var(--tes-line)]">
                 <img
                   className="aspect-[1.7] w-full object-cover"
                   src={illustrativeCoordinationVisual.src}
                   alt={illustrativeCoordinationVisual.alt}
                   loading="lazy"
                 />
-                <figcaption className="border-t border-[var(--tes-line)] px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.13em] text-[var(--tes-mist)]">
+                <figcaption className="border-t border-[var(--tes-line-on-inverse)] px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.13em] text-[var(--tes-muted-on-inverse)]">
                   {illustrativeCoordinationVisual.caption}
                 </figcaption>
               </figure>

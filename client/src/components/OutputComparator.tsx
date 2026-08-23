@@ -51,10 +51,10 @@ export default function OutputComparator({
               className="pointer-events-none absolute inset-y-0 w-px bg-[var(--tes-orange)]"
               style={{ left: `${position}%` }}
             />
-            <span className="absolute left-3 top-3 bg-[oklch(0.125_0.018_247_/_0.86)] px-2 py-1 text-[0.56rem] font-bold tracking-[0.12em] text-[var(--tes-on-surface)]">
+            <span className="absolute left-3 top-3 bg-[var(--tes-inverse-surface)] px-2 py-1 text-[0.56rem] font-bold tracking-[0.12em] text-[var(--tes-on-inverse)]">
               {left.title.toUpperCase()}
             </span>
-            <span className="absolute right-3 top-3 bg-[oklch(0.125_0.018_247_/_0.86)] px-2 py-1 text-[0.56rem] font-bold tracking-[0.12em] text-[var(--tes-on-surface)]">
+            <span className="absolute right-3 top-3 bg-[var(--tes-inverse-surface)] px-2 py-1 text-[0.56rem] font-bold tracking-[0.12em] text-[var(--tes-on-inverse)]">
               {right.title.toUpperCase()}
             </span>
             <input

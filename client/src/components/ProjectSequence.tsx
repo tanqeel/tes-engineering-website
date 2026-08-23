@@ -95,11 +95,11 @@ export default function ProjectSequence({
               <button
                 type="button"
                 key={item.id}
-                className={`border-r border-[var(--tes-line)] px-3 py-4 text-left text-[0.59rem] font-bold tracking-[0.1em] ${index === active ? "bg-[oklch(0.26_0.045_228)] text-[var(--tes-on-surface)]" : "text-[var(--tes-muted)] hover:bg-[oklch(0.245_0.032_235)]"}`}
+                className={`border-r border-[var(--tes-line)] px-3 py-4 text-left text-[0.59rem] font-bold tracking-[0.1em] ${index === active ? "tes-inverse-surface" : "text-[var(--tes-muted)] hover:bg-[var(--tes-inverse-surface)] hover:text-[var(--tes-on-inverse)]"}`}
                 onClick={() => setActive(index)}
                 aria-pressed={index === active}
               >
-                <span className="text-[var(--tes-orange)]">
+                <span className={index === active ? "text-[var(--tes-orange-soft)]" : "text-[var(--tes-orange)]"}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="mt-2 block">{item.title}</span>

@@ -73,7 +73,7 @@ export default function ProjectCard({
             </span>
             {modelAvailable && (
               <span
-                className="grid size-9 place-items-center rounded-full border border-white/30 bg-[oklch(0.125_0.018_247_/_0.76)] text-[var(--tes-on-surface)]"
+                className="grid size-9 place-items-center rounded-full border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)]"
                 title="Interactive model available"
               >
                 <Boxes className="size-4" aria-hidden="true" />

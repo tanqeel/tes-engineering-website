@@ -62,7 +62,7 @@ export default function VideoModule({
   }
 
   return (
-    <figure className="overflow-hidden border border-[var(--tes-line)] bg-[var(--tes-deep)]">
+    <figure className={`${isComplete ? "border-[var(--tes-line)]" : "tes-inverse-surface border-[var(--tes-line-on-inverse)]"} overflow-hidden border`}>
       <video
         ref={videoRef}
         className="aspect-video w-full bg-[var(--tes-deep)] object-cover"
@@ -86,7 +86,7 @@ export default function VideoModule({
         className={
           isComplete
             ? "grid gap-3 border-t border-[var(--tes-line)] p-5 sm:grid-cols-[1fr_auto] sm:items-end sm:p-6"
-            : "relative -mt-32 grid gap-3 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.98)] via-[oklch(0.125_0.018_247_/_0.76)] to-transparent p-5 pt-20 sm:grid-cols-[1fr_auto] sm:items-end sm:p-6 sm:pt-24"
+            : "tes-inverse-copy relative -mt-32 grid gap-3 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.98)] via-[oklch(0.125_0.018_247_/_0.76)] to-transparent p-5 pt-20 sm:grid-cols-[1fr_auto] sm:items-end sm:p-6 sm:pt-24"
         }
         id={captionId}
       >
@@ -94,10 +94,10 @@ export default function VideoModule({
           <p className="text-[0.61rem] font-bold tracking-[0.13em] text-[var(--tes-orange)]">
             {isComplete ? "COMPLETE TES DEMONSTRATION" : "WORKFLOW VISUAL"}
           </p>
-          <p className="mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] text-[var(--tes-on-surface)]">
+          <p className={`mt-2 font-['Space_Grotesk'] text-xl font-semibold tracking-[-0.04em] ${isComplete ? "text-[var(--tes-on-surface)]" : "text-[var(--tes-on-inverse)]"}`}>
             {title}
           </p>
-          <p className="mt-2 max-w-xl text-sm leading-5 text-[var(--tes-muted)]">
+          <p className={`mt-2 max-w-xl text-sm leading-5 ${isComplete ? "text-[var(--tes-muted)]" : "text-[var(--tes-muted-on-inverse)]"}`}>
             {caption}
           </p>
           {durationLabel && (
@@ -119,7 +119,7 @@ export default function VideoModule({
         </div>
         {!isComplete && (
           <button
-            className="grid size-11 place-items-center rounded-full border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.72)] text-[var(--tes-on-surface)] transition-colors hover:border-[var(--tes-ice)]"
+            className="grid size-11 place-items-center rounded-full border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)] transition-colors hover:border-[var(--tes-accent-on-inverse)]"
             type="button"
             onClick={togglePlayback}
             aria-label={
