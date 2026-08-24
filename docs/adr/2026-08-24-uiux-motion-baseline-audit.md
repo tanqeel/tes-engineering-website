@@ -40,3 +40,7 @@ The live development audit subsequently covered eight public routes in Dark and 
 A final state audit confirmed the retained fixed 3px orange progress indicator reaches `scaleX(1)` at the bottom of the page, the mobile sheet closes on Escape after opening, and the controlled project-library failure route presents its recovery message. Under reduced motion, the shared icon controls resolve their transitions to `0.00001s`; the carousel control is verified separately on its Home route before release.
 
 The final Home-route reduced-motion probe verified `0.00001s` transition durations for the hero media, shared icon control, workflow-sequence indicator, and service-card state. This confirms the changed high-visibility motion primitives resolve immediately when motion reduction is requested.
+
+## Permanent deployment verification
+
+The auto-published release propagated to the permanent TES domain with bundle `/assets/index-Cm3PJKRj.js`. Its compiled script contains the new `FIELD SHEET / 001`, `PUBLIC-SAFE STATE`, `SERVICE-LINKED DOSSIER`, and `tes-sequence-dot` markers. An independent permanent-site browser audit then confirmed the desktop field ledger, direct persisted theme toggle, mobile navigation sheet with seven links, retained fixed 3px scroll-progress indicator, and zero horizontal overflow at mobile width.
