@@ -52,10 +52,11 @@ export async function setupVite(app: Express, server: Server) {
       );
       template = template.replace("<!--app-html-->", appHtml);
       const page = await vite.transformIndexHtml(url, template);
-      res
-        .status(fallback.status)
-        .set({ "Content-Type": "text/html", "Cache-Control": "no-cache" })
-        .end(page);
+      res.status(fallback.status).set({
+        "Content-Type": "text/html",
+        "Cache-Control": "no-cache",
+        ...(fallback.noindex ? { "X-Robots-Tag": "noindex, follow" } : {}),
+      }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -91,10 +92,11 @@ export function serveStatic(app: Express) {
           buildPublicHead(fallback, publicOrigin(req))
         )
         .replace("<!--app-html-->", appHtml);
-      res
-        .status(fallback.status)
-        .set({ "Content-Type": "text/html", "Cache-Control": "no-cache" })
-        .end(page);
+      res.status(fallback.status).set({
+        "Content-Type": "text/html",
+        "Cache-Control": "no-cache",
+        ...(fallback.noindex ? { "X-Robots-Tag": "noindex, follow" } : {}),
+      }).end(page);
     } catch (error) {
       next(error);
     }

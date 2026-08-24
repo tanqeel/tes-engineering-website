@@ -88,7 +88,7 @@ describe("public semantic fallback helpers", () => {
     }
   });
 
-  it("renders published project URLs and returns noindex 404s for missing public records", async () => {
+  it("renders published project URLs and returns noindex fallbacks for missing public records", async () => {
     vi.mocked(listPublishedProjects).mockResolvedValue([
       {
           id: 1,
@@ -121,7 +121,7 @@ describe("public semantic fallback helpers", () => {
     expect(project.status).toBe(200);
     expect(project.title).toBe("Tukwila Main Frame | TES Projects");
     expect(project.html).toContain("Tukwila Main Frame");
-    expect(missing.status).toBe(404);
+    expect(missing.status).toBe(200);
     expect(missing.noindex).toBe(true);
   });
 

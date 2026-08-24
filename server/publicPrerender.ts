@@ -12,7 +12,7 @@ export type PublicFallback = {
   title: string;
   description: string;
   canonicalPath: string;
-  status: 200 | 404;
+  status: 200;
   noindex?: boolean;
 };
 
@@ -40,7 +40,7 @@ function unavailable(path: string): PublicFallback {
     title: "Page Not Found | TES Engineering",
     description: "The requested TES public page is unavailable.",
     canonicalPath: path,
-    status: 404,
+    status: 200,
     noindex: true,
   };
 }
