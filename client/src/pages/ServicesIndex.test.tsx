@@ -30,5 +30,19 @@ describe("ServicesIndex", () => {
     expect(markup).toContain('href="/services/bom-material-lists"');
     expect(markup).toContain('href="/services/full-trade-takeoffs"');
     expect(Object.keys(serviceDetails)).toHaveLength(12);
+    expect(Object.values(serviceDetails).map(detail => detail.name)).toEqual([
+      "Structural Steel Design",
+      "3D Steel Modeling & Detailing",
+      "Steel Detailing & Shop Drawings",
+      "Quantity Takeoff, BOQ & Material Estimation",
+      "Steel Cost Estimation & Procurement Support",
+      "Fabrication Data & CNC Outputs",
+      "Connection Detailing",
+      "General Arrangement & Erection Drawings",
+      "Fabrication Drawings",
+      "As-Built Drawings",
+      "BOM & Material Lists",
+      "Full Trade Takeoffs",
+    ]);
   });
 });
