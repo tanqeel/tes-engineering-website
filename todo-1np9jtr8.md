@@ -22,3 +22,10 @@
 - [x] Verify tablet and cross-theme rendering on all major routes, including no horizontal overflow and retained scroll progress.
 - [x] Verify mobile sheet open/close behavior, keyboard focus, project loading/empty/error states, and quote-form feedback states.
 - [x] Run a dedicated reduced-motion and touch-pointer audit for header, hero, cards, workflow, filters, and form controls.
+- [x] Restore the full orange homepage hero headline panel with dark precision typography, matching the approved prior treatment.
+- [x] Validate the restored hero panel on desktop and mobile without changing other TES UI/UX refinements.
+- [ ] Checkpoint, publish, verify, and deliver the permanent TES hero-panel restoration.
+- [x] Identify every heading and display treatment changed during the UI/UX refinement that should return to the prior orange precision-panel style.
+- [x] Restore the approved orange-panel heading treatment across all identified TES components without changing unrelated refinements.
+- [x] Validate affected desktop and mobile routes, then checkpoint, publish, and verify the permanent global restoration.
+- [ ] Deliver the verified permanent TES website link for the global heading restoration.

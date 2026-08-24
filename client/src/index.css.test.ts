@@ -12,6 +12,8 @@ describe("TES headline hover treatment", () => {
     expect(stylesheet).toContain("@media (hover: hover) and (pointer: fine)");
     expect(stylesheet).toContain(".tes-display:hover::before");
     expect(stylesheet).toContain("background: var(--tes-orange)");
+    expect(stylesheet).toContain("inset: -0.04em -0.08em");
+    expect(stylesheet).toContain("color: var(--tes-deep)");
     expect(stylesheet).toContain("::selection");
   });
 });

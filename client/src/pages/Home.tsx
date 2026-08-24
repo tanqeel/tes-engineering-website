@@ -212,7 +212,7 @@ export default function Home() {
                   <span className="tes-hero-coordinate">TES / INTL / 2026</span>
                 </div>
                 <h1
-                  className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-on-inverse)]"
+                  className="tes-display mt-6 max-w-4xl bg-[var(--tes-orange)] px-[0.12em] pb-[0.1em] pt-[0.035em] text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86] text-[var(--tes-deep)]"
                   data-tes-hero-reveal
                 >
                   Engineering built on precision.

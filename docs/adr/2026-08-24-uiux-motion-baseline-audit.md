@@ -44,3 +44,7 @@ The final Home-route reduced-motion probe verified `0.00001s` transition duratio
 ## Permanent deployment verification
 
 The auto-published release propagated to the permanent TES domain with bundle `/assets/index-Cm3PJKRj.js`. Its compiled script contains the new `FIELD SHEET / 001`, `PUBLIC-SAFE STATE`, `SERVICE-LINKED DOSSIER`, and `tes-sequence-dot` markers. An independent permanent-site browser audit then confirmed the desktop field ledger, direct persisted theme toggle, mobile navigation sheet with seven links, retained fixed 3px scroll-progress indicator, and zero horizontal overflow at mobile width.
+
+## Orange precision-panel restoration
+
+The global display-heading rule was returned to the previous full orange panel treatment for precise-pointer hover, with dark precision typography and the original expanding inset panel geometry. The Home hero also restores the always-visible orange title panel shown in the approved reference. Desktop and 375px screenshots of Home, Services, Projects, Process, and Contact confirmed the restored Home panel is fully visible and wraps cleanly on mobile; the remaining route headings retain their established static hierarchy and receive the restored orange treatment through the shared display-heading rule.

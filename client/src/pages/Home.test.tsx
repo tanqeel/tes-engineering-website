@@ -22,4 +22,10 @@ describe("homepage hero brand hierarchy", () => {
     expect(source).toContain('className="hidden lg:block"');
     expect(source).toContain("tes-hero-media-control");
   });
+
+  it("retains the approved orange precision panel behind the homepage headline", () => {
+    expect(source).toContain('bg-[var(--tes-orange)]');
+    expect(source).toContain('text-[var(--tes-deep)]');
+    expect(source).toContain("Engineering built on precision.");
+  });
 });
