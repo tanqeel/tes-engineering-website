@@ -19,4 +19,11 @@ describe("ThemeProvider", () => {
     expect(source).toContain('root.classList.toggle("light", theme === "light")');
     expect(source).toContain('window.localStorage.setItem("theme", theme)');
   });
+
+  it("retains the direct toggle state transition used by the navigation button", () => {
+    expect(source).toContain("const toggleTheme = switchable");
+    expect(source).toContain(
+      'setTheme(prev => (prev === "light" ? "dark" : "light"))'
+    );
+  });
 });
