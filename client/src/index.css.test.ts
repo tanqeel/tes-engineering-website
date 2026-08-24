@@ -22,12 +22,19 @@ describe("TES text hover treatment", () => {
     expect(stylesheet).toContain("color: var(--tes-orange) !important");
     expect(stylesheet).toContain(":not(.tes-button-primary):not(.tes-button-secondary):hover");
     expect(stylesheet).toContain(".tes-site .tes-button-primary :where(*)");
-    expect(stylesheet).toContain(".tes-site .tes-button-secondary :where(*)");
     expect(stylesheet).toContain(".tes-scroll-reveal");
     expect(stylesheet).toContain(".tes-scroll-reveal-item");
     expect(stylesheet).toContain(".tes-mobile-motion-card:active");
     expect(stylesheet).toContain("@media (prefers-reduced-motion: no-preference)");
     expect(stylesheet).toContain("::selection");
+  });
+
+  it("keeps inverse-surface secondary CTA text visible instead of inheriting the light theme foreground", () => {
+    expect(stylesheet).toContain(".tes-inverse-copy .tes-button-secondary");
+    expect(stylesheet).toContain("color: var(--tes-on-inverse)");
+    expect(stylesheet).not.toContain(
+      ".tes-site .tes-button-secondary :where(*) {\n      color: inherit !important;"
+    );
   });
 });
 

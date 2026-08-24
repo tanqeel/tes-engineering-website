@@ -51,5 +51,8 @@
 - [x] Deliver the verified permanent TES website link for the motion enhancement release.
 - [x] Audit key TES routes at phone and tablet widths for touch, scroll, motion, navigation, cards, forms, and horizontal-overflow behavior.
 - [x] Add mobile-first interaction and motion refinements that preserve desktop behavior and reduced-motion accessibility.
-- [ ] Validate the complete mobile experience alongside desktop, then publish and verify the permanent update.
-- [ ] Deliver the verified permanent TES website link for the mobile-first experience update.
+- [x] Validate the complete mobile experience alongside desktop, then publish and verify the permanent update.
+- [x] Deliver the verified permanent TES website link for the mobile-first experience update.
+- [x] Restore the visible inverse foreground for the Home hero secondary CTA in Light Mode without changing Dark Mode behavior.
+- [ ] Validate hero CTA text contrast on Light/Dark desktop and mobile, then publish and verify the permanent correction.
+- [ ] Deliver the verified permanent TES website link for the Light Mode CTA contrast correction.

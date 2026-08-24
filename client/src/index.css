@@ -555,10 +555,6 @@ html {
       color: var(--tes-deep) !important;
     }
 
-    .tes-site .tes-button-secondary,
-    .tes-site .tes-button-secondary :where(*) {
-      color: inherit !important;
-    }
   }
 
   .tes-sequence-dot {

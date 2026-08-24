@@ -41,3 +41,11 @@ The final cross-theme runtime check confirmed that the Services reveal settles a
 ## Mobile-first experience validation
 
 A 375px audit covered Home, Services, Projects, Process, About, Contact, and Reviews, followed by a 768px audit of the principal Home, Services, Projects, Process, and Contact flows. The layouts retained clear hierarchy with no observed horizontal overflow. On a 375px runtime check, the mobile navigation sheet exposed all seven links and a selected destination closed the sheet after navigating successfully; the Home media controls also retained their touch-sized controls and state changes. The new mobile card reveal/press feedback is limited to touch-oriented card surfaces and remains disabled when reduced motion is requested.
+
+Checkpoint `0577b3bb` was auto-published and the permanent domain now serves `index-CDo3Q8QW.js` and `index-Dm1iUjFu.css`. The published CSS contains two mobile-card selectors and three item-reveal selectors, confirming the touch-card motion layer reached the permanent site.
+
+The permanent browser verification confirmed that a revealed mobile card has the expected reveal class, full opacity, and no horizontal overflow at 375px, while the same surface has no mobile media-query motion applied at 1440px. In a fresh permanent mobile session, the navigation trigger opened the seven-link sheet successfully when the validation overlay was removed from the test environment.
+
+## Hero CTA contrast correction
+
+The Light Mode Home secondary CTA now resolves to the intended inverse foreground (`oklch(0.975 0.008 88)`) over its dark translucent hero surface at desktop width. The same visible foreground was confirmed in Dark Mode at desktop and 375px mobile widths, with no horizontal overflow.
