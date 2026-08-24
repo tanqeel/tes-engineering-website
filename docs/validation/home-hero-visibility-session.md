@@ -27,3 +27,9 @@ The expanded fine-pointer rule was checked against non-link text in the Home her
 The direct CTA exclusion was then revalidated after a fresh preview load. The main non-link heading changes from its resting color to the TES orange, while both primary and secondary CTA labels retain their existing readable text colors on hover. Form-entry elements and icon-only controls are not included in the scoped text selector.
 
 On the Contact page, representative input and textarea controls remained at their original text color during hover and did not match the all-text selector. A keyboard-focused text link retained the existing 2px TES-orange focus outline with a 4px offset. These checks complete the protected-control validation for the expanded hover behavior.
+
+Checkpoint `1ed36af9` was auto-published and the permanent domain now serves `index-C5QJCl-v.js` and `index-NKy5F_hP.css`. The live stylesheet contains the all-visible-text selector twice—base transition and hover state—and includes the direct primary/secondary CTA exclusions. A cache-bypassed permanent Home retrieval completed successfully after propagation.
+
+## Motion enhancement validation
+
+The new shared section-reveal enhancer assigned eight non-hero Home sections to the lightweight observer flow while leaving the existing hero reveal untouched. When the Services section entered the viewport, it received `data-tes-revealed="true"`, reached full opacity, and completed its transform at the expected resting state. A reduced-motion emulation then confirmed that no shared reveal classes were added and the Services section remained fully visible immediately.

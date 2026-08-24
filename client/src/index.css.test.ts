@@ -23,6 +23,8 @@ describe("TES text hover treatment", () => {
     expect(stylesheet).toContain(":not(.tes-button-primary):not(.tes-button-secondary):hover");
     expect(stylesheet).toContain(".tes-site .tes-button-primary :where(*)");
     expect(stylesheet).toContain(".tes-site .tes-button-secondary :where(*)");
+    expect(stylesheet).toContain(".tes-scroll-reveal");
+    expect(stylesheet).toContain("@media (prefers-reduced-motion: no-preference)");
     expect(stylesheet).toContain("::selection");
   });
 });

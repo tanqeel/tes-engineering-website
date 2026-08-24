@@ -5,6 +5,7 @@ import { Route, Switch, useLocation } from "wouter";
 import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AnalyticsEvents from "./components/AnalyticsEvents";
+import MotionEnhancer from "./components/MotionEnhancer";
 import SeoHead from "./components/SeoHead";
 import ScrollProgress from "./components/ScrollProgress";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -70,6 +71,7 @@ function App() {
           <SeoHead />
           <ScrollProgress />
           <ScrollToTop />
+          <MotionEnhancer />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

@@ -828,6 +828,23 @@ html {
     transform: scale(1);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .tes-scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 1.1rem, 0);
+      transition:
+        opacity 520ms var(--tes-ease-out) var(--tes-reveal-delay, 0ms),
+        transform 640ms var(--tes-ease-move) var(--tes-reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .tes-scroll-reveal[data-tes-revealed="true"] {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+  }
+
   .tes-hero-media-control > span {
     width: 2.5rem;
     transform: scaleX(0.38);
@@ -953,7 +970,7 @@ html {
   .tes-entrance-mark,
   .tes-entrance-tagline,
   .tes-nav-indicator,
-  .tes-display::before {
+  .tes-scroll-reveal {
     animation: none;
     transition: none;
   }

@@ -43,5 +43,9 @@
 - [x] Deliver the verified permanent TES website link for the global text-hover update.
 - [x] Expand the orange-on-hover behavior from links to all visible Home and route text on desktop fine-pointer devices.
 - [x] Protect form-entry controls, icon-only controls, CTA button surfaces, focus states, and mobile/touch readability.
-- [ ] Validate all-text hover behavior across light/dark desktop views and mobile resting states, then publish and verify permanently.
-- [ ] Deliver the verified permanent TES website link for the all-text hover update.
+- [x] Validate all-text hover behavior across light/dark desktop views and mobile resting states, then publish and verify permanently.
+- [x] Deliver the verified permanent TES website link for the all-text hover update.
+- [x] Audit current motion behavior and identify focused, complementary animation enhancements without changing approved content or layout.
+- [x] Add performance-safe motion and micro-interactions with complete reduced-motion support.
+- [ ] Validate enhanced motion across desktop, mobile, themes, and reduced-motion settings, then publish and verify permanently.
+- [ ] Deliver the verified permanent TES website link for the motion enhancement release.
