@@ -54,5 +54,6 @@
 - [x] Validate the complete mobile experience alongside desktop, then publish and verify the permanent update.
 - [x] Deliver the verified permanent TES website link for the mobile-first experience update.
 - [x] Restore the visible inverse foreground for the Home hero secondary CTA in Light Mode without changing Dark Mode behavior.
-- [ ] Validate hero CTA text contrast on Light/Dark desktop and mobile, then publish and verify the permanent correction.
-- [ ] Deliver the verified permanent TES website link for the Light Mode CTA contrast correction.
+- [x] Validate hero CTA text contrast on Light/Dark desktop and mobile, then publish and verify the permanent correction.
+- [x] Deliver the verified permanent TES website link for the Light Mode CTA contrast correction.
+- [ ] Push the current verified TES website source to the connected GitHub remote and confirm the latest commit is present.

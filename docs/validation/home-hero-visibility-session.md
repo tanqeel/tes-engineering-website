@@ -49,3 +49,5 @@ The permanent browser verification confirmed that a revealed mobile card has the
 ## Hero CTA contrast correction
 
 The Light Mode Home secondary CTA now resolves to the intended inverse foreground (`oklch(0.975 0.008 88)`) over its dark translucent hero surface at desktop width. The same visible foreground was confirmed in Dark Mode at desktop and 375px mobile widths, with no horizontal overflow.
+
+Checkpoint `b722ef96` was auto-published and the permanent domain now serves `index-Co34JY_C.js` and `index-DrOxrA-t.css`. The permanent runtime check confirmed the same visible inverse foreground in both Light Mode and Dark Mode on the published Home hero.
