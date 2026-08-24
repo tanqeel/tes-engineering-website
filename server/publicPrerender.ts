@@ -2,8 +2,7 @@ import {
   publicProjectSummary,
   type PublicLibraryProject,
 } from "@shared/publicProjectRegistry";
-import { listPublishedServices } from "./catalogue";
-import { loadPublicProjectRegistry } from "./publicProjectRegistry";
+import { listPublishedProjects, listPublishedServices } from "./catalogue";
 
 const DEFAULT_DESCRIPTION =
   "Structural steel design, 3D modelling and detailing, fabrication and shop drawings, and trade takeoff support from Top Engineering Solutions.";
@@ -55,12 +54,29 @@ function registryList(projects: PublicLibraryProject[]) {
     .join("");
 }
 
+async function publishedProjectPages(): Promise<PublicLibraryProject[]> {
+  const projects = await listPublishedProjects();
+  return projects.map(project => ({
+    slug: project.slug,
+    title: project.title,
+    tier: project.featuredRank === 1 ? "flagship" : "representative",
+    market: project.market,
+    projectType: project.projectType || "Structural steel project",
+    services: [],
+    serviceSlugs: [],
+    publicationState: "published",
+    featuredRank: project.featuredRank,
+    imageUrl: project.hero?.storageUrl ?? null,
+    modelUrl: null,
+    outputs: [],
+    comparisonPairs: [],
+  }));
+}
+
 export async function renderPublicFallback(
   path: string,
   origin?: string
 ): Promise<PublicFallback> {
-  const registry = await loadPublicProjectRegistry(origin);
-  const projects = registry?.projects || null;
   if (path === "/") {
     const services = await listPublishedServices();
     const serviceList = services
@@ -69,7 +85,8 @@ export async function renderPublicFallback(
           `<li><a href="/services/${encodeURIComponent(service.slug)}">${escapeHtml(service.name)}</a></li>`
       )
       .join("");
-    const projectList = projects ? registryList(projects.slice(0, 9)) : "";
+    const projects = await publishedProjectPages();
+    const projectList = registryList(projects.slice(0, 9));
     return {
       html: pageShell(
         "Engineering built on precision.",
@@ -106,20 +123,19 @@ export async function renderPublicFallback(
   }
 
   if (path === "/projects") {
-    if (projects)
-      return {
-        html: pageShell(
-          "Engineering work, made clear through selected outputs.",
-          "Explore the controlled public TES project field.",
-          `<h2>Public projects</h2><ul>${registryList(projects)}</ul>`
-        ),
-        title: "Projects | TES Engineering",
-        description:
-          "Explore controlled public project outputs from TES structural steel design, 3D modelling, detailing, fabrication drawings, and takeoff support.",
-        canonicalPath: path,
-        status: 200,
-      };
-    return unavailable(path);
+    const projects = await publishedProjectPages();
+    return {
+      html: pageShell(
+        "Engineering work, made clear through selected outputs.",
+        "Explore the controlled public TES project field.",
+        `<h2>Public projects</h2><ul>${registryList(projects)}</ul>`
+      ),
+      title: "Projects | TES Engineering",
+      description:
+        "Explore controlled public project outputs from TES structural steel design, 3D modelling, detailing, fabrication drawings, and takeoff support.",
+      canonicalPath: path,
+      status: 200,
+    };
   }
 
   if (path === "/contact")
@@ -224,7 +240,8 @@ export async function renderPublicFallback(
   const projectMatch = path.match(/^\/projects\/([^/]+)$/);
   if (projectMatch) {
     const slug = decodeURIComponent(projectMatch[1]);
-    const project = projects?.find(item => item.slug === slug);
+    const projects = await publishedProjectPages();
+    const project = projects.find(item => item.slug === slug);
     if (project) {
       const outputList = project.outputs
         .map(output => `<li>${escapeHtml(output.caption || output.title)}</li>`)
@@ -242,6 +259,19 @@ export async function renderPublicFallback(
         status: 200,
       };
     }
+    if (!projects.length)
+      return {
+        html: pageShell(
+          "Project information is temporarily unavailable",
+          "The requested TES project record could not be loaded at this time.",
+          "<p>Please return to the TES project field and try again later.</p>"
+        ),
+        title: "Project Information | TES Engineering",
+        description: "TES project information is temporarily unavailable.",
+        canonicalPath: path,
+        status: 200,
+        noindex: true,
+      };
     return unavailable(path);
   }
   return unavailable(path);

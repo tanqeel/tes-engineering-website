@@ -1,19 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./catalogue", () => ({
+  listPublishedProjects: vi.fn(),
   listPublishedServices: vi.fn(),
 }));
 
-vi.mock("./publicProjectRegistry", () => ({
-  loadPublicProjectRegistry: vi.fn(),
-  publicProjectSummary: vi.fn(),
-}));
+vi.mock("./publicProjectRegistry", () => ({ publicProjectSummary: vi.fn() }));
 
-import { listPublishedServices } from "./catalogue";
-import {
-  loadPublicProjectRegistry,
-  publicProjectSummary,
-} from "./publicProjectRegistry";
+import { listPublishedProjects, listPublishedServices } from "./catalogue";
+import { publicProjectSummary } from "./publicProjectRegistry";
 import {
   buildPublicHead,
   escapeHtml,
@@ -37,8 +32,8 @@ const twelveServices = [
 
 describe("public semantic fallback helpers", () => {
   beforeEach(() => {
+    vi.mocked(listPublishedProjects).mockResolvedValue([]);
     vi.mocked(listPublishedServices).mockResolvedValue(twelveServices);
-    vi.mocked(loadPublicProjectRegistry).mockResolvedValue(null);
     vi.mocked(publicProjectSummary).mockImplementation(
       project => `${project.projectType} project context with selected public TES outputs.`
     );
@@ -94,29 +89,25 @@ describe("public semantic fallback helpers", () => {
   });
 
   it("renders published project URLs and returns noindex 404s for missing public records", async () => {
-    vi.mocked(loadPublicProjectRegistry).mockResolvedValue({
-      generatedAt: "2026-08-24T00:00:00.000Z",
-      projectCount: 1,
-      flagshipCount: 1,
-      modelCount: 0,
-      projects: [
-        {
+    vi.mocked(listPublishedProjects).mockResolvedValue([
+      {
+          id: 1,
           slug: "tukwila-main-frame",
           title: "Tukwila Main Frame",
-          tier: "flagship",
           market: "USA",
           projectType: "Structural steel",
-          services: ["3D Modeling"],
-          serviceSlugs: ["3d-modeling"],
-          publicationState: "published",
+          evidenceSummary: "Public project evidence",
+          webReadinessScore: 100,
           featuredRank: 1,
-          imageUrl: null,
-          modelUrl: null,
-          outputs: [],
-          comparisonPairs: [],
+          hero: {
+            storageUrl: null,
+            altText: null,
+            caption: null,
+            width: null,
+            height: null,
+          },
         },
-      ],
-    });
+    ]);
 
     const project = await renderPublicFallback(
       "/projects/tukwila-main-frame",
@@ -132,5 +123,15 @@ describe("public semantic fallback helpers", () => {
     expect(project.html).toContain("Tukwila Main Frame");
     expect(missing.status).toBe(404);
     expect(missing.noindex).toBe(true);
+  });
+
+  it("keeps dynamic project routes non-indexable without a false 404 when project data is unavailable", async () => {
+    const fallback = await renderPublicFallback(
+      "/projects/tukwila-main-frame",
+      "https://tes.example"
+    );
+
+    expect(fallback.status).toBe(200);
+    expect(fallback.noindex).toBe(true);
   });
 });
