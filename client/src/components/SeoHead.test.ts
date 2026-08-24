@@ -26,4 +26,11 @@ describe("TES route metadata", () => {
     expect(unknown.canonicalPath).toBe("/projects/not-a-published-project");
     expect(unknown.robots).toBe("noindex,follow");
   });
+
+  it("uses indexable route-specific metadata for the public services index", () => {
+    const meta = metadataForPath("/services");
+
+    expect(meta.title).toBe("Services | TES Engineering");
+    expect(meta.robots).toBeUndefined();
+  });
 });

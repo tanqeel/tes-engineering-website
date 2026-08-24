@@ -56,4 +56,9 @@
 - [x] Restore the visible inverse foreground for the Home hero secondary CTA in Light Mode without changing Dark Mode behavior.
 - [x] Validate hero CTA text contrast on Light/Dark desktop and mobile, then publish and verify the permanent correction.
 - [x] Deliver the verified permanent TES website link for the Light Mode CTA contrast correction.
-- [ ] Push the current verified TES website source to the connected GitHub remote and confirm the latest commit is present.
+- [x] Push the current verified TES website source to the connected GitHub remote and confirm the latest commit is present.
+- [x] Audit current public routes, crawl directives, metadata, and raw HTML exposure for search-engine readiness.
+- [x] Enable indexation, generate sitemap and robots directives, and add crawler-ready public rendering without altering approved visual behavior.
+- [x] Validate public crawl outputs and document the initial evidence-based SEO findings and data limitations.
+- [ ] Checkpoint, publish, and verify the permanent crawlability and SEO foundation update.
+- [ ] Deliver the live SEO update and clear options for ongoing performance monitoring and optimization.

@@ -10,7 +10,10 @@ vi.mock("./publicProjectRegistry", () => ({
 }));
 
 import { listPublishedServices } from "./catalogue";
-import { loadPublicProjectRegistry } from "./publicProjectRegistry";
+import {
+  loadPublicProjectRegistry,
+  publicProjectSummary,
+} from "./publicProjectRegistry";
 import {
   buildPublicHead,
   escapeHtml,
@@ -36,6 +39,9 @@ describe("public semantic fallback helpers", () => {
   beforeEach(() => {
     vi.mocked(listPublishedServices).mockResolvedValue(twelveServices);
     vi.mocked(loadPublicProjectRegistry).mockResolvedValue(null);
+    vi.mocked(publicProjectSummary).mockImplementation(
+      project => `${project.projectType} project context with selected public TES outputs.`
+    );
   });
 
   it("escapes dynamic metadata and emits one route-specific crawler head", () => {
@@ -74,5 +80,57 @@ describe("public semantic fallback helpers", () => {
     expect(fallback.status).toBe(200);
     expect(fallback.title).toBe("Connection Detailing | TES Engineering");
     expect(fallback.html).toContain("Connection support");
+  });
+
+  it("renders every static public page with an indexable response", async () => {
+    const routes = ["/", "/contact", "/about", "/process", "/reviews", "/privacy", "/accessibility"];
+
+    for (const route of routes) {
+      const fallback = await renderPublicFallback(route, "https://tes.example");
+      expect(fallback.status).toBe(200);
+      expect(fallback.noindex).toBeUndefined();
+      expect(fallback.html).toContain("<h1>");
+    }
+  });
+
+  it("renders published project URLs and returns noindex 404s for missing public records", async () => {
+    vi.mocked(loadPublicProjectRegistry).mockResolvedValue({
+      generatedAt: "2026-08-24T00:00:00.000Z",
+      projectCount: 1,
+      flagshipCount: 1,
+      modelCount: 0,
+      projects: [
+        {
+          slug: "tukwila-main-frame",
+          title: "Tukwila Main Frame",
+          tier: "flagship",
+          market: "USA",
+          projectType: "Structural steel",
+          services: ["3D Modeling"],
+          serviceSlugs: ["3d-modeling"],
+          publicationState: "published",
+          featuredRank: 1,
+          imageUrl: null,
+          modelUrl: null,
+          outputs: [],
+          comparisonPairs: [],
+        },
+      ],
+    });
+
+    const project = await renderPublicFallback(
+      "/projects/tukwila-main-frame",
+      "https://tes.example"
+    );
+    const missing = await renderPublicFallback(
+      "/projects/not-published",
+      "https://tes.example"
+    );
+
+    expect(project.status).toBe(200);
+    expect(project.title).toBe("Tukwila Main Frame | TES Projects");
+    expect(project.html).toContain("Tukwila Main Frame");
+    expect(missing.status).toBe(404);
+    expect(missing.noindex).toBe(true);
   });
 });

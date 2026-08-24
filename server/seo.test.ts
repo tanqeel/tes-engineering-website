@@ -13,6 +13,9 @@ describe("TES crawler files", () => {
 
     expect(sitemap).toContain("https://tes.example/services/3d-modeling");
     expect(sitemap).toContain("https://tes.example/projects/the-place-tukwila");
+    expect(sitemap).toContain("https://tes.example/services");
+    expect(sitemap).toContain("https://tes.example/process");
+    expect(sitemap).toContain("https://tes.example/accessibility");
     expect(sitemap).not.toContain("brayse-project-library");
     expect(robots).toContain("Disallow: /api/");
     expect(robots).toContain("Disallow: /manus-storage/");

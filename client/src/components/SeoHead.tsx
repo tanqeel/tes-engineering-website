@@ -22,6 +22,12 @@ const DEFAULT_META: SeoMeta = {
 
 const STATIC_ROUTE_META: Record<string, SeoMeta> = {
   "/": DEFAULT_META,
+  "/services": {
+    title: "Services | TES Engineering",
+    description:
+      "Explore the twelve TES structural steel services, including design, modelling, detailing, fabrication data, quantity information, and project support.",
+    canonicalPath: "/services",
+  },
   "/projects": {
     title: "Projects | TES Engineering",
     description:
