@@ -16,6 +16,8 @@ describe("TES headline hover treatment", () => {
     expect(stylesheet).toContain("color: var(--tes-deep)");
     expect(stylesheet).toContain(".tes-inverse-copy .tes-display {");
     expect(stylesheet).toContain("color: var(--tes-on-inverse)");
+    expect(stylesheet).toContain(".tes-home-hero-overlay");
+    expect(stylesheet).toContain(".light .tes-home-hero-overlay");
     expect(stylesheet).toContain("::selection");
   });
 });

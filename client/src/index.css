@@ -360,6 +360,24 @@ html {
     background-size: 2rem 2rem;
   }
 
+  .tes-home-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      oklch(0.11 0.018 247 / 88%) 0%,
+      oklch(0.11 0.018 247 / 64%) 43%,
+      oklch(0.11 0.018 247 / 26%) 100%
+    );
+  }
+
+  .light .tes-home-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      oklch(0.11 0.018 247 / 70%) 0%,
+      oklch(0.11 0.018 247 / 43%) 43%,
+      oklch(0.11 0.018 247 / 10%) 100%
+    );
+  }
+
   .tes-eyebrow {
     display: inline-flex;
     align-items: center;

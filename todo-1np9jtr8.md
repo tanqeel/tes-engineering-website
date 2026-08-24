@@ -31,4 +31,9 @@
 - [x] Deliver the verified permanent TES website link for the global heading restoration.
 - [x] Remove the permanent orange panel from the Home hero title while retaining the shared fine-pointer hover-only orange treatment.
 - [x] Update Home regression coverage and validate default versus hover states at desktop and mobile widths.
-- [ ] Checkpoint, auto-publish, verify, and deliver the permanent Home hover-only correction.
+- [x] Checkpoint, auto-publish, verify, and deliver the permanent Home hover-only correction.
+- [x] Remove the Home hero Live project context field-sheet box while preserving the remaining hero content and responsive layout.
+- [ ] Validate the revised Home hero on desktop and mobile, then publish and verify the permanent update.
+- [ ] Deliver the verified permanent TES website link for the Home field-sheet removal.
+- [x] Give the Home hero image distinct, more visible dark and light theme overlay treatments while preserving readable copy.
+- [ ] Validate Home hero image visibility, text contrast, and responsive layout in both themes before publication.
