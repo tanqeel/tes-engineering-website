@@ -1,13 +1,4 @@
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
   Sheet,
   SheetClose,
   SheetContent,
@@ -33,60 +24,24 @@ const navigation = [
 
 type NavigationId = (typeof navigation)[number]["id"];
 
-function ThemeSelector() {
-  const { theme, setTheme } = useTheme();
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
+  const nextThemeLabel = isDark ? "light" : "dark";
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          aria-label={`Color theme: ${isDark ? "Dark Mode" : "Light Mode"}. Open theme selector.`}
-          className="grid size-11 place-items-center border border-[var(--tes-header-line)] bg-[var(--tes-header-control)] text-[var(--tes-header-foreground)] transition-colors hover:border-[var(--tes-orange)] hover:text-[var(--tes-orange)]"
-          type="button"
-        >
-          {isDark ? (
-            <Moon className="size-[1.05rem]" aria-hidden="true" />
-          ) : (
-            <Sun className="size-[1.1rem]" aria-hidden="true" />
-          )}
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className="w-52 border-[var(--tes-line)] bg-[var(--tes-overlay)] p-1.5 text-[var(--tes-on-surface)] shadow-[0_1rem_2.5rem_oklch(0.02_0.01_247_/_0.28)]"
-        sideOffset={10}
-      >
-        <DropdownMenuLabel className="px-2.5 pb-2 pt-1 text-[0.62rem] font-bold tracking-[0.13em] text-[var(--tes-muted)] uppercase">
-          Color theme
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator className="bg-[var(--tes-line)]" />
-        <DropdownMenuRadioGroup
-          onValueChange={value =>
-            setTheme?.(value === "light" ? "light" : "dark")
-          }
-          value={theme}
-        >
-          <DropdownMenuRadioItem
-            className="min-h-11 cursor-pointer gap-2.5 rounded-sm px-3 text-sm font-semibold text-[var(--tes-on-surface)] focus:bg-[var(--tes-surface-raised)] focus:text-[var(--tes-on-surface)]"
-            value="dark"
-          >
-            <Moon className="size-4 text-[var(--tes-cyan)]" aria-hidden="true" />
-            <span className="flex-1">Dark Mode</span>
-            <span className="text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-muted)] uppercase">
-              Default
-            </span>
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem
-            className="min-h-11 cursor-pointer gap-2.5 rounded-sm px-3 text-sm font-semibold text-[var(--tes-on-surface)] focus:bg-[var(--tes-surface-raised)] focus:text-[var(--tes-on-surface)]"
-            value="light"
-          >
-            <Sun className="size-4 text-[var(--tes-orange)]" aria-hidden="true" />
-            <span className="flex-1">Light Mode</span>
-          </DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <button
+      aria-label={`Switch to ${nextThemeLabel} theme`}
+      className="grid size-11 place-items-center border border-[var(--tes-header-line)] bg-[var(--tes-header-control)] text-[var(--tes-header-foreground)] transition-colors hover:border-[var(--tes-orange)] hover:text-[var(--tes-orange)]"
+      onClick={() => toggleTheme?.()}
+      type="button"
+    >
+      {isDark ? (
+        <Sun className="size-[1.1rem]" aria-hidden="true" />
+      ) : (
+        <Moon className="size-[1.05rem]" aria-hidden="true" />
+      )}
+    </button>
   );
 }
 
@@ -211,11 +166,11 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden min-[360px]:block md:hidden">
-          <ThemeSelector />
+          <ThemeToggle />
         </div>
 
         <div className="hidden items-center gap-2 md:flex">
-          <ThemeSelector />
+          <ThemeToggle />
           <Link
             className="tes-button-primary min-h-11 px-3.5 text-[0.65rem]"
             href="/contact"
@@ -243,7 +198,7 @@ export default function SiteHeader() {
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <BrandMark tone={theme === "light" ? "dark" : "light"} />
               <div className="mt-5 max-[359px]:block min-[360px]:hidden">
-                <ThemeSelector />
+                <ThemeToggle />
               </div>
             </SheetHeader>
             <nav
