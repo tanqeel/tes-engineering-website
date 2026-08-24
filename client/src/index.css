@@ -513,6 +513,16 @@ html {
     transform: scale(0.97);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .tes-site a[href]:not(.tes-button-primary):not(.tes-button-secondary) {
+      transition: color var(--tes-duration-ui) ease;
+    }
+
+    .tes-site a[href]:not(.tes-button-primary):not(.tes-button-secondary):hover {
+      color: var(--tes-orange);
+    }
+  }
+
   .tes-sequence-dot {
     width: 2rem;
     height: 0.375rem;

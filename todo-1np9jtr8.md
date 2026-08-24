@@ -33,7 +33,11 @@
 - [x] Update Home regression coverage and validate default versus hover states at desktop and mobile widths.
 - [x] Checkpoint, auto-publish, verify, and deliver the permanent Home hover-only correction.
 - [x] Remove the Home hero Live project context field-sheet box while preserving the remaining hero content and responsive layout.
-- [ ] Validate the revised Home hero on desktop and mobile, then publish and verify the permanent update.
-- [ ] Deliver the verified permanent TES website link for the Home field-sheet removal.
+- [x] Validate the revised Home hero on desktop and mobile, then publish and verify the permanent update.
+- [x] Deliver the verified permanent TES website link for the Home field-sheet removal.
 - [x] Give the Home hero image distinct, more visible dark and light theme overlay treatments while preserving readable copy.
-- [ ] Validate Home hero image visibility, text contrast, and responsive layout in both themes before publication.
+- [x] Validate Home hero image visibility, text contrast, and responsive layout in both themes before publication.
+- [x] Add a consistent orange-on-hover text treatment across desktop TES text links and textual interaction surfaces while retaining original resting colors.
+- [x] Preserve button, active navigation, focus-visible, touch, and contrast behavior through scoped hover exceptions.
+- [ ] Validate the global text-hover interaction across themes, desktop, and mobile, then publish and verify the permanent update.
+- [ ] Deliver the verified permanent TES website link for the global text-hover update.

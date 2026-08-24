@@ -18,6 +18,9 @@ describe("TES headline hover treatment", () => {
     expect(stylesheet).toContain("color: var(--tes-on-inverse)");
     expect(stylesheet).toContain(".tes-home-hero-overlay");
     expect(stylesheet).toContain(".light .tes-home-hero-overlay");
+    expect(stylesheet).toContain(
+      ".tes-site a[href]:not(.tes-button-primary):not(.tes-button-secondary):hover"
+    );
     expect(stylesheet).toContain("::selection");
   });
 });
