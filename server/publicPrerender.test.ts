@@ -54,6 +54,9 @@ describe("public semantic fallback helpers", () => {
     expect(head).toContain("A &lt; B");
     expect(head).toContain("https://tes.example/projects/example");
     expect(head).toContain('"@type":"Organization"');
+    expect(head).toContain('"@type":"WebSite"');
+    expect(head).toContain('"@type":"WebPage"');
+    expect(head).toContain('"@id":"https://tes.example/projects/example"');
   });
 
   it("renders the twelve-service index as a successful public route", async () => {

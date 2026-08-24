@@ -60,5 +60,9 @@
 - [x] Audit current public routes, crawl directives, metadata, and raw HTML exposure for search-engine readiness.
 - [x] Enable indexation, generate sitemap and robots directives, and add crawler-ready public rendering without altering approved visual behavior.
 - [x] Validate public crawl outputs and document the initial evidence-based SEO findings and data limitations.
-- [ ] Checkpoint, publish, and verify the permanent crawlability and SEO foundation update.
-- [ ] Deliver the live SEO update and clear options for ongoing performance monitoring and optimization.
+- [x] Checkpoint, publish, and verify the permanent crawlability and SEO foundation update.
+- [x] Deliver the live SEO update and clear options for ongoing performance monitoring and optimization.
+- [x] Identify every remaining no-cost SEO action that can be completed without paid tools or recurring automation.
+- [x] Implement and validate any evidence-supported no-cost on-site SEO improvements that preserve approved TES behavior.
+- [x] Create a free manual SEO monitoring and optimization workflow using Google Search Console, Bing Webmaster Tools, and on-demand review checkpoints.
+- [ ] Publish verified zero-cost SEO workflow updates and provide the user the required free account-connection steps.

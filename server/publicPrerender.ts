@@ -282,11 +282,32 @@ export function buildPublicHead(fallback: PublicFallback, origin: string) {
   const robots = fallback.noindex ? "noindex,follow" : "index,follow";
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Top Engineering Solutions",
-    alternateName: "TES",
-    description: DEFAULT_DESCRIPTION,
-    areaServed: ["United States", "Australia", "New Zealand", "United Kingdom"],
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${origin}/#organization`,
+        name: "Top Engineering Solutions",
+        alternateName: "TES",
+        description: DEFAULT_DESCRIPTION,
+        areaServed: ["United States", "Australia", "New Zealand", "United Kingdom"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        url: origin,
+        name: "TES Engineering",
+        publisher: { "@id": `${origin}/#organization` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+        url: canonicalUrl,
+        name: fallback.title,
+        description: fallback.description,
+        isPartOf: { "@id": `${origin}/#website` },
+        about: { "@id": `${origin}/#organization` },
+      },
+    ],
   });
   return `<title>${escapeHtml(fallback.title)}</title><meta name="description" content="${escapeHtml(fallback.description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${escapeHtml(canonicalUrl)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Top Engineering Solutions"><meta property="og:title" content="${escapeHtml(fallback.title)}"><meta property="og:description" content="${escapeHtml(fallback.description)}"><meta property="og:url" content="${escapeHtml(canonicalUrl)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escapeHtml(fallback.title)}"><meta name="twitter:description" content="${escapeHtml(fallback.description)}"><script type="application/ld+json">${jsonLd.replace(/</g, "\\u003c")}</script>`;
 }
