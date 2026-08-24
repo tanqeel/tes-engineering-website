@@ -10,4 +10,5 @@
 - [x] Validate twelve service cards in both themes and responsive layouts: desktop uses the existing two-column grid, mobile uses a readable single-column stack, and neither view shows horizontal overflow.
 - [ ] Create an auto-published production checkpoint and confirm the permanent site serves the twelve-service release.
 - [ ] Deliver the verified permanent TES website link for the twelve-service update.
-- [ ] Add full catalogue regression coverage and retry the permanent publication after the service route returned a temporary maintenance response.
+- [x] Add full catalogue regression coverage and prepare the final permanent-publication retry after the service route returned a temporary maintenance response.
+- [x] Ensure direct public /services and new service-detail routes resolve from the server-side fallback catalogue.

@@ -83,6 +83,28 @@ export async function renderPublicFallback(
     };
   }
 
+  if (path === "/services") {
+    const services = await listPublishedServices();
+    const serviceList = services
+      .map(
+        service =>
+          `<li><a href="/services/${encodeURIComponent(service.slug)}">${escapeHtml(service.name)}</a></li>`
+      )
+      .join("");
+    return {
+      html: pageShell(
+        "Steelwork support, from coordinated scope to fabrication data.",
+        "Explore the twelve TES services, from structural steel design and modelling through detailing, fabrication data, quantity information, and project support.",
+        `<h2>TES services</h2><ul>${serviceList}</ul>`
+      ),
+      title: "Services | TES Engineering",
+      description:
+        "Explore the twelve TES structural steel services, including design, modelling, detailing, fabrication data, quantity information, and project support.",
+      canonicalPath: path,
+      status: 200,
+    };
+  }
+
   if (path === "/projects") {
     if (projects)
       return {

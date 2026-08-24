@@ -8,7 +8,7 @@ export type PublicService = {
 
 /**
  * Controlled public TES service taxonomy used whenever the optional database
- * catalogue is unavailable. Keep this aligned with the six published service
+ * catalogue is unavailable. Keep this aligned with the twelve published service
  * routes and the public home-page service order.
  */
 export const publicServiceCatalog: readonly PublicService[] = [
@@ -59,5 +59,53 @@ export const publicServiceCatalog: readonly PublicService[] = [
     summary:
       "Steel cost-estimation and procurement support that brings quantity, material, and scope information into a clear decision-making context.",
     position: 6,
+  },
+  {
+    id: 7,
+    slug: "connection-detailing",
+    name: "Connection Detailing",
+    summary:
+      "Connection-detailing support organized around the members, plates, bolts, welds, and coordinated information that define how steel components come together.",
+    position: 7,
+  },
+  {
+    id: 8,
+    slug: "general-arrangement-erection-drawings",
+    name: "General Arrangement & Erection Drawings",
+    summary:
+      "General-arrangement and erection drawing support that communicates layout, assembly relationships, references, and agreed steelwork information for site coordination.",
+    position: 8,
+  },
+  {
+    id: 9,
+    slug: "fabrication-drawings",
+    name: "Fabrication Drawings",
+    summary:
+      "Fabrication drawing support that organizes part, assembly, material, and connection context into clear outputs for production review.",
+    position: 9,
+  },
+  {
+    id: 10,
+    slug: "as-built-drawings",
+    name: "As-Built Drawings",
+    summary:
+      "As-built drawing support that updates agreed technical records to reflect supplied completed-condition information for steelwork documentation.",
+    position: 10,
+  },
+  {
+    id: 11,
+    slug: "bom-material-lists",
+    name: "BOM & Material Lists",
+    summary:
+      "Bill-of-material and material-list support that turns agreed drawing or model information into organized steelwork material records.",
+    position: 11,
+  },
+  {
+    id: 12,
+    slug: "full-trade-takeoffs",
+    name: "Full Trade Takeoffs",
+    summary:
+      "Full trade takeoff support that organizes agreed steelwork quantities into structured, reviewable information for estimating and scope decisions.",
+    position: 12,
   },
 ] as const;
