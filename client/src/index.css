@@ -304,28 +304,8 @@ html {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .tes-display::before {
-      position: absolute;
-      z-index: -1;
-      inset: -0.04em -0.08em;
-      transform: scaleX(0.04);
-      transform-origin: left center;
-      opacity: 0;
-      background: var(--tes-orange);
-      content: "";
-      transition:
-        transform 360ms cubic-bezier(0.23, 1, 0.32, 1),
-        opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .tes-display:hover::before {
-      transform: scaleX(1);
-      opacity: 1;
-    }
-
     .tes-display:hover {
-      color: var(--tes-deep);
-      transition: color 170ms cubic-bezier(0.23, 1, 0.32, 1);
+      color: var(--tes-orange);
     }
   }
 
@@ -350,7 +330,7 @@ html {
 
   .tes-inverse-copy .tes-display:hover,
   .tes-inverse-surface .tes-display:hover {
-    color: var(--tes-deep);
+    color: var(--tes-orange);
   }
 
   .tes-grid-surface {
@@ -514,12 +494,70 @@ html {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .tes-site a[href]:not(.tes-button-primary):not(.tes-button-secondary) {
+    .tes-site :where(
+      a,
+      button,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      span,
+      li,
+      dt,
+      dd,
+      label,
+      legend,
+      figcaption,
+      blockquote,
+      small,
+      strong,
+      em,
+      .tes-eyebrow,
+      .tes-hero-coordinate,
+      .tes-route-code
+    ):not(.tes-icon-control):not(.tes-button-primary):not(.tes-button-secondary) {
       transition: color var(--tes-duration-ui) ease;
     }
 
-    .tes-site a[href]:not(.tes-button-primary):not(.tes-button-secondary):hover {
-      color: var(--tes-orange);
+    .tes-site :where(
+      a,
+      button,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      span,
+      li,
+      dt,
+      dd,
+      label,
+      legend,
+      figcaption,
+      blockquote,
+      small,
+      strong,
+      em,
+      .tes-eyebrow,
+      .tes-hero-coordinate,
+      .tes-route-code
+    ):not(.tes-icon-control):not(.tes-button-primary):not(.tes-button-secondary):hover {
+      color: var(--tes-orange) !important;
+    }
+
+    .tes-site .tes-button-primary,
+    .tes-site .tes-button-primary :where(*) {
+      color: var(--tes-deep) !important;
+    }
+
+    .tes-site .tes-button-secondary,
+    .tes-site .tes-button-secondary :where(*) {
+      color: inherit !important;
     }
   }
 

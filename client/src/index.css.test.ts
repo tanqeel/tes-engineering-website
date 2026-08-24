@@ -7,20 +7,22 @@ const stylesheet = readFileSync(
   "utf8"
 );
 
-describe("TES headline hover treatment", () => {
-  it("applies the orange display-heading highlight only for precise pointer hover", () => {
+describe("TES text hover treatment", () => {
+  it("applies the orange display-heading text treatment only for precise pointer hover", () => {
     expect(stylesheet).toContain("@media (hover: hover) and (pointer: fine)");
-    expect(stylesheet).toContain(".tes-display:hover::before");
-    expect(stylesheet).toContain("background: var(--tes-orange)");
-    expect(stylesheet).toContain("inset: -0.04em -0.08em");
-    expect(stylesheet).toContain("color: var(--tes-deep)");
+    expect(stylesheet).toContain(".tes-display:hover");
+    expect(stylesheet).toContain("color: var(--tes-orange)");
+    expect(stylesheet).not.toContain(".tes-display:hover::before");
     expect(stylesheet).toContain(".tes-inverse-copy .tes-display {");
     expect(stylesheet).toContain("color: var(--tes-on-inverse)");
     expect(stylesheet).toContain(".tes-home-hero-overlay");
     expect(stylesheet).toContain(".light .tes-home-hero-overlay");
-    expect(stylesheet).toContain(
-      ".tes-site a[href]:not(.tes-button-primary):not(.tes-button-secondary):hover"
-    );
+    expect(stylesheet).toContain(".tes-site :where(");
+    expect(stylesheet).toContain(".tes-route-code");
+    expect(stylesheet).toContain("color: var(--tes-orange) !important");
+    expect(stylesheet).toContain(":not(.tes-button-primary):not(.tes-button-secondary):hover");
+    expect(stylesheet).toContain(".tes-site .tes-button-primary :where(*)");
+    expect(stylesheet).toContain(".tes-site .tes-button-secondary :where(*)");
     expect(stylesheet).toContain("::selection");
   });
 });

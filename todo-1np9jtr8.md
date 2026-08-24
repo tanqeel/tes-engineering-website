@@ -39,5 +39,9 @@
 - [x] Validate Home hero image visibility, text contrast, and responsive layout in both themes before publication.
 - [x] Add a consistent orange-on-hover text treatment across desktop TES text links and textual interaction surfaces while retaining original resting colors.
 - [x] Preserve button, active navigation, focus-visible, touch, and contrast behavior through scoped hover exceptions.
-- [ ] Validate the global text-hover interaction across themes, desktop, and mobile, then publish and verify the permanent update.
-- [ ] Deliver the verified permanent TES website link for the global text-hover update.
+- [x] Validate the global text-hover interaction across themes, desktop, and mobile, then publish and verify the permanent update.
+- [x] Deliver the verified permanent TES website link for the global text-hover update.
+- [x] Expand the orange-on-hover behavior from links to all visible Home and route text on desktop fine-pointer devices.
+- [x] Protect form-entry controls, icon-only controls, CTA button surfaces, focus states, and mobile/touch readability.
+- [ ] Validate all-text hover behavior across light/dark desktop views and mobile resting states, then publish and verify permanently.
+- [ ] Deliver the verified permanent TES website link for the all-text hover update.

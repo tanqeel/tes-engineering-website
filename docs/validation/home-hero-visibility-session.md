@@ -15,3 +15,15 @@ The site-wide desktop fine-pointer rule now applies the TES orange to non-button
 The follow-up scope check confirmed both primary and secondary CTA links are excluded from the global selector, preserving their approved button hover styling. The desktop text-hover validation, source-level media-query coverage, and full quality gate complete the local interaction validation; permanent deployment verification remains pending.
 
 The Home navigation was confirmed as the active route with `aria-current="page"` and a visible navigation indicator after the global text-hover rule was added. The existing focus-visible stylesheet rule remains present. The representative footer-link hover resolves to the appropriate TES orange in both themes: `oklch(0.64 0.145 53)` in Light Mode and `oklch(0.76 0.155 53)` in Dark Mode. The rule remains constrained to `(hover: hover) and (pointer: fine)`, leaving touch/mobile text in its resting state.
+
+Checkpoint `ac885284` was auto-published and the permanent TES domain now serves the new `index-CxrBDqD-.js` bundle and `index-TxuJOrQ9.css` stylesheet. The published CSS contains the global non-button text-link hover selector with the primary and secondary button exclusions.
+
+The post-change 375×812 mobile screenshot confirms that the Home text remains in its resting colors with no horizontal overflow; the hover behavior remains guarded by the desktop fine-pointer query. A cache-bypassed retrieval of the permanent Home route also completed successfully after the new assets propagated.
+
+## All-visible-text hover validation
+
+The expanded fine-pointer rule was checked against non-link text in the Home hero. In Dark Mode, both the main heading and a paragraph transitioned to the TES orange and returned to their precise original colors after the pointer left; the orange primary CTA label remained dark for contrast. Light Mode applies its corresponding TES orange value to the same non-link heading. The post-change 375×812 screenshot confirms that the mobile view remains in its normal resting colors, with no unintended touch-hover state or horizontal overflow.
+
+The direct CTA exclusion was then revalidated after a fresh preview load. The main non-link heading changes from its resting color to the TES orange, while both primary and secondary CTA labels retain their existing readable text colors on hover. Form-entry elements and icon-only controls are not included in the scoped text selector.
+
+On the Contact page, representative input and textarea controls remained at their original text color during hover and did not match the all-text selector. A keyboard-focused text link retained the existing 2px TES-orange focus outline with a 4px offset. These checks complete the protected-control validation for the expanded hover behavior.
