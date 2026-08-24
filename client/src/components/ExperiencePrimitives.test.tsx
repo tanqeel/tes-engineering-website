@@ -124,7 +124,7 @@ describe("TES experience primitives", () => {
     );
     expect(projectMarkup).toContain('href="/projects/test-frame"');
     expect(projectMarkup).toContain("/manus-storage/test-frame.webp");
-    expect(projectMarkup).toContain("Featured project");
+    expect(projectMarkup).toContain("FEATURED DOSSIER");
     expect(projectMarkup).toContain("Interactive model available");
     expect(galleryMarkup).toContain("Selected output");
     expect(galleryMarkup).toContain('aria-pressed="true"');

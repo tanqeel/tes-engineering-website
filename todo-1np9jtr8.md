@@ -12,3 +12,13 @@
 - [x] Deliver the verified permanent TES website link for the twelve-service update.
 - [x] Add full catalogue regression coverage and prepare the final permanent-publication retry after the service route returned a temporary maintenance response.
 - [x] Ensure direct public /services and new service-detail routes resolve from the server-side fallback catalogue.
+- [x] Audit all TES public routes and reusable interaction components at desktop, tablet, and mobile widths in both themes.
+- [x] Consolidate the shared TES motion, control, and technical-hierarchy tokens while preserving approved branding, themes, service content, theme toggle, and scroll-progress indicator.
+- [x] Refine the header, mobile sheet navigation, hero, cards, workflows, filters, forms, and supporting route states for accessible touch, keyboard, and responsive use.
+- [x] Apply performance-safe motion and complete reduced-motion coverage without adding hover-dependent behavior on touch devices.
+- [x] Add or update regression coverage for high-risk UX, motion, responsiveness, and accessibility behavior.
+- [ ] Checkpoint, publish, and independently verify the permanent TES UI/UX refinement release.
+- [ ] Deliver the verified permanent TES website link for the UI/UX refinement release.
+- [x] Verify tablet and cross-theme rendering on all major routes, including no horizontal overflow and retained scroll progress.
+- [x] Verify mobile sheet open/close behavior, keyboard focus, project loading/empty/error states, and quote-form feedback states.
+- [x] Run a dedicated reduced-motion and touch-pointer audit for header, hero, cards, workflow, filters, and form controls.

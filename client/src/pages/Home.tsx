@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import EngineeringStoryMotion from "@/components/EngineeringStoryMotion";
+import EngineeringFieldLedger from "@/components/EngineeringFieldLedger";
 import LeadershipCard from "@/components/LeadershipCard";
 import ProjectCard from "@/components/ProjectCard";
 import ReviewQuote from "@/components/ReviewQuote";
@@ -201,7 +202,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.11_0.018_247_/_0.98)_0%,oklch(0.11_0.018_247_/_0.88)_42%,oklch(0.11_0.018_247_/_0.58)_100%)]" />
               <div className="tes-grid-surface absolute inset-0 opacity-55" />
             </div>
-            <div className="container relative flex min-h-[calc(100svh-4.5rem)] items-end py-12 sm:py-16 lg:py-20">
+            <div className="container relative grid min-h-[calc(100svh-4.5rem)] items-end gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.44fr)] lg:py-20">
               <div className="tes-inverse-copy max-w-4xl pb-2 lg:pb-7">
                 <div
                   className="flex flex-wrap items-center gap-x-4 gap-y-2"
@@ -241,22 +242,30 @@ export default function Home() {
                   <span>DELIVERY</span>
                 </div>
               </div>
+              <div className="hidden lg:block" data-tes-hero-reveal>
+                <EngineeringFieldLedger
+                  media={heroMedia}
+                  activeIndex={heroIndex}
+                  onSelect={setHeroIndex}
+                />
+              </div>
               <div
-                className="absolute bottom-12 right-4 flex items-center gap-2 sm:right-6 lg:bottom-20 lg:right-8"
+                className="absolute bottom-12 right-4 flex items-center gap-2 sm:right-6 lg:hidden"
                 data-tes-hero-reveal
               >
                 {heroMedia.map((media, index) => (
                   <button
                     aria-label={`Show ${media.title}`}
                     aria-pressed={index === heroIndex}
-                    className="grid size-11 place-items-center transition-transform active:scale-95 motion-reduce:transition-none"
+                    className="tes-hero-media-control grid size-11 place-items-center active:scale-95 motion-reduce:transition-none"
                     key={media.id}
                     onClick={() => setHeroIndex(index)}
                     type="button"
+                    data-active={index === heroIndex}
                   >
                     <span
                       aria-hidden="true"
-                      className={`block h-1.5 transition-all duration-500 motion-reduce:transition-none ${index === heroIndex ? "w-10 bg-[var(--tes-orange)]" : "w-4 bg-[oklch(0.92_0.018_90_/_0.48)] hover:bg-[var(--tes-surface-soft)]"}`}
+                      className={`block h-1.5 motion-reduce:transition-none ${index === heroIndex ? "bg-[var(--tes-orange)]" : "bg-[oklch(0.92_0.018_90_/_0.48)]"}`}
                     />
                   </button>
                 ))}

@@ -55,7 +55,9 @@ const stages = [
 ] as const;
 
 export default function WorkflowRail() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const activeIndex = previewIndex ?? selectedIndex;
   const activeStage = stages[activeIndex];
   const activeVisual = getCapabilityVisual(activeStage.visualSlug);
   return (
@@ -90,17 +92,19 @@ export default function WorkflowRail() {
           DELIVERY FLOW
         </div>
       </div>
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4">
+      <div
+        className="grid sm:grid-cols-2 xl:grid-cols-4"
+        onMouseLeave={() => setPreviewIndex(null)}
+      >
         {stages.map((stage, index) => (
           <button
-            className={`group min-h-40 border-b border-r border-[var(--tes-line)] p-5 text-left transition-colors focus-visible:outline-none sm:nth-[n+7]:border-b-0 xl:nth-[n+5]:border-b-0 ${activeIndex === index ? "tes-inverse-surface" : "bg-[var(--tes-surface-raised)] hover:bg-[var(--tes-inverse-surface)]"}`}
+            className={`group min-h-40 border-b border-r border-[var(--tes-line)] p-5 text-left transition-colors sm:nth-[n+7]:border-b-0 xl:nth-[n+5]:border-b-0 ${activeIndex === index ? "tes-inverse-surface" : "bg-[var(--tes-surface-raised)] hover:bg-[var(--tes-inverse-surface)]"}`}
             type="button"
-            onClick={() => setActiveIndex(index)}
-            onMouseEnter={() => setActiveIndex(index)}
-            onMouseLeave={() => setActiveIndex(0)}
-            onFocus={() => setActiveIndex(index)}
-            onBlur={() => setActiveIndex(0)}
-            aria-pressed={activeIndex === index}
+            onClick={() => setSelectedIndex(index)}
+            onMouseEnter={() => setPreviewIndex(index)}
+            onFocus={() => setPreviewIndex(index)}
+            onBlur={() => setPreviewIndex(null)}
+            aria-pressed={selectedIndex === index}
             key={stage.title}
           >
             <span className={`text-[0.61rem] font-bold tracking-[0.12em] ${activeIndex === index ? "text-[var(--tes-orange-soft)]" : "text-[var(--tes-orange)] group-hover:text-[var(--tes-orange-soft)]"}`}>

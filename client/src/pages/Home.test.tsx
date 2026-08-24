@@ -15,4 +15,11 @@ describe("homepage hero brand hierarchy", () => {
     );
     expect(source).not.toContain('<BrandMark compact tone="light" />');
   });
+
+  it("uses the engineering field ledger on desktop and compact media controls on smaller screens", () => {
+    expect(source).toContain('import EngineeringFieldLedger from "@/components/EngineeringFieldLedger"');
+    expect(source).toContain("<EngineeringFieldLedger");
+    expect(source).toContain('className="hidden lg:block"');
+    expect(source).toContain("tes-hero-media-control");
+  });
 });

@@ -20,4 +20,13 @@ describe("QuoteForm enquiry handoff", () => {
       "activate it from the first provider email"
     );
   });
+
+  it("announces validation and submission states while preserving explicit field labels", () => {
+    expect(componentSource).toContain("aria-busy={submitQuote.isPending}");
+    expect(componentSource).toContain('role="status"');
+    expect(componentSource).toContain('aria-live="polite"');
+    expect(componentSource).toContain('role="alert"');
+    expect(componentSource).toContain("cloneElement(children");
+    expect(componentSource).toContain('htmlFor={fieldId}');
+  });
 });

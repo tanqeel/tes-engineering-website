@@ -13,6 +13,8 @@ describe("WorkflowVisualSequence", () => {
     expect(markup).toContain("Detail package");
     expect(markup).toContain("Fabrication data");
     expect(markup).toContain("Pause workflow visual sequence");
+    expect(markup).toContain("tes-sequence-dot");
+    expect(markup).toContain("tes-icon-control");
     expect(markup).not.toContain("<video");
   });
 });

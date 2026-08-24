@@ -6,6 +6,13 @@ import {
   summarizePublicProjectLibrary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const projectIndexSource = readFileSync(
+  fileURLToPath(new URL("./ProjectsIndex.tsx", import.meta.url)),
+  "utf8"
+);
 
 const publishedProject: PublicLibraryProject = {
   slug: "the-place-tukwila",
@@ -33,11 +40,26 @@ describe("project index presentation states", () => {
     expect(publishedMarkup).toContain(
       "/manus-storage/tukwila-isometric-steel-frame_2893d1cd.webp"
     );
-    expect(publishedMarkup).toContain("Featured project");
+    expect(publishedMarkup).toContain("FEATURED DOSSIER");
+    expect(publishedMarkup).toContain("PROJECT TYPE / CANOPY / SECONDARY STEEL");
+    expect(publishedMarkup).toContain("0 PUBLIC OUTPUTS");
+    expect(publishedMarkup).toContain("Open dossier");
     expect(publishedMarkup).toContain("Steel detailing · Shop drawings");
     expect(publishedMarkup).not.toContain("archiveRoot");
     expect(publishedMarkup).not.toContain(".dwg");
     expect(publishedMarkup).not.toContain(".ifc");
+  });
+
+  it("labels records without released imagery as controlled public-safe dossier states", () => {
+    const fallbackMarkup = renderToStaticMarkup(
+      <ProjectCard
+        project={{ ...publishedProject, imageUrl: null, tier: "representative" }}
+      />
+    );
+
+    expect(fallbackMarkup).toContain("PUBLIC-SAFE STATE");
+    expect(fallbackMarkup).toContain("SERVICE-LINKED DOSSIER");
+    expect(fallbackMarkup).toContain("public-safe preview has not been released");
   });
 
   it("summarizes only approved public fields for archive-wide discovery cues", () => {
@@ -56,5 +78,13 @@ describe("project index presentation states", () => {
       projectCount: 2,
       projectTypes: ["Canopy / secondary steel", "Mezzanine"],
     });
+  });
+
+  it("keeps project filters touch-safe and announces narrowed results", () => {
+    expect(projectIndexSource).toContain('role="search"');
+    expect(projectIndexSource).toContain('aria-controls="project-library-results"');
+    expect(projectIndexSource).toContain('role="status"');
+    expect(projectIndexSource).toContain('aria-live="polite"');
+    expect(projectIndexSource).toContain("min-h-11");
   });
 });

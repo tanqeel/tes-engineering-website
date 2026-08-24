@@ -14,7 +14,7 @@ import {
   MessageCircle,
   Send,
 } from "lucide-react";
-import { useState } from "react";
+import { cloneElement, useId, useState, type ReactElement } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -86,6 +86,7 @@ export default function QuoteForm() {
       className="space-y-6"
       onSubmit={form.handleSubmit(onSubmit)}
       noValidate
+      aria-busy={submitQuote.isPending}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name" error={form.formState.errors.name?.message}>
@@ -161,13 +162,17 @@ export default function QuoteForm() {
         </span>
       </label>
       {form.formState.errors.consentToPrivacy?.message && (
-        <p className="text-xs text-[var(--tes-orange-soft)]">
+        <p className="text-xs text-[var(--tes-orange-soft)]" role="alert">
           {form.formState.errors.consentToPrivacy.message}
         </p>
       )}
 
       {success && handoff && (
-        <div className="border border-[var(--tes-cyan)] bg-[oklch(0.3_0.05_205_/_0.25)] p-4 text-sm text-[var(--tes-on-surface)]">
+        <div
+          className="border border-[var(--tes-cyan)] bg-[oklch(0.3_0.05_205_/_0.25)] p-4 text-sm text-[var(--tes-on-surface)]"
+          role="status"
+          aria-live="polite"
+        >
           <p className="flex items-start gap-2">
             <CheckCircle2
               className="mt-0.5 size-4 shrink-0 text-[var(--tes-cyan)]"
@@ -229,7 +234,10 @@ export default function QuoteForm() {
         </div>
       )}
       {submitQuote.error && (
-        <p className="flex items-center gap-2 border border-[var(--tes-orange)] bg-[oklch(0.32_0.06_45_/_0.2)] p-3 text-sm text-[var(--tes-on-surface)]">
+        <p
+          className="flex items-center gap-2 border border-[var(--tes-orange)] bg-[oklch(0.32_0.06_45_/_0.2)] p-3 text-sm text-[var(--tes-on-surface)]"
+          role="alert"
+        >
           <AlertCircle
             className="size-4 text-[var(--tes-orange)]"
             aria-hidden="true"
@@ -263,21 +271,38 @@ function Field({
   label: string;
   error?: string;
   className?: string;
-  children: React.ReactNode;
+  children: ReactElement<{
+    id?: string;
+    "aria-describedby"?: string;
+    "aria-invalid"?: boolean;
+  }>;
 }) {
+  const fieldId = useId();
+  const errorId = `${fieldId}-error`;
   return (
-    <label className={`block ${className}`}>
-      <span className="mb-2 block text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-muted)]">
+    <div className={`block ${className}`}>
+      <label
+        className="mb-2 block text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-muted)]"
+        htmlFor={fieldId}
+      >
         {label}
-      </span>
+      </label>
       <span className="block [&_input]:w-full [&_input]:border [&_input]:border-[var(--tes-line)] [&_input]:bg-[var(--tes-surface)] [&_input]:px-3 [&_input]:py-3 [&_input]:text-sm [&_input]:text-[var(--tes-on-surface)] [&_input]:outline-none [&_input:focus]:border-[var(--tes-cyan)] [&_select]:w-full [&_select]:border [&_select]:border-[var(--tes-line)] [&_select]:bg-[var(--tes-surface)] [&_select]:px-3 [&_select]:py-3 [&_select]:text-sm [&_select]:text-[var(--tes-on-surface)] [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:border [&_textarea]:border-[var(--tes-line)] [&_textarea]:bg-[var(--tes-surface)] [&_textarea]:px-3 [&_textarea]:py-3 [&_textarea]:text-sm [&_textarea]:leading-6 [&_textarea]:text-[var(--tes-on-surface)] [&_textarea]:outline-none [&_textarea:focus]:border-[var(--tes-cyan)]">
-        {children}
+        {cloneElement(children, {
+          id: fieldId,
+          "aria-describedby": error ? errorId : undefined,
+          "aria-invalid": Boolean(error),
+        })}
       </span>
       {error && (
-        <span className="mt-1 block text-xs text-[var(--tes-orange-soft)]">
+        <span
+          className="mt-1 block text-xs text-[var(--tes-orange-soft)]"
+          id={errorId}
+          role="alert"
+        >
           {error}
         </span>
       )}
-    </label>
+    </div>
   );
 }

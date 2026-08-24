@@ -32,7 +32,7 @@ function ThemeToggle() {
   return (
     <button
       aria-label={`Switch to ${nextThemeLabel} theme`}
-      className="grid size-11 place-items-center border border-[var(--tes-header-line)] bg-[var(--tes-header-control)] text-[var(--tes-header-foreground)] transition-colors hover:border-[var(--tes-orange)] hover:text-[var(--tes-orange)]"
+      className="tes-icon-control"
       onClick={() => toggleTheme?.()}
       type="button"
     >
@@ -147,6 +147,7 @@ export default function SiteHeader() {
               onFocus={() => setFocusedId(item.id)}
               onMouseEnter={() => setHoveredId(item.id)}
               onClick={item.id === "home" ? handleHomeNavigation : undefined}
+              aria-current={activeId === item.id ? "page" : undefined}
               ref={node => {
                 linkRefs.current[item.id] = node ?? undefined;
               }}
@@ -183,7 +184,7 @@ export default function SiteHeader() {
         <Sheet>
           <SheetTrigger asChild>
             <button
-              className="grid size-11 place-items-center border border-[var(--tes-header-line)] bg-[var(--tes-header-control)] text-[var(--tes-header-foreground)] lg:hidden"
+              className="tes-icon-control lg:hidden"
               type="button"
             >
               <Menu className="size-5" aria-hidden="true" />

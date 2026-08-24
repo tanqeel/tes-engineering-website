@@ -54,6 +54,11 @@
   --tes-orange-soft: oklch(0.85 0.105 61);
   --tes-line: oklch(0.62 0.055 213 / 38%);
   --tes-grid: oklch(0.69 0.075 207 / 12%);
+  --tes-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --tes-ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --tes-duration-press: 140ms;
+  --tes-duration-ui: 180ms;
+  --tes-duration-panel: 260ms;
 
   /* Default TES dark hierarchy: canvas → surface → raised technical panel. */
   --tes-canvas: var(--tes-deep);
@@ -302,8 +307,11 @@ html {
     .tes-display::before {
       position: absolute;
       z-index: -1;
-      inset: -0.04em -0.08em;
-      transform: scaleX(0.04);
+      right: 0;
+      bottom: -0.12em;
+      left: 0;
+      height: 0.11em;
+      transform: scaleX(0.16);
       transform-origin: left center;
       opacity: 0;
       background: var(--tes-orange);
@@ -319,8 +327,7 @@ html {
     }
 
     .tes-display:hover {
-      color: var(--tes-deep);
-      transition: color 170ms cubic-bezier(0.23, 1, 0.32, 1);
+      color: inherit;
     }
   }
 
@@ -398,18 +405,16 @@ html {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     transition:
-      transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
-      background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
-      border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      transform var(--tes-duration-press) var(--tes-ease-out),
+      background-color var(--tes-duration-ui) ease,
+      border-color var(--tes-duration-ui) ease,
+      color var(--tes-duration-ui) ease,
+      box-shadow var(--tes-duration-ui) ease;
   }
 
   .tes-button-primary {
     background: var(--tes-orange);
     color: var(--tes-deep);
-  }
-
-  .tes-button-primary:hover {
-    background: var(--tes-orange-soft);
   }
 
   .tes-button-secondary {
@@ -418,14 +423,21 @@ html {
     color: var(--tes-on-surface);
   }
 
-  .tes-button-secondary:hover {
-    border-color: var(--tes-cyan);
-    background: var(--tes-surface-technical);
-  }
-
   .tes-button-primary:active,
   .tes-button-secondary:active {
     transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tes-button-primary:hover {
+      background: var(--tes-orange-soft);
+      box-shadow: 0 0.75rem 1.8rem color-mix(in oklch, var(--tes-orange) 18%, transparent);
+    }
+
+    .tes-button-secondary:hover {
+      border-color: var(--tes-cyan);
+      background: var(--tes-surface-technical);
+    }
   }
 
   .tes-nav-indicator {
@@ -437,9 +449,8 @@ html {
     background: var(--tes-orange);
     pointer-events: none;
     transition:
-      transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
-      width 240ms cubic-bezier(0.23, 1, 0.32, 1),
-      opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      transform var(--tes-duration-panel) var(--tes-ease-out),
+      opacity var(--tes-duration-ui) ease;
   }
 
   .tes-focus:focus-visible,
@@ -447,6 +458,70 @@ html {
   button:focus-visible {
     outline: 2px solid var(--tes-orange);
     outline-offset: 4px;
+  }
+
+  .tes-route-code {
+    display: inline-flex;
+    min-height: 1.8rem;
+    align-items: center;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--tes-line);
+    background: color-mix(in oklch, var(--tes-surface-raised) 72%, transparent);
+    color: var(--tes-muted);
+    font-size: 0.57rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .tes-icon-control {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid var(--tes-header-line);
+    background: var(--tes-header-control);
+    color: var(--tes-header-foreground);
+    transition:
+      transform var(--tes-duration-press) var(--tes-ease-out),
+      border-color var(--tes-duration-ui) ease,
+      background-color var(--tes-duration-ui) ease,
+      color var(--tes-duration-ui) ease;
+  }
+
+  .tes-icon-control:active {
+    transform: scale(0.97);
+  }
+
+  .tes-sequence-dot {
+    width: 2rem;
+    height: 0.375rem;
+    transform: scaleX(0.28);
+    transform-origin: left center;
+    opacity: 0.56;
+    background: color-mix(in oklch, var(--tes-surface-soft) 62%, transparent);
+    transition:
+      transform var(--tes-duration-panel) var(--tes-ease-out),
+      opacity var(--tes-duration-ui) ease,
+      background-color var(--tes-duration-ui) ease;
+  }
+
+  .tes-sequence-dot[data-active="true"] {
+    transform: scaleX(1);
+    opacity: 1;
+    background: var(--tes-orange);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tes-icon-control:hover {
+      border-color: var(--tes-cyan);
+      color: var(--tes-cyan);
+    }
+
+    .tes-sequence-dot:hover {
+      opacity: 1;
+      background: var(--tes-surface-soft);
+    }
   }
 
   .tes-tech-card {
@@ -673,18 +748,33 @@ html {
   .tes-hero-media {
     opacity: 0;
     transform: scale(1.045);
-    filter: saturate(0.74) contrast(1.07) blur(1.5px);
+    filter: saturate(0.78) contrast(1.06);
     transition:
-      opacity 1100ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 1800ms cubic-bezier(0.23, 1, 0.32, 1),
-      filter 1100ms cubic-bezier(0.23, 1, 0.32, 1);
-    will-change: opacity, transform, filter;
+      opacity 700ms var(--tes-ease-out),
+      transform 1200ms var(--tes-ease-move);
+    will-change: opacity, transform;
   }
 
   .tes-hero-media[data-active="true"] {
     opacity: 1;
     transform: scale(1);
-    filter: saturate(0.78) contrast(1.06) blur(0);
+  }
+
+  .tes-hero-media-control > span {
+    width: 2.5rem;
+    transform: scaleX(0.38);
+    transform-origin: left center;
+    opacity: 0.58;
+    transition:
+      transform var(--tes-duration-panel) var(--tes-ease-out),
+      opacity var(--tes-duration-ui) ease,
+      background-color var(--tes-duration-ui) ease;
+  }
+
+  .tes-hero-media-control[data-active="true"] > span {
+    transform: scaleX(1);
+    opacity: 1;
+    background: var(--tes-orange);
   }
 
   .tes-entrance {

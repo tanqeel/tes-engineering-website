@@ -81,8 +81,8 @@ export default function WorkflowVisualSequence() {
             alt={slide.visual.alt}
             className={
               index === activeIndex
-                ? "absolute inset-0 size-full scale-100 object-cover opacity-100 transition-[opacity,transform] duration-700 ease-out"
-                : "absolute inset-0 size-full scale-105 object-cover opacity-0 transition-[opacity,transform] duration-700 ease-out"
+                ? "absolute inset-0 size-full scale-100 object-cover opacity-100 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none"
+                : "absolute inset-0 size-full scale-105 object-cover opacity-0 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none"
             }
             key={slide.id}
             loading={index === 0 ? "eager" : "lazy"}
@@ -116,21 +116,18 @@ export default function WorkflowVisualSequence() {
                 <button
                   aria-label={`Show ${slide.title}`}
                   aria-pressed={index === activeIndex}
-                  className={
-                    index === activeIndex
-                      ? "h-1.5 w-8 bg-[var(--tes-orange)] transition-[width,background-color] duration-200"
-                      : "size-1.5 bg-[var(--tes-surface-soft)]/50 transition-colors duration-200 hover:bg-[var(--tes-surface-soft)]"
-                  }
+                  className="tes-sequence-dot"
                   key={slide.id}
                   onClick={() => selectSlide(index)}
                   type="button"
+                  data-active={index === activeIndex}
                 />
               ))}
             </div>
             <div className="flex items-center gap-2">
               <button
                 aria-label="Show previous workflow visual"
-                className="grid size-10 place-items-center border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)] transition-colors hover:border-[var(--tes-accent-on-inverse)]"
+                className="tes-icon-control border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)]"
                 onClick={() => moveSlide(-1)}
                 type="button"
               >
@@ -142,7 +139,7 @@ export default function WorkflowVisualSequence() {
                     ? "Pause workflow visual sequence"
                     : "Play workflow visual sequence"
                 }
-                className="grid size-10 place-items-center border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)] transition-colors hover:border-[var(--tes-accent-on-inverse)]"
+                className="tes-icon-control border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)]"
                 onClick={() => setIsPlaying(playing => !playing)}
                 type="button"
               >
@@ -154,7 +151,7 @@ export default function WorkflowVisualSequence() {
               </button>
               <button
                 aria-label="Show next workflow visual"
-                className="grid size-10 place-items-center border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)] transition-colors hover:border-[var(--tes-accent-on-inverse)]"
+                className="tes-icon-control border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)]"
                 onClick={() => moveSlide(1)}
                 type="button"
               >

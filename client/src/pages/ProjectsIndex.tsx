@@ -104,8 +104,8 @@ export default function ProjectsIndex() {
             </div>
           </section>
         )}
-        <section className="container py-12 lg:py-16">
-          <div className="grid gap-4 border border-[var(--tes-line)] bg-[var(--tes-surface)] p-4 lg:grid-cols-[1fr_0.55fr_auto] lg:items-center">
+        <section className="container py-12 lg:py-16" aria-label="Project library filters">
+          <div className="grid gap-4 border border-[var(--tes-line)] bg-[var(--tes-surface)] p-4 lg:grid-cols-[1fr_0.55fr_auto] lg:items-center" role="search">
             <label className="flex min-h-11 items-center gap-3 border border-[var(--tes-line)] bg-[var(--tes-surface-raised)] px-3">
               <Search
                 className="size-4 text-[var(--tes-cyan)]"
@@ -115,6 +115,7 @@ export default function ProjectsIndex() {
               <input
                 className="w-full bg-transparent text-sm text-[var(--tes-on-surface)] outline-none placeholder:text-[var(--tes-muted)]"
                 placeholder="Search projects, project types, or services"
+                aria-controls="project-library-results"
                 value={query}
                 onChange={event => setQuery(event.target.value)}
               />
@@ -134,14 +135,18 @@ export default function ProjectsIndex() {
                 ))}
               </select>
             </label>
-            <div className="flex items-center justify-end gap-2 px-2 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]">
+            <div
+              className="flex items-center justify-end gap-2 px-2 text-[0.63rem] font-bold tracking-[0.12em] text-[var(--tes-cyan)]"
+              role="status"
+              aria-live="polite"
+            >
               <Filter className="size-4" aria-hidden="true" /> {filtered.length}{" "}
               PROJECTS
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
-              className={`border px-4 py-2 text-[0.62rem] font-bold tracking-[0.12em] transition-colors ${
+              className={`min-h-11 border px-4 py-2 text-[0.62rem] font-bold tracking-[0.12em] transition-colors active:scale-[0.97] ${
                 modelOnly
                   ? "border-[var(--tes-orange)] bg-[var(--tes-orange)] text-[var(--tes-deep)]"
                   : "border-[var(--tes-line)] text-[var(--tes-muted)] hover:border-[var(--tes-cyan)] hover:text-[var(--tes-on-surface)]"
@@ -174,7 +179,7 @@ export default function ProjectsIndex() {
               search term.
             </div>
           ) : (
-            <div className="space-y-16">
+            <div className="space-y-16" id="project-library-results">
               <div>
                 <SectionIntro
                   eyebrow="Featured projects"

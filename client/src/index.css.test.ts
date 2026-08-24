@@ -58,4 +58,12 @@ describe("TES mobile touch hardening", () => {
     expect(stylesheet).toContain("img,\n  video,\n  iframe");
     expect(stylesheet).toContain("max-width: 100%");
   });
+
+  it("defines a centralized performance-safe TES motion vocabulary", () => {
+    expect(stylesheet).toContain("--tes-ease-out:");
+    expect(stylesheet).toContain("--tes-ease-move:");
+    expect(stylesheet).toContain("--tes-duration-press:");
+    expect(stylesheet).toContain("--tes-duration-ui:");
+    expect(stylesheet).toContain('.tes-hero-media-control[data-active="true"]');
+  });
 });
