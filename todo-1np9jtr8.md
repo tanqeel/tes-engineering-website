@@ -24,8 +24,11 @@
 - [x] Run a dedicated reduced-motion and touch-pointer audit for header, hero, cards, workflow, filters, and form controls.
 - [x] Restore the full orange homepage hero headline panel with dark precision typography, matching the approved prior treatment.
 - [x] Validate the restored hero panel on desktop and mobile without changing other TES UI/UX refinements.
-- [ ] Checkpoint, publish, verify, and deliver the permanent TES hero-panel restoration.
+- [x] Checkpoint, publish, verify, and deliver the permanent TES hero-panel restoration.
 - [x] Identify every heading and display treatment changed during the UI/UX refinement that should return to the prior orange precision-panel style.
 - [x] Restore the approved orange-panel heading treatment across all identified TES components without changing unrelated refinements.
 - [x] Validate affected desktop and mobile routes, then checkpoint, publish, and verify the permanent global restoration.
-- [ ] Deliver the verified permanent TES website link for the global heading restoration.
+- [x] Deliver the verified permanent TES website link for the global heading restoration.
+- [x] Remove the permanent orange panel from the Home hero title while retaining the shared fine-pointer hover-only orange treatment.
+- [x] Update Home regression coverage and validate default versus hover states at desktop and mobile widths.
+- [ ] Checkpoint, auto-publish, verify, and deliver the permanent Home hover-only correction.

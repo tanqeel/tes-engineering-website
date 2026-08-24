@@ -344,6 +344,10 @@ html {
     color: var(--tes-muted-on-inverse);
   }
 
+  .tes-inverse-copy .tes-display {
+    color: var(--tes-on-inverse);
+  }
+
   .tes-inverse-copy .tes-display:hover,
   .tes-inverse-surface .tes-display:hover {
     color: var(--tes-deep);

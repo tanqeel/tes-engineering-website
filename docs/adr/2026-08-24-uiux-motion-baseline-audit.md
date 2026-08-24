@@ -48,3 +48,5 @@ The auto-published release propagated to the permanent TES domain with bundle `/
 ## Orange precision-panel restoration
 
 The global display-heading rule was returned to the previous full orange panel treatment for precise-pointer hover, with dark precision typography and the original expanding inset panel geometry. The Home hero also restores the always-visible orange title panel shown in the approved reference. Desktop and 375px screenshots of Home, Services, Projects, Process, and Contact confirmed the restored Home panel is fully visible and wraps cleanly on mobile; the remaining route headings retain their established static hierarchy and receive the restored orange treatment through the shared display-heading rule.
+
+The permanent-domain rollout was independently verified after checkpoint `df905841`. The live HTML served the new `index-CqBOH1fL.js` bundle and `index-BtbnRtgF.css` stylesheet; the stylesheet includes the restored `inset: -.04em -.08em`, `scaleX(.04)`, and dark precision foreground markers. A permanent-browser render then confirmed the orange Home title panel and retained direct theme control.
