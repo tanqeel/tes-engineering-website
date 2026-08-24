@@ -54,7 +54,26 @@ describe("SiteHeader", () => {
     expect(markup).toContain('href="/contact"');
     expect(markup).toContain("min-h-[4.75rem]");
     expect(markup).toContain("sm:min-h-20");
-    expect(markup).toContain("Color theme:");
-    expect(markup).toContain("Dark Mode");
+    expect(markup).toContain('aria-label="Switch to light theme"');
+    expect(markup).not.toContain("Color theme");
+    expect(markup).not.toContain("Default");
+  });
+
+  it("uses one direct button toggle instead of a theme selection menu", () => {
+    const source = readFileSync(
+      fileURLToPath(new URL("./SiteHeader.tsx", import.meta.url)),
+      "utf8"
+    );
+
+    expect(source).toContain("function ThemeToggle()");
+    expect(source).toContain("onClick={() => toggleTheme?.()}");
+    expect(source).toContain('const nextThemeLabel = isDark ? "light" : "dark"');
+    expect(source).toContain('<Sun className="size-[1.1rem]"');
+    expect(source).toContain('<Moon className="size-[1.05rem]"');
+    expect(source).not.toContain("DropdownMenu");
+    expect(source).not.toContain("Color theme");
+    expect(source).not.toContain("Dark Mode");
+    expect(source).not.toContain("Light Mode");
+    expect(source).not.toContain(">Default<");
   });
 });
