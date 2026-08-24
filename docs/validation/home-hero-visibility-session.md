@@ -33,3 +33,11 @@ Checkpoint `1ed36af9` was auto-published and the permanent domain now serves `in
 ## Motion enhancement validation
 
 The new shared section-reveal enhancer assigned eight non-hero Home sections to the lightweight observer flow while leaving the existing hero reveal untouched. When the Services section entered the viewport, it received `data-tes-revealed="true"`, reached full opacity, and completed its transform at the expected resting state. A reduced-motion emulation then confirmed that no shared reveal classes were added and the Services section remained fully visible immediately.
+
+Checkpoint `08aa55e2` was auto-published and the permanent site now serves `index-DwAKCnLC.js` and `index-Ca2LV_Ti.css`. The live script includes the `data-tes-revealed` marker and intersection-observer implementation. A final 375×812 capture confirms the Home hero remains readable and intact on mobile after the new motion layer.
+
+The final cross-theme runtime check confirmed that the Services reveal settles at full opacity with no residual transform in both Dark Mode and Light Mode. Together with the earlier reduced-motion emulation, this verifies the new motion layer behaves consistently across both themes while remaining disabled for reduced-motion visitors.
+
+## Mobile-first experience validation
+
+A 375px audit covered Home, Services, Projects, Process, About, Contact, and Reviews, followed by a 768px audit of the principal Home, Services, Projects, Process, and Contact flows. The layouts retained clear hierarchy with no observed horizontal overflow. On a 375px runtime check, the mobile navigation sheet exposed all seven links and a selected destination closed the sheet after navigating successfully; the Home media controls also retained their touch-sized controls and state changes. The new mobile card reveal/press feedback is limited to touch-oriented card surfaces and remains disabled when reduced motion is requested.

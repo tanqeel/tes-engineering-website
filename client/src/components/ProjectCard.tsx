@@ -54,7 +54,7 @@ export default function ProjectCard({
   const visual = getProjectVisual(project);
   const outputCount = project.outputs.length;
   return (
-    <article className="tes-project-card group overflow-hidden">
+    <article className="tes-project-card tes-mobile-motion-card group overflow-hidden">
       <a
         href={`/projects/${project.slug}`}
         className="block focus-visible:outline-none"

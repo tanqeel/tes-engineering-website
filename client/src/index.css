@@ -845,6 +845,35 @@ html {
     }
   }
 
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .tes-scroll-reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 0.8rem, 0);
+      transition:
+        opacity 360ms var(--tes-ease-out) var(--tes-reveal-delay, 0ms),
+        transform 480ms var(--tes-ease-move) var(--tes-reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .tes-scroll-reveal-item[data-tes-revealed="true"] {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+
+    .tes-mobile-motion-card {
+      transition:
+        transform var(--tes-duration-press) var(--tes-ease-out),
+        border-color var(--tes-duration-ui) ease,
+        background-color var(--tes-duration-ui) ease,
+        box-shadow var(--tes-duration-ui) ease;
+    }
+
+    .tes-mobile-motion-card:active {
+      transform: scale(0.985);
+    }
+  }
+
   .tes-hero-media-control > span {
     width: 2.5rem;
     transform: scaleX(0.38);
@@ -970,7 +999,8 @@ html {
   .tes-entrance-mark,
   .tes-entrance-tagline,
   .tes-nav-indicator,
-  .tes-scroll-reveal {
+  .tes-scroll-reveal,
+  .tes-scroll-reveal-item {
     animation: none;
     transition: none;
   }

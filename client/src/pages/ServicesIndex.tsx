@@ -43,7 +43,7 @@ export default function ServicesIndex() {
           <div className="mt-10 grid gap-px bg-[var(--tes-line)] lg:grid-cols-2">
             {services.map(([slug, detail], index) => (
               <Link
-                className="group bg-[var(--tes-surface)] p-6 transition-colors hover:bg-[var(--tes-surface-raised)] sm:p-8"
+                className="tes-mobile-motion-card group bg-[var(--tes-surface)] p-6 transition-colors hover:bg-[var(--tes-surface-raised)] sm:p-8"
                 href={`/services/${slug}`}
                 key={slug}
               >

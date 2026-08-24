@@ -24,6 +24,8 @@ describe("TES text hover treatment", () => {
     expect(stylesheet).toContain(".tes-site .tes-button-primary :where(*)");
     expect(stylesheet).toContain(".tes-site .tes-button-secondary :where(*)");
     expect(stylesheet).toContain(".tes-scroll-reveal");
+    expect(stylesheet).toContain(".tes-scroll-reveal-item");
+    expect(stylesheet).toContain(".tes-mobile-motion-card:active");
     expect(stylesheet).toContain("@media (prefers-reduced-motion: no-preference)");
     expect(stylesheet).toContain("::selection");
   });

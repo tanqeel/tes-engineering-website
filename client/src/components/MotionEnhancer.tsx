@@ -17,7 +17,13 @@ export default function MotionEnhancer() {
       document.querySelectorAll<HTMLElement>(".tes-site main > section")
     ).filter(section => !section.querySelector("[data-tes-hero-reveal]"));
 
-    if (sections.length === 0) return;
+    const mobileItems = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        ".tes-site .tes-mobile-motion-card"
+      )
+    );
+
+    if (sections.length === 0 && mobileItems.length === 0) return;
 
     const observer = new IntersectionObserver(
       entries => {
@@ -37,6 +43,15 @@ export default function MotionEnhancer() {
         `${Math.min(index * 45, 180)}ms`
       );
       observer.observe(section);
+    });
+
+    mobileItems.forEach((item, index) => {
+      item.classList.add("tes-scroll-reveal-item");
+      item.style.setProperty(
+        "--tes-reveal-delay",
+        `${Math.min((index % 4) * 55, 165)}ms`
+      );
+      observer.observe(item);
     });
 
     return () => observer.disconnect();

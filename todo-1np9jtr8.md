@@ -47,5 +47,9 @@
 - [x] Deliver the verified permanent TES website link for the all-text hover update.
 - [x] Audit current motion behavior and identify focused, complementary animation enhancements without changing approved content or layout.
 - [x] Add performance-safe motion and micro-interactions with complete reduced-motion support.
-- [ ] Validate enhanced motion across desktop, mobile, themes, and reduced-motion settings, then publish and verify permanently.
-- [ ] Deliver the verified permanent TES website link for the motion enhancement release.
+- [x] Validate enhanced motion across desktop, mobile, themes, and reduced-motion settings, then publish and verify permanently.
+- [x] Deliver the verified permanent TES website link for the motion enhancement release.
+- [x] Audit key TES routes at phone and tablet widths for touch, scroll, motion, navigation, cards, forms, and horizontal-overflow behavior.
+- [x] Add mobile-first interaction and motion refinements that preserve desktop behavior and reduced-motion accessibility.
+- [ ] Validate the complete mobile experience alongside desktop, then publish and verify the permanent update.
+- [ ] Deliver the verified permanent TES website link for the mobile-first experience update.

@@ -291,7 +291,7 @@ export default function Home() {
                 const visual = getCapabilityVisual(service.visualSlug);
                 return (
                   <a
-                    className="tes-service-card group relative isolate overflow-hidden border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--tes-orange)]"
+                    className="tes-service-card tes-mobile-motion-card group relative isolate overflow-hidden border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--tes-orange)]"
                     key={service.title}
                     href={service.href}
                   >
