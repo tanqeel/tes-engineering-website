@@ -31,6 +31,13 @@ const serviceLabels: Record<string, string> = {
   "quantity-takeoff-estimation": "Quantity Takeoff, BOQ & Material Estimation",
   "ifc-bim-coordination": "Steel Cost Estimation & Procurement Support",
   "fabrication-ready-output": "Fabrication Data & CNC Outputs",
+  "connection-detailing": "Connection Detailing",
+  "general-arrangement-erection-drawings":
+    "General Arrangement & Erection Drawings",
+  "fabrication-drawings": "Fabrication Drawings",
+  "as-built-drawings": "As-Built Drawings",
+  "bom-material-lists": "BOM & Material Lists",
+  "full-trade-takeoffs": "Full Trade Takeoffs",
 };
 
 function useProject(slug: string) {

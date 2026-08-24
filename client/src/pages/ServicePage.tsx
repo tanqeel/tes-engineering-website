@@ -151,6 +151,126 @@ export const serviceDetails: Record<
     software: ["Autodesk Advance Steel", "Tekla", "AutoCAD", "Excel"],
     reviewId: "review-01",
   },
+  "connection-detailing": {
+    name: "Connection Detailing",
+    overline: "Resolve the joint information",
+    summary:
+      "Connection-detailing support organized around the members, plates, bolts, welds, and coordinated information that define how steel components come together.",
+    deliverables: [
+      "Connection-detailing information",
+      "Member, plate, bolt, and weld context",
+      "Coordinated connection views",
+      "Technical review outputs",
+    ],
+    process: [
+      "Review connection requirements",
+      "Coordinate members and connection conditions",
+      "Develop agreed detail information",
+      "Issue the approved technical outputs",
+    ],
+    software: ["Tekla", "Autodesk Advance Steel", "AutoCAD", "Bluebeam"],
+    reviewId: "review-01",
+  },
+  "general-arrangement-erection-drawings": {
+    name: "General Arrangement & Erection Drawings",
+    overline: "Clarify layout and sequence",
+    summary:
+      "General-arrangement and erection drawing support that communicates layout, assembly relationships, references, and agreed steelwork information for site coordination.",
+    deliverables: [
+      "General arrangement drawings",
+      "Erection drawing information",
+      "Layout and member-reference context",
+      "Coordinated issue packages",
+    ],
+    process: [
+      "Confirm layout and issue scope",
+      "Organize erection and reference information",
+      "Prepare drawings for review",
+      "Issue agreed drawing outputs",
+    ],
+    software: ["AutoCAD", "Tekla", "Autodesk Advance Steel", "Bluebeam"],
+    reviewId: "review-01",
+  },
+  "fabrication-drawings": {
+    name: "Fabrication Drawings",
+    overline: "Prepare the production information",
+    summary:
+      "Fabrication drawing support that organizes part, assembly, material, and connection context into clear outputs for production review.",
+    deliverables: [
+      "Fabrication drawing packages",
+      "Part and assembly information",
+      "Material and connection references",
+      "Approved revision outputs",
+    ],
+    process: [
+      "Review fabrication scope",
+      "Develop part and assembly context",
+      "Prepare drawings for technical review",
+      "Issue the agreed production package",
+    ],
+    software: ["Autodesk Advance Steel", "Tekla", "AutoCAD", "Bluebeam"],
+    reviewId: "review-01",
+  },
+  "as-built-drawings": {
+    name: "As-Built Drawings",
+    overline: "Document the agreed completed condition",
+    summary:
+      "As-built drawing support that updates agreed technical records to reflect supplied completed-condition information for steelwork documentation.",
+    deliverables: [
+      "As-built drawing updates",
+      "Revised technical records",
+      "Completed-condition annotations",
+      "Agreed issue documentation",
+    ],
+    process: [
+      "Review supplied completed-condition information",
+      "Coordinate agreed drawing changes",
+      "Prepare updated records for review",
+      "Issue agreed as-built outputs",
+    ],
+    software: ["AutoCAD", "Bluebeam", "Tekla", "Autodesk Advance Steel"],
+    reviewId: "review-01",
+  },
+  "bom-material-lists": {
+    name: "BOM & Material Lists",
+    overline: "Organize the material information",
+    summary:
+      "Bill-of-material and material-list support that turns agreed drawing or model information into organized steelwork material records.",
+    deliverables: [
+      "Bill of materials",
+      "Material lists",
+      "Organized member and plate information",
+      "Reviewable material records",
+    ],
+    process: [
+      "Review the relevant technical information",
+      "Organize material records",
+      "Check the agreed list structure",
+      "Deliver material outputs for review",
+    ],
+    software: ["Excel", "Bluebeam", "Tekla", "Autodesk Advance Steel"],
+    reviewId: "review-08",
+  },
+  "full-trade-takeoffs": {
+    name: "Full Trade Takeoffs",
+    overline: "Measure the full trade scope",
+    summary:
+      "Full trade takeoff support that organizes agreed steelwork quantities into structured, reviewable information for estimating and scope decisions.",
+    deliverables: [
+      "Full trade takeoff information",
+      "Structured quantity schedules",
+      "Scope-led measurement records",
+      "Reviewable estimation inputs",
+    ],
+    process: [
+      "Review the relevant trade scope",
+      "Measure agreed quantity information",
+      "Organize takeoff schedules",
+      "Deliver the agreed estimation inputs",
+    ],
+    software: ["Bluebeam", "Excel", "Autodesk Advance Steel"],
+    reviewId: "review-08",
+  },
 };
 
 function useProjects() {

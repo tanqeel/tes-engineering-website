@@ -72,6 +72,48 @@ const servicePillars = [
     href: "/services/ifc-bim-coordination",
     visualSlug: "ifc-bim-coordination",
   },
+  {
+    number: "07",
+    title: "Connection Detailing",
+    body: "Connection information coordinated around members, plates, bolts, welds, and fabrication-ready technical decisions.",
+    href: "/services/connection-detailing",
+    visualSlug: "connection-detailing",
+  },
+  {
+    number: "08",
+    title: "General Arrangement & Erection Drawings",
+    body: "Clear GA, layout, and erection information that helps steelwork teams understand assembly and site sequence.",
+    href: "/services/general-arrangement-erection-drawings",
+    visualSlug: "general-arrangement-erection-drawings",
+  },
+  {
+    number: "09",
+    title: "Fabrication Drawings",
+    body: "Part and assembly drawing information organized for practical fabrication review and downstream production.",
+    href: "/services/fabrication-drawings",
+    visualSlug: "fabrication-drawings",
+  },
+  {
+    number: "10",
+    title: "As-Built Drawings",
+    body: "Drawing updates prepared to document agreed completed-condition information for steelwork records.",
+    href: "/services/as-built-drawings",
+    visualSlug: "as-built-drawings",
+  },
+  {
+    number: "11",
+    title: "BOM & Material Lists",
+    body: "Structured bill-of-material and material-list information that supports review, planning, and procurement workflows.",
+    href: "/services/bom-material-lists",
+    visualSlug: "bom-material-lists",
+  },
+  {
+    number: "12",
+    title: "Full Trade Takeoffs",
+    body: "Complete trade takeoff support that organizes steelwork quantities into clear, reviewable scope information.",
+    href: "/services/full-trade-takeoffs",
+    visualSlug: "full-trade-takeoffs",
+  },
 ];
 
 const review =

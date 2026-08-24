@@ -100,6 +100,42 @@ const STATIC_ROUTE_META: Record<string, SeoMeta> = {
       "CNC and NC file support, fabrication-ready data, material information, and approved production outputs for steelwork scopes.",
     canonicalPath: "/services/fabrication-ready-output",
   },
+  "/services/connection-detailing": {
+    title: "Connection Detailing | TES Engineering",
+    description:
+      "Steel connection detailing support for coordinated members, plates, bolts, welds, and technical review outputs.",
+    canonicalPath: "/services/connection-detailing",
+  },
+  "/services/general-arrangement-erection-drawings": {
+    title: "General Arrangement & Erection Drawings | TES Engineering",
+    description:
+      "General arrangement, layout, and erection drawing support for clear steelwork coordination and site information.",
+    canonicalPath: "/services/general-arrangement-erection-drawings",
+  },
+  "/services/fabrication-drawings": {
+    title: "Fabrication Drawings | TES Engineering",
+    description:
+      "Fabrication drawing support for parts, assemblies, material references, and approved production information.",
+    canonicalPath: "/services/fabrication-drawings",
+  },
+  "/services/as-built-drawings": {
+    title: "As-Built Drawings | TES Engineering",
+    description:
+      "As-built drawing support for agreed completed-condition records and updated steelwork documentation.",
+    canonicalPath: "/services/as-built-drawings",
+  },
+  "/services/bom-material-lists": {
+    title: "BOM & Material Lists | TES Engineering",
+    description:
+      "Bill-of-material and material-list support for organized steelwork records, review, and planning workflows.",
+    canonicalPath: "/services/bom-material-lists",
+  },
+  "/services/full-trade-takeoffs": {
+    title: "Full Trade Takeoffs | TES Engineering",
+    description:
+      "Full trade takeoff support for structured steelwork quantities, scope review, and estimating inputs.",
+    canonicalPath: "/services/full-trade-takeoffs",
+  },
 };
 
 export function metadataForPath(path: string): SeoMeta {

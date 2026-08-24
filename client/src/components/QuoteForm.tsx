@@ -128,6 +128,12 @@ export default function QuoteForm() {
             <option>Fabrication Data & CNC Outputs</option>
             <option>Quantity Takeoff, BOQ & Material Estimation</option>
             <option>Steel Cost Estimation & Procurement Support</option>
+            <option>Connection Detailing</option>
+            <option>General Arrangement & Erection Drawings</option>
+            <option>Fabrication Drawings</option>
+            <option>As-Built Drawings</option>
+            <option>BOM & Material Lists</option>
+            <option>Full Trade Takeoffs</option>
           </select>
         </Field>
         <Field
