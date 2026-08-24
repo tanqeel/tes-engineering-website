@@ -62,6 +62,12 @@
   --tes-surface-technical: oklch(0.245 0.025 246);
   --tes-surface-soft: var(--tes-paper);
   --tes-overlay: oklch(0.145 0.02 247);
+  /* Inverse media surfaces remain intentionally dark in both themes. */
+  --tes-inverse-surface: oklch(0.115 0.018 247);
+  --tes-on-inverse: oklch(0.975 0.008 88);
+  --tes-muted-on-inverse: oklch(0.82 0.05 210);
+  --tes-accent-on-inverse: oklch(0.74 0.105 205);
+  --tes-line-on-inverse: oklch(0.84 0.035 210 / 42%);
   --tes-on-surface: var(--tes-paper);
   --tes-on-soft: var(--tes-deep);
   --tes-muted: var(--tes-ice);
@@ -123,6 +129,12 @@
   --tes-surface-technical: oklch(0.89 0.024 210);
   --tes-surface-soft: oklch(0.945 0.016 92);
   --tes-overlay: oklch(0.98 0.006 88);
+  /* Keep fixed dark imagery and technical media readable in Light Mode. */
+  --tes-inverse-surface: oklch(0.115 0.018 247);
+  --tes-on-inverse: oklch(0.975 0.008 88);
+  --tes-muted-on-inverse: oklch(0.82 0.05 210);
+  --tes-accent-on-inverse: oklch(0.74 0.105 205);
+  --tes-line-on-inverse: oklch(0.84 0.035 210 / 42%);
   --tes-on-surface: var(--tes-deep);
   --tes-on-soft: var(--tes-deep);
   --tes-muted: oklch(0.36 0.035 225);
@@ -307,9 +319,29 @@ html {
     }
 
     .tes-display:hover {
-      color: var(--tes-deep) !important;
+      color: var(--tes-deep);
       transition: color 170ms cubic-bezier(0.23, 1, 0.32, 1);
     }
+  }
+
+  .tes-inverse-surface {
+    background-color: var(--tes-inverse-surface);
+    color: var(--tes-on-inverse);
+  }
+
+  .tes-inverse-copy .tes-eyebrow {
+    color: var(--tes-accent-on-inverse);
+  }
+
+  .tes-inverse-copy .tes-hero-coordinate {
+    border-color: var(--tes-line-on-inverse);
+    background: color-mix(in oklch, var(--tes-inverse-surface) 84%, transparent);
+    color: var(--tes-muted-on-inverse);
+  }
+
+  .tes-inverse-copy .tes-display:hover,
+  .tes-inverse-surface .tes-display:hover {
+    color: var(--tes-on-inverse);
   }
 
   .tes-grid-surface {
@@ -550,6 +582,23 @@ html {
     background: color-mix(in oklch, var(--tes-surface-raised) 68%, transparent);
   }
 
+  .tes-service-card:is(:hover, :focus-visible) {
+    background-color: var(--tes-inverse-surface);
+  }
+
+  .tes-service-card:is(:hover, :focus-visible) .tes-service-card__number {
+    color: var(--tes-accent-on-inverse);
+  }
+
+  .tes-service-card:is(:hover, :focus-visible) .tes-service-card__title {
+    color: var(--tes-on-inverse);
+  }
+
+  .tes-service-card:is(:hover, :focus-visible) .tes-service-card__body {
+    color: var(--tes-on-inverse) !important;
+    opacity: 0.84;
+  }
+
   .tes-project-card {
     border: 1px solid var(--tes-line);
     background: linear-gradient(
@@ -558,6 +607,19 @@ html {
       color-mix(in oklch, var(--tes-surface) 96%, transparent)
     );
     box-shadow: inset 0 1px 0 color-mix(in oklch, var(--tes-on-surface) 6%, transparent);
+  }
+
+  .tes-inverse-surface .tes-button-secondary,
+  .tes-inverse-copy .tes-button-secondary {
+    border-color: var(--tes-line-on-inverse);
+    background: color-mix(in oklch, var(--tes-inverse-surface) 72%, transparent);
+    color: var(--tes-on-inverse);
+  }
+
+  .tes-inverse-surface .tes-button-secondary:hover,
+  .tes-inverse-copy .tes-button-secondary:hover {
+    border-color: var(--tes-accent-on-inverse);
+    background: color-mix(in oklch, var(--tes-inverse-surface) 52%, var(--tes-surface-technical));
   }
 
   .tes-project-chip {

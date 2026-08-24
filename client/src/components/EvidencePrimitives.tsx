@@ -68,16 +68,16 @@ export function EvidenceHero({
                 : "No public drawing derivative is connected yet."}
             </div>
           )}
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.94)] via-[oklch(0.125_0.018_247_/_0.54)] to-transparent p-5 pt-16">
+          <div className="tes-inverse-copy absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.94)] via-[oklch(0.125_0.018_247_/_0.54)] to-transparent p-5 pt-16">
             <div>
               <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
                 {project ? "REVIEWED PROJECT EVIDENCE" : "CATALOGUE CONNECTING"}
               </p>
-              <p className="mt-1 font-['Space_Grotesk'] text-lg font-semibold tracking-[-0.04em] text-[var(--tes-on-surface)]">
+              <p className="mt-1 font-['Space_Grotesk'] text-lg font-semibold tracking-[-0.04em] text-[var(--tes-on-inverse)]">
                 {project?.title || "Structural drawing derivative"}
               </p>
             </div>
-            <span className="rounded-full border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.55)] p-2 text-[var(--tes-on-surface)]">
+            <span className="rounded-full border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] p-2 text-[var(--tes-on-inverse)]">
               <MoveUpRight className="size-4" aria-hidden="true" />
             </span>
           </div>
@@ -118,7 +118,7 @@ export function EvidenceCard({
               : "No public derivative connected"}
           </div>
         )}
-        <span className="absolute left-4 top-4 inline-flex items-center gap-2 border border-[var(--tes-line)] bg-[oklch(0.125_0.018_247_/_0.8)] px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-on-surface)]">
+        <span className="absolute left-4 top-4 inline-flex items-center gap-2 border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-[var(--tes-on-inverse)]">
           <FileCheck2
             className="size-3 text-[var(--tes-orange)]"
             aria-hidden="true"

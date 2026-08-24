@@ -20,11 +20,11 @@ export default function ServiceCapabilityVisual({
           src={visual.imageUrl}
           alt={visual.alt}
         />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.55)] to-transparent p-5 sm:p-6">
+        <div className="tes-inverse-copy absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.55)] to-transparent p-5 sm:p-6">
           <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
             SERVICE CAPABILITY
           </p>
-          <h2 className="mt-2 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
+          <h2 className="mt-2 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-inverse)]">
             {visual.title}
           </h2>
         </div>

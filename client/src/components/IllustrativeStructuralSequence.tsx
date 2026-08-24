@@ -63,11 +63,11 @@ export default function IllustrativeStructuralSequence() {
             src={stage.imageUrl}
             alt={stage.altText}
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.62)] to-transparent p-6 sm:p-8">
+          <div className="tes-inverse-copy absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.62)] to-transparent p-6 sm:p-8">
             <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
               STRUCTURAL DELIVERY SEQUENCE
             </p>
-            <figcaption className="mt-3 max-w-2xl text-sm leading-6 text-[var(--tes-muted)]">
+            <figcaption className="mt-3 max-w-2xl text-sm leading-6 text-[var(--tes-muted-on-inverse)]">
               A four-step view of drafting, coordinated model, and detail
               context across the TES delivery path.
             </figcaption>
@@ -115,11 +115,11 @@ export default function IllustrativeStructuralSequence() {
           <button
             type="button"
             key={item.id}
-            className={`border-r border-[var(--tes-line)] px-3 py-4 text-left text-[0.59rem] font-bold tracking-[0.1em] ${index === activeStage ? "bg-[oklch(0.26_0.045_228)] text-[var(--tes-on-surface)]" : "text-[var(--tes-muted)] hover:bg-[oklch(0.245_0.032_235)]"}`}
+            className={`border-r border-[var(--tes-line)] px-3 py-4 text-left text-[0.59rem] font-bold tracking-[0.1em] ${index === activeStage ? "tes-inverse-surface" : "text-[var(--tes-muted)] hover:bg-[var(--tes-inverse-surface)] hover:text-[var(--tes-on-inverse)]"}`}
             onClick={() => setActiveStage(index)}
             aria-pressed={index === activeStage}
           >
-            <span className="text-[var(--tes-orange)]">{item.number}</span>
+            <span className={index === activeStage ? "text-[var(--tes-orange-soft)]" : "text-[var(--tes-orange)]"}>{item.number}</span>
             <span className="mt-2 block">{item.title}</span>
           </button>
         ))}
