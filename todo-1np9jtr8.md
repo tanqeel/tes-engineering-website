@@ -96,3 +96,4 @@
 - [ ] Publish the aligned service-visual update as a new permanent checkpoint.
 - [ ] Verify the permanent TES Home and Services routes load all twelve updated visual cards without failed-image placeholders.
 - [ ] Return the verified live TES URL after the permanent-domain check passes.
+- [x] Add a behavior-neutral visual-release marker and republish because the permanent domain still serves the stale pre-repair frontend bundle.
