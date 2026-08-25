@@ -88,12 +88,12 @@
 - [x] Audit the image responses for all twelve TES service visuals and identify each failed hosted asset: services 2–11 return failed SVG placeholders, while services 1 and 12 return valid images.
 - [x] Replace broken service image URLs with reliable hosted assets while preserving the service-specific image subjects.
 - [x] Validate all twelve images load without an image-generation failure state across Home and Services.
-- [ ] Publish and independently verify the focused image repair on the permanent TES domain.
+- [x] Publish and independently verify the focused image repair on the permanent TES domain.
 - [x] Compare services 2–11 against services 1 and 12 for full-card image treatment, visibility, and visual consistency.
 - [x] Align services 2–11 with the same clear full-card visual presentation while retaining distinct service subjects through the shared visual-card components.
 - [x] Validate all twelve service cards for consistent image treatment and no failed asset state, then publish the focused alignment update.
 - [x] Apply a clear dark technical-sheet treatment to the remaining approved drawing assets so they read as full-card service visuals rather than white document pages.
-- [ ] Publish the aligned service-visual update as a new permanent checkpoint.
-- [ ] Verify the permanent TES Home and Services routes load all twelve updated visual cards without failed-image placeholders.
+- [x] Publish the aligned service-visual update as a new permanent checkpoint.
+- [x] Verify the permanent TES Home and Services routes load all twelve updated visual cards without failed-image placeholders.
 - [ ] Return the verified live TES URL after the permanent-domain check passes.
 - [x] Add a behavior-neutral visual-release marker and republish because the permanent domain still serves the stale pre-repair frontend bundle.
