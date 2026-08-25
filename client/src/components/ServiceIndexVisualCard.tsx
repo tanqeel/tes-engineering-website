@@ -74,6 +74,7 @@ export default function ServiceIndexVisualCard({
       ref={cardRef}
       className="tes-service-index-card tes-mobile-motion-card group relative isolate overflow-hidden bg-[var(--tes-surface)] p-6 transition-colors outline-none hover:bg-[var(--tes-inverse-surface)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--tes-orange)] sm:p-8"
       data-mobile-active={mobileActive ? "true" : undefined}
+      data-mobile-visual-isolation-release="370f1599"
       data-visual-release="service-image-repair-22b08e05"
       href={`/services/${slug}`}
     >

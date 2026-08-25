@@ -72,6 +72,7 @@ export default function ServiceVisualCard({ service }: ServiceVisualCardProps) {
       ref={cardRef}
       className="tes-service-card tes-mobile-motion-card group relative isolate overflow-hidden border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--tes-orange)]"
       data-mobile-active={mobileActive ? "true" : undefined}
+      data-mobile-visual-isolation-release="370f1599"
       data-visual-release="service-image-repair-22b08e05"
       href={service.href}
     >

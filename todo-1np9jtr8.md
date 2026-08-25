@@ -110,3 +110,4 @@
 - [x] Validate the isolated single-visual mobile presentation on Home and Services while retaining desktop hover behavior.
 - [ ] Publish and verify the mobile visual-isolation correction on the permanent TES website.
 - [ ] Return the verified permanent TES URL for the visual-isolation correction.
+- [ ] Add a behavior-neutral visual-isolation release marker and republish because the permanent site still serves the pre-isolation mobile card dimensions.
