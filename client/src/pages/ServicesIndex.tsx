@@ -18,7 +18,7 @@ export default function ServicesIndex() {
             <div>
               <p className="tes-eyebrow">TES services</p>
               <h1 className="tes-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.88] text-[var(--tes-on-surface)] sm:text-7xl">
-                Steelwork support, from coordinated scope to fabrication data.
+                Steelwork support, from clear scope to fabrication-ready data.
               </h1>
             </div>
             <div className="tes-tech-card p-5">
@@ -27,7 +27,7 @@ export default function ServicesIndex() {
                 aria-hidden="true"
               />
               <p className="mt-8 text-sm leading-6 text-[var(--tes-muted)]">
-                Explore each service for its delivery focus, typical outputs,
+                Explore each service through its delivery focus, typical outputs,
                 confirmed tools, and relevant public project context.
               </p>
             </div>
@@ -37,8 +37,8 @@ export default function ServicesIndex() {
         <section className="container py-14 lg:py-20">
           <SectionIntro
             eyebrow="Capabilities"
-            title="Choose a technical delivery path."
-            description="Each service has a dedicated page with the relevant deliverables, process, tools, and controlled project context."
+            title="Choose the technical path that fits the scope."
+            description="Each service has a dedicated page with its relevant deliverables, process, tools, and controlled project context."
           />
           <div className="mt-10 grid gap-px bg-[var(--tes-line)] lg:grid-cols-2">
             {services.map(([slug, detail], index) => (
@@ -66,7 +66,7 @@ export default function ServicesIndex() {
                   {detail.summary}
                 </p>
                 <span className="mt-8 inline-flex text-[0.64rem] font-bold tracking-[0.14em] text-[var(--tes-on-surface)]">
-                  View service page
+                  Explore the service
                 </span>
               </Link>
             ))}

@@ -1005,3 +1005,487 @@ html {
     display: none;
   }
 }
+
+/*
+ * TES soft UI re-alignment
+ * The existing engineering routes, assets, and interactions remain intact; these
+ * semantic overrides translate the shared primitives into a tactile, cool-grey
+ * neumorphic system rather than creating route-specific one-off styles.
+ */
+@layer components {
+  :root,
+  .light {
+    color-scheme: light;
+    --radius: 1rem;
+    --tes-soft-base: #e0e5ec;
+    --tes-soft-text: #3d4852;
+    --tes-soft-muted: #6b7280;
+    --tes-soft-accent: #6c63ff;
+    --tes-soft-accent-light: #8b84ff;
+    --tes-soft-success: #38b2ac;
+    --tes-soft-shadow-dark: rgb(163 177 198 / 62%);
+    --tes-soft-shadow-light: rgb(255 255 255 / 58%);
+    --tes-soft-raised: 9px 9px 16px var(--tes-soft-shadow-dark), -9px -9px 16px var(--tes-soft-shadow-light);
+    --tes-soft-raised-hover: 12px 12px 20px rgb(163 177 198 / 70%), -12px -12px 20px rgb(255 255 255 / 62%);
+    --tes-soft-inset: inset 6px 6px 10px var(--tes-soft-shadow-dark), inset -6px -6px 10px var(--tes-soft-shadow-light);
+    --tes-soft-inset-deep: inset 10px 10px 20px rgb(163 177 198 / 70%), inset -10px -10px 20px rgb(255 255 255 / 62%);
+    --tes-deep: var(--tes-soft-text);
+    --tes-ink: var(--tes-soft-base);
+    --tes-panel: var(--tes-soft-base);
+    --tes-paper: var(--tes-soft-base);
+    --tes-ice: var(--tes-soft-muted);
+    --tes-cyan: var(--tes-soft-success);
+    --tes-orange: var(--tes-soft-accent);
+    --tes-orange-soft: var(--tes-soft-accent-light);
+    --tes-line: transparent;
+    --tes-grid: rgb(163 177 198 / 16%);
+    --tes-canvas: var(--tes-soft-base);
+    --tes-surface: var(--tes-soft-base);
+    --tes-surface-raised: var(--tes-soft-base);
+    --tes-surface-technical: var(--tes-soft-base);
+    --tes-surface-soft: var(--tes-soft-base);
+    --tes-overlay: var(--tes-soft-base);
+    --tes-inverse-surface: var(--tes-soft-base);
+    --tes-on-inverse: var(--tes-soft-text);
+    --tes-muted-on-inverse: var(--tes-soft-muted);
+    --tes-accent-on-inverse: var(--tes-soft-accent);
+    --tes-line-on-inverse: transparent;
+    --tes-on-surface: var(--tes-soft-text);
+    --tes-on-soft: var(--tes-soft-text);
+    --tes-muted: var(--tes-soft-muted);
+    --tes-header: rgb(224 229 236 / 92%);
+    --tes-header-foreground: var(--tes-soft-text);
+    --tes-header-muted: var(--tes-soft-muted);
+    --tes-header-line: transparent;
+    --tes-header-control: var(--tes-soft-base);
+    --tes-media-scrim: linear-gradient(145deg, rgb(224 229 236 / 92%), rgb(224 229 236 / 72%));
+    --background: var(--tes-soft-base);
+    --foreground: var(--tes-soft-text);
+    --card: var(--tes-soft-base);
+    --card-foreground: var(--tes-soft-text);
+    --popover: var(--tes-soft-base);
+    --popover-foreground: var(--tes-soft-text);
+    --primary: var(--tes-soft-accent);
+    --primary-foreground: #ffffff;
+    --secondary: var(--tes-soft-base);
+    --secondary-foreground: var(--tes-soft-text);
+    --muted: var(--tes-soft-base);
+    --muted-foreground: var(--tes-soft-muted);
+    --accent: var(--tes-soft-accent);
+    --accent-foreground: #ffffff;
+    --border: transparent;
+    --input: transparent;
+    --ring: var(--tes-soft-accent);
+  }
+
+  .dark {
+    color-scheme: light;
+    --tes-soft-base: #d5dbe4;
+    --tes-soft-text: #34414c;
+    --tes-soft-muted: #5f6874;
+    --tes-soft-shadow-dark: rgb(142 154 171 / 64%);
+    --tes-soft-shadow-light: rgb(255 255 255 / 48%);
+  }
+
+  html,
+  body {
+    background: var(--tes-canvas);
+  }
+
+  .tes-boot-shell {
+    background: var(--tes-canvas);
+  }
+
+  .tes-boot-wordmark {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+
+  .tes-boot-name {
+    color: var(--tes-soft-text);
+  }
+
+  .tes-boot-descriptor {
+    color: var(--tes-soft-accent);
+  }
+
+  .tes-site {
+    position: relative;
+    isolation: isolate;
+    background: var(--tes-canvas);
+  }
+
+  .tes-site::before,
+  .tes-site::after {
+    position: absolute;
+    z-index: -1;
+    width: 19rem;
+    height: 19rem;
+    border-radius: 999px;
+    background: var(--tes-soft-base);
+    content: "";
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .tes-site::before {
+    top: 12rem;
+    right: -13rem;
+    box-shadow: var(--tes-soft-inset-deep);
+  }
+
+  .tes-site::after {
+    bottom: 10rem;
+    left: -13rem;
+    box-shadow: var(--tes-soft-raised);
+  }
+
+  .tes-display,
+  .tes-site [class*="Space_Grotesk"] {
+    color: var(--tes-soft-text);
+    font-family: "Plus Jakarta Sans", Arial, sans-serif !important;
+    letter-spacing: -0.055em;
+  }
+
+  .tes-display:hover,
+  .tes-inverse-copy .tes-display:hover,
+  .tes-inverse-surface .tes-display:hover {
+    color: var(--tes-soft-text) !important;
+  }
+
+  .tes-inverse-surface,
+  .tes-inverse-copy .tes-display {
+    background-color: var(--tes-soft-base);
+    color: var(--tes-soft-text);
+  }
+
+  .tes-inverse-copy .tes-eyebrow,
+  .tes-eyebrow,
+  .tes-field-ledger__kicker {
+    color: var(--tes-soft-accent);
+  }
+
+  .tes-eyebrow::before {
+    background: var(--tes-soft-accent);
+  }
+
+  .tes-grid-surface {
+    background-image:
+      linear-gradient(rgb(163 177 198 / 12%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(163 177 198 / 12%) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+  }
+
+  .tes-home-hero-overlay,
+  .light .tes-home-hero-overlay {
+    background: linear-gradient(90deg, rgb(224 229 236 / 98%) 0%, rgb(224 229 236 / 90%) 47%, rgb(224 229 236 / 54%) 100%);
+  }
+
+  .tes-hero-media {
+    filter: grayscale(0.58) saturate(0.56) contrast(0.94);
+  }
+
+  .tes-hero-media[data-active="true"] {
+    opacity: 0.5;
+  }
+
+  .tes-hero-coordinate,
+  .tes-route-code,
+  .tes-project-chip,
+  .tes-handoff-list span {
+    border-color: transparent;
+    border-radius: 12px;
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-inset);
+    color: var(--tes-soft-muted);
+    backdrop-filter: none;
+  }
+
+  .tes-button-primary,
+  .tes-button-secondary {
+    min-height: 3rem;
+    border: 0;
+    border-radius: 16px;
+    letter-spacing: 0.055em;
+    text-transform: none;
+  }
+
+  .tes-button-primary {
+    background: var(--tes-soft-accent);
+    box-shadow: 7px 7px 14px rgb(112 104 201 / 28%), -7px -7px 14px rgb(255 255 255 / 46%);
+    color: #ffffff;
+  }
+
+  .tes-button-secondary,
+  .tes-inverse-surface .tes-button-secondary,
+  .tes-inverse-copy .tes-button-secondary {
+    border: 0;
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-raised);
+    color: var(--tes-soft-text);
+  }
+
+  .tes-button-primary:active,
+  .tes-button-secondary:active,
+  .tes-icon-control:active {
+    transform: translateY(0.5px) scale(0.98);
+    box-shadow: var(--tes-soft-inset);
+  }
+
+  .tes-button-primary:hover {
+    background: var(--tes-soft-accent-light);
+    box-shadow: 10px 10px 18px rgb(112 104 201 / 34%), -10px -10px 18px rgb(255 255 255 / 52%);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+
+  .tes-button-secondary:hover,
+  .tes-inverse-surface .tes-button-secondary:hover,
+  .tes-inverse-copy .tes-button-secondary:hover {
+    border: 0;
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-raised-hover);
+    color: var(--tes-soft-text);
+    transform: translateY(-1px);
+  }
+
+  .tes-icon-control {
+    border: 0;
+    border-radius: 16px;
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-raised);
+    color: var(--tes-soft-text);
+  }
+
+  .tes-icon-control:hover {
+    border: 0;
+    box-shadow: var(--tes-soft-raised-hover);
+    color: var(--tes-soft-accent);
+    transform: translateY(-1px);
+  }
+
+  .tes-nav-indicator {
+    height: 0.25rem;
+    border-radius: 999px;
+    background: var(--tes-soft-accent);
+    box-shadow: 0 0.25rem 0.65rem rgb(108 99 255 / 32%);
+  }
+
+  .tes-tech-card,
+  .tes-project-card,
+  .tes-field-ledger,
+  .tes-service-card {
+    border-color: transparent;
+    border-radius: 32px;
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-raised);
+    overflow: hidden;
+  }
+
+  .tes-field-ledger {
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-raised);
+    backdrop-filter: none;
+  }
+
+  .tes-field-ledger__head,
+  .tes-field-ledger__facts,
+  .tes-field-ledger__facts > div {
+    border-color: transparent;
+  }
+
+  .tes-field-ledger__facts dt,
+  .tes-handoff-list {
+    color: var(--tes-soft-success);
+  }
+
+  .tes-field-ledger__facts dd {
+    color: var(--tes-soft-text);
+  }
+
+  .tes-field-ledger__selector {
+    border: 0;
+    border-radius: 12px;
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-inset);
+    color: var(--tes-soft-muted);
+  }
+
+  .tes-field-ledger__selector:hover,
+  .tes-field-ledger__selector.is-active {
+    border: 0;
+    background: var(--tes-soft-accent);
+    box-shadow: inset 4px 4px 9px rgb(70 62 173 / 45%), inset -4px -4px 9px rgb(255 255 255 / 20%);
+    color: #ffffff;
+  }
+
+  #services .border-l,
+  #services .border-r,
+  #services .border-t,
+  #services .border-b {
+    border-color: transparent !important;
+  }
+
+  .tes-service-card:is(:hover, :focus-visible) {
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-raised-hover);
+    transform: translateY(-2px);
+  }
+
+  .tes-service-card:is(:hover, :focus-visible) .tes-service-card__number,
+  .tes-service-card:is(:hover, :focus-visible) .tes-service-card__title,
+  .tes-service-card:is(:hover, :focus-visible) .tes-service-card__body {
+    color: var(--tes-soft-text) !important;
+  }
+
+  .tes-project-card:hover,
+  .tes-tech-card:hover {
+    border-color: transparent;
+    box-shadow: var(--tes-soft-raised-hover);
+    transform: translateY(-2px);
+  }
+
+  .tes-project-card:hover .tes-project-chip {
+    border-color: transparent;
+    color: var(--tes-soft-accent);
+  }
+
+  .tes-hero-media-control {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    background: var(--tes-soft-base);
+    box-shadow: var(--tes-soft-raised);
+  }
+
+  .tes-hero-media-control > span,
+  .tes-hero-media-control[data-active="true"] > span,
+  .tes-sequence-dot[data-active="true"] {
+    background: var(--tes-soft-accent);
+  }
+
+  .tes-site input,
+  .tes-site select,
+  .tes-site textarea {
+    border-color: transparent !important;
+    border-radius: 16px !important;
+    background: var(--tes-soft-base) !important;
+    box-shadow: var(--tes-soft-inset) !important;
+    color: var(--tes-soft-text) !important;
+  }
+
+  .tes-site input:focus,
+  .tes-site select:focus,
+  .tes-site textarea:focus {
+    box-shadow: var(--tes-soft-inset-deep), 0 0 0 2px var(--tes-soft-base), 0 0 0 4px var(--tes-soft-accent) !important;
+  }
+
+  .tes-focus:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--tes-soft-accent);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tes-site :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      span,
+      li,
+      dt,
+      dd,
+      label,
+      legend,
+      figcaption,
+      blockquote,
+      small,
+      strong,
+      em
+    ):hover {
+      color: inherit !important;
+    }
+
+    .tes-site a:not(.tes-button-primary):hover {
+      color: var(--tes-soft-accent) !important;
+    }
+  }
+}
+
+/* Keep the new semantic material tokens outside a CSS layer so they win over the
+ * legacy unlayered theme variables on every existing public route. */
+:root,
+:root.light {
+  color-scheme: light;
+  --tes-soft-base: #e0e5ec;
+  --tes-soft-text: #3d4852;
+  --tes-soft-muted: #6b7280;
+  --tes-soft-accent: #6c63ff;
+  --tes-soft-accent-light: #8b84ff;
+  --tes-soft-success: #38b2ac;
+  --tes-soft-shadow-dark: rgb(163 177 198 / 62%);
+  --tes-soft-shadow-light: rgb(255 255 255 / 58%);
+  --tes-deep: var(--tes-soft-text);
+  --tes-ink: var(--tes-soft-base);
+  --tes-panel: var(--tes-soft-base);
+  --tes-paper: var(--tes-soft-base);
+  --tes-ice: var(--tes-soft-muted);
+  --tes-cyan: var(--tes-soft-success);
+  --tes-orange: var(--tes-soft-accent);
+  --tes-orange-soft: var(--tes-soft-accent-light);
+  --tes-line: transparent;
+  --tes-grid: rgb(163 177 198 / 16%);
+  --tes-canvas: var(--tes-soft-base);
+  --tes-surface: var(--tes-soft-base);
+  --tes-surface-raised: var(--tes-soft-base);
+  --tes-surface-technical: var(--tes-soft-base);
+  --tes-surface-soft: var(--tes-soft-base);
+  --tes-overlay: var(--tes-soft-base);
+  --tes-inverse-surface: var(--tes-soft-base);
+  --tes-on-inverse: var(--tes-soft-text);
+  --tes-muted-on-inverse: var(--tes-soft-muted);
+  --tes-accent-on-inverse: var(--tes-soft-accent);
+  --tes-line-on-inverse: transparent;
+  --tes-on-surface: var(--tes-soft-text);
+  --tes-on-soft: var(--tes-soft-text);
+  --tes-muted: var(--tes-soft-muted);
+  --tes-header: rgb(224 229 236 / 92%);
+  --tes-header-foreground: var(--tes-soft-text);
+  --tes-header-muted: var(--tes-soft-muted);
+  --tes-header-line: transparent;
+  --tes-header-control: var(--tes-soft-base);
+  --tes-media-scrim: linear-gradient(145deg, rgb(224 229 236 / 92%), rgb(224 229 236 / 72%));
+  --background: var(--tes-soft-base);
+  --foreground: var(--tes-soft-text);
+  --card: var(--tes-soft-base);
+  --card-foreground: var(--tes-soft-text);
+  --popover: var(--tes-soft-base);
+  --popover-foreground: var(--tes-soft-text);
+  --primary: var(--tes-soft-accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tes-soft-base);
+  --secondary-foreground: var(--tes-soft-text);
+  --muted: var(--tes-soft-base);
+  --muted-foreground: var(--tes-soft-muted);
+  --accent: var(--tes-soft-accent);
+  --accent-foreground: #ffffff;
+  --border: transparent;
+  --input: transparent;
+  --ring: var(--tes-soft-accent);
+}
+
+:root.dark {
+  color-scheme: light;
+  --tes-soft-base: #d5dbe4;
+  --tes-soft-text: #34414c;
+  --tes-soft-muted: #5f6874;
+  --tes-soft-shadow-dark: rgb(142 154 171 / 64%);
+  --tes-soft-shadow-light: rgb(255 255 255 / 48%);
+}

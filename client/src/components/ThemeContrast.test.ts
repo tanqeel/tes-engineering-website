@@ -20,18 +20,20 @@ const serviceCapabilityVisual = readSource("./ServiceCapabilityVisual.tsx");
 const videoModule = readSource("./VideoModule.tsx");
 const outputComparator = readSource("./OutputComparator.tsx");
 
-describe("TES cross-theme contrast system", () => {
-  it("keeps inverse foreground tokens stable when Light Mode flips normal surface foregrounds", () => {
-    expect(stylesheet).toContain("--tes-on-inverse: oklch(0.975 0.008 88)");
-    expect(stylesheet).toContain("--tes-muted-on-inverse: oklch(0.82 0.05 210)");
-    expect(stylesheet).toContain("--tes-accent-on-inverse: oklch(0.74 0.105 205)");
+describe("TES cool-grey soft UI theme system", () => {
+  it("keeps the shared cool-grey material and readable foreground tokens available across themes", () => {
+    expect(stylesheet).toContain("--tes-soft-base: #e0e5ec");
+    expect(stylesheet).toContain("--tes-soft-text: #3d4852");
+    expect(stylesheet).toContain("--tes-soft-accent: #6c63ff");
+    expect(stylesheet).toContain("--tes-soft-success: #38b2ac");
+    expect(stylesheet).toContain("--tes-soft-inset-deep");
     expect(stylesheet).toContain(".tes-inverse-surface");
     expect(stylesheet).toContain(".tes-inverse-copy .tes-display:hover");
     expect(stylesheet).toContain(".tes-service-card:is(:hover, :focus-visible)");
     expect(stylesheet).toContain(".tes-service-card__title");
   });
 
-  it("uses inverse foregrounds for the homepage hero, service reveal, and dark media captions", () => {
+  it("keeps the existing hero, media, and service structures while applying the shared soft UI system", () => {
     expect(home).toContain("tes-inverse-copy max-w-4xl");
     expect(home).toContain("text-[var(--tes-on-inverse)]");
     expect(home).toContain("text-[var(--tes-muted-on-inverse)]");
@@ -41,7 +43,7 @@ describe("TES cross-theme contrast system", () => {
     expect(home).not.toContain("--tes-mist");
   });
 
-  it("keeps every audited dark process and media treatment on inverse tokens", () => {
+  it("keeps every audited process and media treatment on shared semantic tokens", () => {
     const auditedSources = [
       workflowRail,
       workflowVisual,

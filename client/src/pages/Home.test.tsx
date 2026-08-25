@@ -23,13 +23,14 @@ describe("homepage hero brand hierarchy", () => {
     expect(source).toContain("tes-hero-media-control");
   });
 
-  it("uses the shared hover-only orange precision panel behavior for the homepage headline", () => {
+  it("uses the shared soft UI hero hierarchy for the refreshed homepage headline", () => {
     expect(source).toContain(
       'className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86]"'
     );
     expect(source).not.toContain(
       'className="tes-display mt-6 max-w-4xl bg-[var(--tes-orange)]'
     );
-    expect(source).toContain("Engineering built on precision.");
+    expect(source).toContain("Engineering detail, made tangible.");
+    expect(source).toContain("bg-[var(--tes-media-scrim)]");
   });
 });

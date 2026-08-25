@@ -8,8 +8,8 @@ export default function SiteFooter() {
         <div>
           <BrandMark />
           <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-            Structural steel design, 3D modelling and detailing, fabrication and
-            shop drawings, and trade takeoffs for project teams worldwide.
+            Structural steel design, coordinated modeling and detailing,
+            fabrication drawings, and trade takeoffs for project teams worldwide.
           </p>
         </div>
         <div className="text-left sm:text-right">
@@ -20,7 +20,7 @@ export default function SiteFooter() {
             className="mt-2 inline-block text-sm font-semibold text-[var(--tes-on-surface)] transition-colors hover:text-[var(--tes-orange)]"
             href="/contact"
           >
-            Request a secure project quote
+            Start a secure project discussion
           </a>
         </div>
       </div>
