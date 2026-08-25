@@ -1,0 +1,9 @@
+# Bauhaus Style Validation — 25 August 2026
+
+The public TES routes retain the existing service, project, leadership, review, contact, and enquiry-flow content while the shared visual layer now applies the requested Bauhaus system. The implementation uses a limited off-white, black, red, blue, and yellow palette; Outfit typography; squared borders; hard offset shadows; solid color-block sections; geometric hero composition; and fast mechanical control states.
+
+The project was validated with `pnpm test` (46 test files and 103 tests passed), `pnpm check` (TypeScript passed), and focused style/form/home tests after a contact-form shell refinement (17 tests passed). Desktop full-page validation covered home, services, process, projects, reviews, about, and contact at 1440×900. Mobile full-page validation covered the same public-route set at 375×812, verifying that the retained navigation, cards, form fields, CTA controls, content blocks, media captions, and footer remain readable without horizontal overflow.
+
+The visual pass identified an inherited soft input-surface treatment in the contact form. It was replaced with square, bordered Bauhaus field shells while retaining the existing form schema, validation states, and submission behavior. The remaining visible shared-component gradients were replaced by solid Bauhaus media-caption and workflow-backdrop surfaces, preserving the existing visual evidence, project media, 3D-viewer controls, videos, and route-level interactions.
+
+Representative policy and detail routes were also checked at both 1440×900 and 375×812: `/privacy`, `/accessibility`, `/services/structural-steel-detailing`, and `/projects/paul-mezzanine`. The resulting layouts retained readable single-column mobile content, visible controls, border hierarchy, media captions, and the existing public project evidence and enquiry sections.

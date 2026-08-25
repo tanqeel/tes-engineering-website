@@ -86,7 +86,7 @@ export default function VideoModule({
         className={
           isComplete
             ? "grid gap-3 border-t border-[var(--tes-line)] p-5 sm:grid-cols-[1fr_auto] sm:items-end sm:p-6"
-            : "tes-inverse-copy relative -mt-32 grid gap-3 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.98)] via-[oklch(0.125_0.018_247_/_0.76)] to-transparent p-5 pt-20 sm:grid-cols-[1fr_auto] sm:items-end sm:p-6 sm:pt-24"
+            : "tes-media-caption-panel tes-inverse-copy relative -mt-32 grid gap-3 p-5 pt-20 sm:grid-cols-[1fr_auto] sm:items-end sm:p-6 sm:pt-24"
         }
         id={captionId}
       >

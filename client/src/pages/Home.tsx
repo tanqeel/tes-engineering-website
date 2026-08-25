@@ -181,7 +181,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <EngineeringStoryMotion>
-          <section className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-[var(--tes-line)]">
+          <section className="tes-home-hero relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-[var(--tes-line)]">
             <div
               className="absolute inset-0 overflow-hidden"
               aria-hidden="true"
@@ -200,6 +200,11 @@ export default function Home() {
               ))}
               <div className="tes-home-hero-overlay absolute inset-0" />
               <div className="tes-grid-surface absolute inset-0 opacity-55" />
+              <div className="tes-home-hero-blue-block absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+                <span className="tes-bauhaus-orbit tes-bauhaus-orbit--large" />
+                <span className="tes-bauhaus-square tes-bauhaus-square--hero" />
+                <span className="tes-bauhaus-triangle tes-bauhaus-triangle--hero" />
+              </div>
             </div>
             <div className="container relative flex min-h-[calc(100svh-4.5rem)] items-end py-12 sm:py-16 lg:py-20">
               <div className="tes-inverse-copy max-w-4xl pb-2 lg:pb-7">
@@ -434,7 +439,7 @@ export default function Home() {
                       alt={output.altText}
                       loading="lazy"
                     />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.92)] to-transparent p-4 pt-14">
+                    <figcaption className="tes-output-caption absolute inset-x-0 bottom-0 p-4 pt-14">
                       <p className="text-[0.6rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">
                         {output.title.toUpperCase()}
                       </p>

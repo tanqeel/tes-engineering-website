@@ -73,7 +73,7 @@ export default function WorkflowRail() {
               loading="lazy"
             />
             <div
-              className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,oklch(0.12_0.02_246_/_0.98),oklch(0.12_0.02_246_/_0.67))]"
+              className="tes-workflow-rail-backdrop absolute inset-0 -z-10"
               aria-hidden="true"
             />
           </>

@@ -23,7 +23,7 @@ describe("homepage hero brand hierarchy", () => {
     expect(source).toContain("tes-hero-media-control");
   });
 
-  it("uses the shared soft UI hero hierarchy for the refreshed homepage headline", () => {
+  it("uses the shared Bauhaus hero hierarchy for the refreshed homepage headline", () => {
     expect(source).toContain(
       'className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86]"'
     );
@@ -32,6 +32,8 @@ describe("homepage hero brand hierarchy", () => {
     );
     expect(source).toContain("Engineering detail, made tangible.");
     expect(source).toContain("bg-[var(--tes-media-scrim)]");
+    expect(source).toContain("tes-home-hero-blue-block");
+    expect(source).toContain("tes-bauhaus-triangle--hero");
   });
 
   it("does not reintroduce retro-only marquee, counter, rainbow, or construction elements", () => {

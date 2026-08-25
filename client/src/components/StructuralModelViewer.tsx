@@ -145,7 +145,7 @@ export default function StructuralModelViewer({
             </Suspense>
           </Canvas>
         </ModelErrorBoundary>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.92)] to-transparent p-4 pt-14">
+        <div className="tes-media-caption-panel pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 pt-14">
           <span className="text-[0.62rem] font-bold tracking-[0.12em] text-[var(--tes-paper)]">
             PUBLISHED GLB DERIVATIVE · RAW IFC REMAINS PRIVATE
           </span>

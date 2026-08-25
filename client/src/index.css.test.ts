@@ -90,28 +90,32 @@ describe("TES mobile touch hardening", () => {
   });
 });
 
-describe("TES cool-grey neumorphic visual system", () => {
-  it("centralizes the supplied cool-grey palette, typography, and rounded material surfaces", () => {
-    expect(stylesheet).toContain("--tes-soft-base: #e0e5ec");
-    expect(stylesheet).toContain("--tes-soft-text: #3d4852");
-    expect(stylesheet).toContain("--tes-soft-accent: #6c63ff");
-    expect(stylesheet).toContain("--tes-soft-success: #38b2ac");
-    expect(stylesheet).toContain('font-family: "Plus Jakarta Sans"');
-    expect(stylesheet).toContain("border-radius: 32px");
+describe("TES Bauhaus visual system", () => {
+  it("centralizes the supplied primary palette, geometric type, and square card language", () => {
+    expect(stylesheet).toContain("--tes-bauhaus-red: #d02020");
+    expect(stylesheet).toContain("--tes-bauhaus-blue: #1040c0");
+    expect(stylesheet).toContain("--tes-bauhaus-yellow: #f0c020");
+    expect(stylesheet).toContain("--tes-bauhaus-ink: #121212");
+    expect(stylesheet).toContain('font-family: "Outfit", Arial, sans-serif');
+    expect(stylesheet).toContain("border-radius: 0");
   });
 
-  it("gives TES controls the supplied raised and pressed soft-depth states", () => {
-    expect(stylesheet).toContain("--tes-soft-raised:");
-    expect(stylesheet).toContain("--tes-soft-inset:");
-    expect(stylesheet).toContain("--tes-soft-inset-deep:");
-    expect(stylesheet).toContain("transform: translateY(0.5px) scale(0.98)");
-    expect(stylesheet).toContain("outline: 2px solid var(--tes-soft-accent)");
+  it("uses hard offset shadows, clear focus states, and a mechanical pressed response", () => {
+    expect(stylesheet).toContain("--tes-bauhaus-shadow: 6px 6px 0 0 var(--tes-bauhaus-ink)");
+    expect(stylesheet).toContain("box-shadow: var(--tes-bauhaus-shadow)");
+    expect(stylesheet).toContain("transform: translate(2px, 2px)");
+    expect(stylesheet).toContain("outline: 3px solid var(--tes-bauhaus-blue)");
+    expect(stylesheet).toContain(".tes-recessed-field:focus-within");
   });
 
-  it("keeps the shared cool-grey system motion-safe and applies a visible focus treatment", () => {
-    expect(stylesheet).toContain(".tes-site::before");
-    expect(stylesheet).toContain(".tes-site::after");
-    expect(stylesheet).toContain(".tes-site input:focus");
-    expect(stylesheet).toContain("animation: none");
+  it("applies solid primary color blocks and honors the existing reduced-motion fallback", () => {
+    expect(stylesheet).toContain("#services {");
+    expect(stylesheet).toContain("#projects {");
+    expect(stylesheet).toContain("#reviews {");
+    expect(stylesheet).toContain("#contact {");
+    expect(stylesheet).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(stylesheet).toContain(".tes-media-caption-panel");
+    expect(stylesheet).toContain(".tes-workflow-rail-backdrop");
+    expect(stylesheet).toContain(".tes-sequence-backdrop");
   });
 });

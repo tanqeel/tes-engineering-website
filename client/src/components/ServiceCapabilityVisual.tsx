@@ -20,7 +20,7 @@ export default function ServiceCapabilityVisual({
           src={visual.imageUrl}
           alt={visual.alt}
         />
-        <div className="tes-inverse-copy absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.55)] to-transparent p-5 sm:p-6">
+        <div className="tes-media-caption-panel tes-inverse-copy absolute inset-x-0 bottom-0 p-5 sm:p-6">
           <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
             SERVICE CAPABILITY
           </p>
