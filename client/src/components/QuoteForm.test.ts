@@ -9,9 +9,9 @@ const componentSource = readFileSync(
 
 describe("QuoteForm enquiry handoff", () => {
   it("uses a concise review-and-send confirmation without provider activation copy", () => {
-    expect(componentSource).toContain("Check your details below.");
+    expect(componentSource).toContain("Review the project details below.");
     expect(componentSource).toContain(
-      "Choose how you would like to send your enquiry"
+      "Choose the handoff that suits your workflow"
     );
     expect(componentSource).toContain("Open WhatsApp draft");
     expect(componentSource).toContain("Open email draft");

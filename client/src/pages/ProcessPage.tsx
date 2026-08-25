@@ -16,12 +16,12 @@ const sequence = [
   [
     "01",
     "Inputs",
-    "Project information is reviewed against the agreed service scope.",
+    "Project information is reviewed against the agreed service scope and next decision.",
   ],
   [
     "02",
     "2D context",
-    "Approved layouts, reference drawings, or project inputs establish the spatial and technical baseline.",
+    "Approved layouts, reference drawings, or project inputs establish a clear spatial and technical baseline.",
   ],
   [
     "03",
@@ -50,13 +50,13 @@ export default function ProcessPage() {
             <div>
               <p className="tes-eyebrow">Our process</p>
               <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
-                A connected technical delivery path.
+                A connected technical path, made clear.
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
-              TES work is organized around a clear progression from project
-              information through model and detailing context to the outputs a
-              project team has agreed to receive.
+              TES work moves through a clear progression from project inputs and
+              model context to the detailing and outputs a project team has
+              agreed to receive.
             </p>
           </div>
         </section>
@@ -71,7 +71,7 @@ export default function ProcessPage() {
                   Engineering visualization
                 </p>
                 <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] sm:text-5xl">
-                  2D, 3D, and extensible 4D context.
+                  2D, 3D, and extensible 4D context, held in one view.
                 </h2>
                 <p className="mt-6 max-w-md text-sm leading-6 text-[oklch(0.31_0.03_246)]">
                   The visualization system scales from selected drawing views to
@@ -125,7 +125,7 @@ export default function ProcessPage() {
               <div>
                 <p className="tes-eyebrow">TES demonstrations</p>
                 <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                  See the delivery path in full.
+                  See the delivery path as one connected whole.
                 </h2>
                 <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
                   Three complete demonstrations show how TES frames scope,
@@ -173,11 +173,11 @@ export default function ProcessPage() {
             <div>
               <p className="tes-eyebrow">Discuss a project</p>
               <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                The best starting point is the real project brief.
+                The clearest starting point is the real project brief.
               </h2>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
-              Request a quote{" "}
+              Start a project{" "}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>

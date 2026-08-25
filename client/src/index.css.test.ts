@@ -90,29 +90,28 @@ describe("TES mobile touch hardening", () => {
   });
 });
 
-describe("TES retro 90s visual system", () => {
-  it("centralizes the Windows-style palette, tiled shell, and zero-radius rule", () => {
-    expect(stylesheet).toContain("--tes-canvas: #c0c0c0");
-    expect(stylesheet).toContain("--tes-inverse-surface: #000080");
-    expect(stylesheet).toContain("background-size: 4px 4px");
-    expect(stylesheet).toContain("border-radius: 0 !important");
-    expect(stylesheet).toContain('font-family: "MS Sans Serif"');
+describe("TES cool-grey neumorphic visual system", () => {
+  it("centralizes the supplied cool-grey palette, typography, and rounded material surfaces", () => {
+    expect(stylesheet).toContain("--tes-soft-base: #e0e5ec");
+    expect(stylesheet).toContain("--tes-soft-text: #3d4852");
+    expect(stylesheet).toContain("--tes-soft-accent: #6c63ff");
+    expect(stylesheet).toContain("--tes-soft-success: #38b2ac");
+    expect(stylesheet).toContain('font-family: "Plus Jakarta Sans"');
+    expect(stylesheet).toContain("border-radius: 32px");
   });
 
-  it("gives interactive TES controls an authentic raised and pressed bevel state", () => {
-    expect(stylesheet).toContain("border-color: #ffffff #808080 #808080 #ffffff");
-    expect(stylesheet).toContain("border-color: #808080 #ffffff #ffffff #808080");
-    expect(stylesheet).toContain("transform: translate(1px, 1px)");
-    expect(stylesheet).toContain("outline: 2px dotted #000000 !important");
+  it("gives TES controls the supplied raised and pressed soft-depth states", () => {
+    expect(stylesheet).toContain("--tes-soft-raised:");
+    expect(stylesheet).toContain("--tes-soft-inset:");
+    expect(stylesheet).toContain("--tes-soft-inset-deep:");
+    expect(stylesheet).toContain("transform: translateY(0.5px) scale(0.98)");
+    expect(stylesheet).toContain("outline: 2px solid var(--tes-soft-accent)");
   });
 
-  it("includes the requested marquee, rainbow, counter, construction, and reduced-motion treatments", () => {
-    expect(stylesheet).toContain(".retro-marquee");
-    expect(stylesheet).toContain("@keyframes retro-rainbow");
-    expect(stylesheet).toContain(".retro-hit-counter");
-    expect(stylesheet).toContain(".retro-construction-panel");
-    expect(stylesheet).toContain(".retro-colour-grid");
-    expect(stylesheet).toContain(".tes-site .tes-inverse-copy .retro-rainbow");
+  it("keeps the shared cool-grey system motion-safe and applies a visible focus treatment", () => {
+    expect(stylesheet).toContain(".tes-site::before");
+    expect(stylesheet).toContain(".tes-site::after");
+    expect(stylesheet).toContain(".tes-site input:focus");
     expect(stylesheet).toContain("animation: none");
   });
 });

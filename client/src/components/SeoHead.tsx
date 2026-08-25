@@ -16,7 +16,7 @@ export type SeoMeta = {
 const DEFAULT_META: SeoMeta = {
   title: "TES Engineering | Structural Steel Design, Modelling & Drawings",
   description:
-    "Structural steel design, 3D steel modeling and detailing, shop drawings, fabrication data, material estimation, and procurement support from Top Engineering Solutions.",
+    "Clear structural steel design, 3D modeling and detailing, drawings, fabrication data, material estimation, and procurement support from Top Engineering Solutions.",
   canonicalPath: "/",
 };
 
@@ -25,49 +25,49 @@ const STATIC_ROUTE_META: Record<string, SeoMeta> = {
   "/services": {
     title: "Services | TES Engineering",
     description:
-      "Explore the twelve TES structural steel services, including design, modelling, detailing, fabrication data, quantity information, and project support.",
+      "Explore the twelve TES structural steel services, from design and modeling to detailing, fabrication data, quantity information, and project support.",
     canonicalPath: "/services",
   },
   "/projects": {
     title: "Projects | TES Engineering",
     description:
-      "Explore controlled public project outputs from TES structural steel design, 3D modelling, detailing, fabrication drawings, and takeoff support.",
+      "Review curated public TES project evidence across structural steel design, 3D modeling, detailing, fabrication drawings, and takeoff support.",
     canonicalPath: "/projects",
   },
   "/contact": {
     title: "Request a Quote | TES Engineering",
     description:
-      "Share a structural steel project message with Top Engineering Solutions through a clear, secure enquiry path.",
+      "Bring a structural steel project scope to Top Engineering Solutions through a clear, secure enquiry path.",
     canonicalPath: "/contact",
   },
   "/about": {
     title: "About TES | Top Engineering Solutions",
     description:
-      "Learn about Top Engineering Solutions and its structural steel design, modelling, detailing, drawing, and takeoff capabilities.",
+      "Learn how Top Engineering Solutions brings structural steel design, modeling, detailing, drawing, and takeoff capabilities into a clear delivery path.",
     canonicalPath: "/about",
   },
   "/process": {
     title: "Our Process | TES Engineering",
     description:
-      "Explore the TES engineering workflow from project inputs to model context, detailing, drawings, quantities, and delivery.",
+      "Explore the TES engineering workflow from first project inputs through model context, detailing, drawings, quantities, and delivery.",
     canonicalPath: "/process",
   },
   "/reviews": {
     title: "Client Reviews | TES Engineering",
     description:
-      "Read approved client perspectives on TES structural steel detailing, shop drawings, coordination, and fabrication support.",
+      "Read approved client perspectives on clear TES structural steel detailing, shop drawings, coordination, and fabrication support.",
     canonicalPath: "/reviews",
   },
   "/privacy": {
     title: "Privacy and Enquiry Handling | TES Engineering",
     description:
-      "How Top Engineering Solutions handles project enquiries and protects the public evidence boundary.",
+      "How Top Engineering Solutions handles secure project enquiries and maintains a clear public evidence boundary.",
     canonicalPath: "/privacy",
   },
   "/accessibility": {
     title: "Accessibility Statement | TES Engineering",
     description:
-      "Accessibility information for the Top Engineering Solutions public website, project views, technical forms, and 3D fallbacks.",
+      "Accessible use of the Top Engineering Solutions public website, project views, technical forms, and 3D fallbacks.",
     canonicalPath: "/accessibility",
   },
   "/services/structural-steel-detailing": {

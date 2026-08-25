@@ -145,7 +145,7 @@ export default function QuoteForm() {
           <textarea
             {...form.register("projectScope")}
             rows={6}
-            placeholder="Tell us about the structural scope, required deliverables, and your preferred next step."
+            placeholder="Share the steelwork scope, required deliverables, and preferred next step."
           />
         </Field>
       </div>
@@ -179,10 +179,10 @@ export default function QuoteForm() {
               aria-hidden="true"
             />
             <span>
-              <strong>Check your details below.</strong> Your enquiry is ready
-              as a complete draft. Choose your preferred option to open it in
-              WhatsApp or email, make any final edits, and send it directly to
-              TES.
+              <strong>Review the project details below.</strong> Your enquiry is
+              ready as a complete draft. Choose your preferred option to open it
+              in WhatsApp or email, make any final edits, and send it directly
+              to TES.
             </span>
           </p>
           <div className="mt-4 grid gap-px border border-[var(--tes-line)] bg-[var(--tes-line)] sm:grid-cols-2">
@@ -210,7 +210,7 @@ export default function QuoteForm() {
           </div>
           <div className="mt-4 pl-6">
             <p className="mb-2 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[var(--tes-muted)]">
-              Choose how you would like to send your enquiry
+              Choose the handoff that suits your workflow
             </p>
             <div className="flex flex-wrap gap-2">
               <a

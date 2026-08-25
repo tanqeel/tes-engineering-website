@@ -14,13 +14,13 @@ export default function ReviewsPage() {
             <div>
               <p className="tes-eyebrow">Client reviews</p>
               <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
-                What clients value in the work.
+                What clients value in a clear technical path.
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
               These approved reviews describe the TES service experience. They
-              are presented independently from individual project identity and
-              are not used to imply a specific project outcome.
+              remain independent from individual project identity and do not
+              imply a specific project outcome.
             </p>
           </div>
         </section>
@@ -49,11 +49,11 @@ export default function ReviewsPage() {
             <div>
               <p className="tes-eyebrow">Start a project discussion</p>
               <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                Share the scope and delivery requirements.
+                Share the scope, priorities, and delivery requirements.
               </h2>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
-              Request a quote{" "}
+              Start a project{" "}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>
