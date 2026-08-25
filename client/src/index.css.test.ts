@@ -67,6 +67,25 @@ describe("TES cursor behavior", () => {
   });
 });
 
+describe("TES industrial skeuomorphism system", () => {
+  it("defines the light chassis, physical controls, and technical typography as reusable global tokens", () => {
+    expect(stylesheet).toContain("--tes-chassis: #e0e5ec");
+    expect(stylesheet).toContain("--tes-panel-shell: #f0f2f5");
+    expect(stylesheet).toContain("--tes-safety: #ff4757");
+    expect(stylesheet).toContain('font-family: "Inter", Arial, sans-serif');
+    expect(stylesheet).toContain('font-family: "JetBrains Mono", ui-monospace, monospace');
+    expect(stylesheet).toContain(".tes-header-status__led");
+  });
+
+  it("uses pressable buttons, recessed form controls, and bolted component surfaces without removing reduced-motion support", () => {
+    expect(stylesheet).toContain("transform: translateY(2px) scale(0.985)");
+    expect(stylesheet).toContain(".tes-recessed-field :is(input, select, textarea)");
+    expect(stylesheet).toContain(".tes-tech-card::before");
+    expect(stylesheet).toContain(".tes-quote-form");
+    expect(stylesheet).toContain("@media (prefers-reduced-motion: reduce)");
+  });
+});
+
 
 describe("TES mobile touch hardening", () => {
   it("clips accidental horizontal overflow without blocking vertical touch panning", () => {

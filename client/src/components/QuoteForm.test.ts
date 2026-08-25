@@ -28,5 +28,8 @@ describe("QuoteForm enquiry handoff", () => {
     expect(componentSource).toContain('role="alert"');
     expect(componentSource).toContain("cloneElement(children");
     expect(componentSource).toContain('htmlFor={fieldId}');
+    expect(componentSource).toContain('className="tes-quote-form space-y-6"');
+    expect(componentSource).toContain("tes-recessed-field");
+    expect(componentSource).toContain("tes-status-panel");
   });
 });

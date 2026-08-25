@@ -1005,3 +1005,299 @@ html {
     display: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Industrial Skeuomorphism visual system — presentation-only TES override.
+   Existing routes, layouts, media assets, motion safeguards, and content
+   contracts remain intact; these tokens provide the new shared chassis layer.
+   -------------------------------------------------------------------------- */
+:root,
+.light,
+.dark {
+  color-scheme: light;
+  --radius: 1rem;
+  --tes-chassis: #e0e5ec;
+  --tes-panel-shell: #f0f2f5;
+  --tes-recessed: #d1d9e6;
+  --tes-carbon: #2d3436;
+  --tes-label: #4a5568;
+  --tes-safety: #ff4757;
+  --tes-shadow: #babecc;
+  --tes-highlight: #ffffff;
+  --tes-deep-shadow: #a3b1c6;
+  --tes-deep: var(--tes-carbon);
+  --tes-ink: var(--tes-chassis);
+  --tes-panel: var(--tes-panel-shell);
+  --tes-paper: var(--tes-panel-shell);
+  --tes-ice: var(--tes-label);
+  --tes-cyan: #3e6c7a;
+  --tes-orange: var(--tes-safety);
+  --tes-orange-soft: #ff6975;
+  --tes-line: rgb(163 177 198 / 72%);
+  --tes-grid: rgb(74 85 104 / 12%);
+  --tes-canvas: var(--tes-chassis);
+  --tes-surface: var(--tes-panel-shell);
+  --tes-surface-raised: var(--tes-chassis);
+  --tes-surface-technical: var(--tes-recessed);
+  --tes-surface-soft: var(--tes-panel-shell);
+  --tes-overlay: var(--tes-panel-shell);
+  --tes-inverse-surface: var(--tes-carbon);
+  --tes-on-inverse: #ffffff;
+  --tes-muted-on-inverse: #cbd5e1;
+  --tes-accent-on-inverse: #ff8b94;
+  --tes-line-on-inverse: rgb(203 213 225 / 34%);
+  --tes-on-surface: var(--tes-carbon);
+  --tes-on-soft: var(--tes-carbon);
+  --tes-muted: var(--tes-label);
+  --tes-header: rgb(224 229 236 / 94%);
+  --tes-header-foreground: var(--tes-carbon);
+  --tes-header-muted: var(--tes-label);
+  --tes-header-line: rgb(163 177 198 / 84%);
+  --tes-header-control: var(--tes-chassis);
+  --background: var(--tes-canvas);
+  --foreground: var(--tes-on-surface);
+  --card: var(--tes-surface-raised);
+  --card-foreground: var(--tes-on-surface);
+  --popover: var(--tes-overlay);
+  --popover-foreground: var(--tes-on-surface);
+  --primary: var(--tes-safety);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tes-surface-technical);
+  --secondary-foreground: var(--tes-carbon);
+  --muted: var(--tes-surface-technical);
+  --muted-foreground: var(--tes-label);
+  --accent: var(--tes-safety);
+  --accent-foreground: #ffffff;
+  --destructive: var(--tes-safety);
+  --destructive-foreground: #ffffff;
+  --border: var(--tes-line);
+  --input: var(--tes-line);
+  --ring: var(--tes-safety);
+  --chart-1: var(--tes-safety);
+  --chart-2: var(--tes-cyan);
+  --chart-3: #6d7d98;
+  --chart-4: #9a7f55;
+  --chart-5: #778496;
+  --sidebar: var(--tes-chassis);
+  --sidebar-foreground: var(--tes-carbon);
+  --sidebar-primary: var(--tes-safety);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--tes-surface-technical);
+  --sidebar-accent-foreground: var(--tes-carbon);
+  --sidebar-border: var(--tes-line);
+  --sidebar-ring: var(--tes-safety);
+}
+
+html {
+  background: var(--tes-canvas);
+}
+
+body,
+.tes-display,
+.tes-boot-wordmark,
+.tes-site [class*="Space_Grotesk"] {
+  font-family: "Inter", Arial, sans-serif !important;
+}
+
+.tes-site {
+  background:
+    radial-gradient(circle at 8% 0%, rgb(255 255 255 / 94%), transparent 30rem),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 16%) 0 1px, transparent 1px 5px),
+    var(--tes-canvas);
+}
+
+.tes-display {
+  font-weight: 800;
+}
+
+.tes-eyebrow,
+.tes-hero-coordinate,
+.tes-route-code,
+.tes-button-primary,
+.tes-button-secondary,
+.tes-header-status,
+.tes-field-label,
+.tes-recessed-field :is(input, select, textarea) {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.tes-inverse-surface {
+  background-image:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 3%) 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, rgb(255 255 255 / 4%), transparent 46%);
+}
+
+.tes-home-hero-overlay,
+.light .tes-home-hero-overlay {
+  background: linear-gradient(90deg, rgb(45 52 54 / 92%) 0%, rgb(45 52 54 / 67%) 43%, rgb(45 52 54 / 24%) 100%);
+}
+
+.tes-site-header {
+  border-bottom: 1px solid var(--tes-header-line);
+  background: var(--tes-header);
+  box-shadow: 0 0.5rem 1.15rem rgb(163 177 198 / 28%), inset 0 -1px 0 rgb(255 255 255 / 72%);
+}
+
+.tes-header-status {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--tes-label);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: inset 3px 3px 6px var(--tes-shadow), inset -3px -3px 6px var(--tes-highlight);
+}
+
+.tes-header-status__led {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: var(--tes-safety);
+  box-shadow: 0 0 0.6rem rgb(255 71 87 / 64%);
+}
+
+.tes-mobile-nav-panel {
+  border-left: 1px solid var(--tes-line);
+  background: var(--tes-chassis);
+  box-shadow: -1rem 0 2rem rgb(163 177 198 / 35%), inset 1px 0 0 rgb(255 255 255 / 80%);
+}
+
+.tes-button-primary,
+.tes-button-secondary {
+  border-radius: 0.75rem;
+}
+
+.tes-button-primary {
+  border-color: rgb(255 255 255 / 36%);
+  background: var(--tes-safety);
+  color: #ffffff;
+  box-shadow: 4px 4px 8px rgb(166 50 60 / 40%), -4px -4px 8px rgb(255 100 110 / 36%);
+}
+
+.tes-button-secondary {
+  border-color: transparent;
+  background: var(--tes-chassis);
+  color: var(--tes-on-surface);
+  box-shadow: 6px 6px 12px var(--tes-shadow), -6px -6px 12px var(--tes-highlight);
+}
+
+.tes-site .tes-button-primary,
+.tes-site .tes-button-primary :where(*) {
+  color: #ffffff !important;
+}
+
+.tes-button-primary:active,
+.tes-button-secondary:active {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: inset 6px 6px 12px rgb(121 42 50 / 36%), inset -5px -5px 11px rgb(255 174 180 / 28%);
+}
+
+.tes-button-secondary:active {
+  box-shadow: inset 6px 6px 12px var(--tes-shadow), inset -6px -6px 12px var(--tes-highlight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tes-button-primary:hover {
+    background: var(--tes-orange-soft);
+    box-shadow: 6px 6px 12px rgb(166 50 60 / 42%), -5px -5px 10px rgb(255 100 110 / 38%);
+  }
+
+  .tes-button-secondary:hover {
+    color: var(--tes-orange);
+    box-shadow: 9px 9px 16px var(--tes-shadow), -8px -8px 16px var(--tes-highlight);
+  }
+}
+
+.tes-icon-control {
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: var(--tes-header-control);
+  box-shadow: 5px 5px 10px var(--tes-shadow), -5px -5px 10px var(--tes-highlight);
+}
+
+.tes-icon-control:active {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: inset 4px 4px 8px var(--tes-shadow), inset -4px -4px 8px var(--tes-highlight);
+}
+
+.tes-tech-card,
+.tes-project-card,
+.tes-service-card,
+.tes-field-ledger {
+  position: relative;
+  border-color: transparent;
+  border-radius: 1rem;
+  background: var(--tes-chassis);
+  box-shadow: 8px 8px 16px var(--tes-shadow), -8px -8px 16px var(--tes-highlight), inset 1px 1px 0 rgb(255 255 255 / 52%);
+}
+
+.tes-tech-card::before,
+.tes-project-card::before,
+.tes-service-card::before,
+.tes-field-ledger::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 13px 13px, rgb(45 52 54 / 24%) 0 1.6px, rgb(255 255 255 / 60%) 1.8px 2.4px, transparent 2.7px),
+    radial-gradient(circle at calc(100% - 13px) 13px, rgb(45 52 54 / 24%) 0 1.6px, rgb(255 255 255 / 60%) 1.8px 2.4px, transparent 2.7px),
+    radial-gradient(circle at 13px calc(100% - 13px), rgb(45 52 54 / 24%) 0 1.6px, rgb(255 255 255 / 60%) 1.8px 2.4px, transparent 2.7px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), rgb(45 52 54 / 24%) 0 1.6px, rgb(255 255 255 / 60%) 1.8px 2.4px, transparent 2.7px);
+  content: "";
+  pointer-events: none;
+}
+
+.tes-tech-card > *,
+.tes-project-card > *,
+.tes-service-card > *,
+.tes-field-ledger > * {
+  position: relative;
+  z-index: 2;
+}
+
+.tes-site-footer {
+  background: var(--tes-chassis);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 82%);
+}
+
+.tes-quote-form {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 1rem;
+  background: var(--tes-chassis);
+  box-shadow: 8px 8px 16px var(--tes-shadow), -8px -8px 16px var(--tes-highlight), inset 1px 1px 0 rgb(255 255 255 / 52%);
+}
+
+.tes-field-label {
+  color: var(--tes-label);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+}
+
+.tes-recessed-field :is(input, select, textarea) {
+  border-color: transparent !important;
+  border-radius: 0.5rem;
+  background: var(--tes-chassis) !important;
+  box-shadow: inset 4px 4px 8px var(--tes-shadow), inset -4px -4px 8px var(--tes-highlight);
+}
+
+.tes-recessed-field :is(input, select, textarea):focus {
+  border-color: rgb(255 71 87 / 64%) !important;
+  box-shadow: inset 3px 3px 7px var(--tes-shadow), inset -3px -3px 7px var(--tes-highlight), 0 0 0 3px rgb(255 71 87 / 18%);
+}
+
+.tes-check-control {
+  border-radius: 0.25rem;
+  box-shadow: inset 2px 2px 4px var(--tes-shadow), inset -2px -2px 4px var(--tes-highlight);
+}
+
+.tes-status-panel {
+  border: 1px solid rgb(62 108 122 / 45%);
+  border-radius: 0.75rem;
+  background: var(--tes-chassis);
+  box-shadow: inset 4px 4px 8px var(--tes-shadow), inset -4px -4px 8px var(--tes-highlight);
+}

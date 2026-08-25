@@ -3,7 +3,7 @@ import BrandMark from "./BrandMark";
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
+    <footer className="tes-site-footer border-t border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
       <div className="container grid gap-10 py-10 sm:grid-cols-[1fr_auto] sm:items-end">
         <div>
           <BrandMark />
