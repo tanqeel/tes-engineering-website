@@ -5,6 +5,6 @@
 - [x] Implement reusable retro design tokens and scoped visual restyling across affected TES pages and components.
 - [x] Add or update focused Vitest coverage for the restyled design-system behavior.
 - [x] Validate TypeScript, tests, core routes, responsive layout, and rendered desktop/mobile visuals.
-- [ ] Save a verified checkpoint so the auto-published TES update is live.
+- [x] Save a verified checkpoint so the auto-published TES update is live.
 - [x] Validate remaining public routes and representative service/project detail pages across the shared retro system.
 - [x] Record route-level visual evidence for the final validation set.
