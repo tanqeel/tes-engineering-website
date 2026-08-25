@@ -89,3 +89,30 @@ describe("TES mobile touch hardening", () => {
     expect(stylesheet).toContain('.tes-hero-media-control[data-active="true"]');
   });
 });
+
+describe("TES retro 90s visual system", () => {
+  it("centralizes the Windows-style palette, tiled shell, and zero-radius rule", () => {
+    expect(stylesheet).toContain("--tes-canvas: #c0c0c0");
+    expect(stylesheet).toContain("--tes-inverse-surface: #000080");
+    expect(stylesheet).toContain("background-size: 4px 4px");
+    expect(stylesheet).toContain("border-radius: 0 !important");
+    expect(stylesheet).toContain('font-family: "MS Sans Serif"');
+  });
+
+  it("gives interactive TES controls an authentic raised and pressed bevel state", () => {
+    expect(stylesheet).toContain("border-color: #ffffff #808080 #808080 #ffffff");
+    expect(stylesheet).toContain("border-color: #808080 #ffffff #ffffff #808080");
+    expect(stylesheet).toContain("transform: translate(1px, 1px)");
+    expect(stylesheet).toContain("outline: 2px dotted #000000 !important");
+  });
+
+  it("includes the requested marquee, rainbow, counter, construction, and reduced-motion treatments", () => {
+    expect(stylesheet).toContain(".retro-marquee");
+    expect(stylesheet).toContain("@keyframes retro-rainbow");
+    expect(stylesheet).toContain(".retro-hit-counter");
+    expect(stylesheet).toContain(".retro-construction-panel");
+    expect(stylesheet).toContain(".retro-colour-grid");
+    expect(stylesheet).toContain(".tes-site .tes-inverse-copy .retro-rainbow");
+    expect(stylesheet).toContain("animation: none");
+  });
+});
