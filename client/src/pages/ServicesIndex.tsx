@@ -40,7 +40,7 @@ export default function ServicesIndex() {
             title="Choose a technical delivery path."
             description="Each service has a dedicated page with the relevant deliverables, process, tools, and controlled project context."
           />
-          <div className="mt-10 grid gap-px bg-[var(--tes-line)] lg:grid-cols-2">
+          <div className="tes-mobile-service-grid mt-10 grid gap-px bg-[var(--tes-line)] lg:grid-cols-2">
             {services.map(([slug, detail], index) => (
               <ServiceIndexVisualCard
                 detail={detail}
