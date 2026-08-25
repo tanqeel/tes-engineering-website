@@ -99,6 +99,14 @@
 - [x] Add a behavior-neutral visual-release marker and republish because the permanent domain still serves the stale pre-repair frontend bundle.
 - [x] Ensure exactly one mobile service card can reveal its visual in the centered scroll focus band at a time.
 - [x] Validate the exclusive mobile visual behavior on both Home and Services without changing desktop hover behavior.
-- [ ] Publish and verify the exclusive mobile service-card activation correction on the permanent TES website.
-- [ ] Return the verified permanent TES URL for the mobile activation correction.
+- [x] Publish and verify the exclusive mobile service-card activation correction on the permanent TES website.
+- [x] Return the verified permanent TES URL for the mobile activation correction.
 - [x] Add a shared exclusive mobile-focus coordinator so Home cannot keep an adjacent card active at the same time.
+- [x] Restore the previous compact mobile service-card sizing after the oversized full-height presentation was rejected.
+- [x] Verify permanent Home and Services pages retain compact cards with one active mobile visual at a time.
+- [x] Return the verified permanent TES URL for the restored compact mobile sizing.
+
+# End of session updates
+
+- [x] User confirmed the prior compact mobile sizing should remain while preserving one-card-at-a-time visual activation.
+
