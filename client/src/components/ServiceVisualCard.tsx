@@ -12,6 +12,7 @@ type ServiceVisualCardProps = {
   };
 };
 
+// Final service-visual release marker; interaction behavior remains unchanged.
 export default function ServiceVisualCard({ service }: ServiceVisualCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null);
   const [mobileActive, setMobileActive] = useState(false);

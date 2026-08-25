@@ -81,3 +81,5 @@
 
 - [ ] Publish the service-visual redesign checkpoint permanently and verify the production domain serves it.
 - [ ] Independently verify the permanent TES site for updated service visuals on Home and /services, then return the live URL.
+
+- [ ] If the permanent domain remains stale, trigger a fresh managed deployment without changing service behavior.
