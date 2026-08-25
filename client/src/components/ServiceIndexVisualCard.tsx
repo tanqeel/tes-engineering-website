@@ -1,7 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { getCapabilityVisual } from "@/content/capabilityVisuals";
-import { isServiceCardInMobileFocus } from "@/lib/serviceVisualActivation";
+import {
+  activateMobileServiceCard,
+  clearMobileServiceCard,
+  isServiceCardInMobileFocus,
+  subscribeToMobileServiceFocus,
+} from "@/lib/serviceVisualActivation";
 
 type ServiceIndexVisualCardProps = {
   slug: string;
@@ -21,6 +26,7 @@ export default function ServiceIndexVisualCard({
   const cardRef = useRef<HTMLAnchorElement>(null);
   const [mobileActive, setMobileActive] = useState(false);
   const visual = getCapabilityVisual(slug);
+  const mobileFocusId = `services:${slug}`;
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
@@ -31,11 +37,17 @@ export default function ServiceIndexVisualCard({
     if (!mediaQuery.matches || !cardRef.current) return;
 
     const card = cardRef.current;
+    const unsubscribe = subscribeToMobileServiceFocus(activeCardId => {
+      setMobileActive(activeCardId === mobileFocusId);
+    });
     const observer = new IntersectionObserver(
-      ([entry]) =>
-        setMobileActive(
-          entry ? isServiceCardInMobileFocus(entry) : false
-        ),
+      ([entry]) => {
+        if (entry && isServiceCardInMobileFocus(entry)) {
+          activateMobileServiceCard(mobileFocusId);
+        } else {
+          clearMobileServiceCard(mobileFocusId);
+        }
+      },
       {
         rootMargin: "-49% 0px -49% 0px",
         threshold: 0.01,
@@ -51,9 +63,11 @@ export default function ServiceIndexVisualCard({
 
     return () => {
       observer.disconnect();
+      clearMobileServiceCard(mobileFocusId);
+      unsubscribe();
       mediaQuery.removeEventListener?.("change", handleMediaChange);
     };
-  }, []);
+  }, [mobileFocusId]);
 
   return (
     <a

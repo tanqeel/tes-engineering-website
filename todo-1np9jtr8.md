@@ -101,3 +101,4 @@
 - [x] Validate the exclusive mobile visual behavior on both Home and Services without changing desktop hover behavior.
 - [ ] Publish and verify the exclusive mobile service-card activation correction on the permanent TES website.
 - [ ] Return the verified permanent TES URL for the mobile activation correction.
+- [x] Add a shared exclusive mobile-focus coordinator so Home cannot keep an adjacent card active at the same time.
