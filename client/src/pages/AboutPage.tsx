@@ -14,14 +14,14 @@ export default function AboutPage() {
             <div>
               <p className="tes-eyebrow">About TES</p>
               <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
-                Built for the decisions that make steelwork move.
+                Built for the technical decisions behind steelwork.
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
               Top Engineering Solutions supports structural-steel project teams
               with coordinated modeling, detailing, drawings, and quantity
-              information. The public site makes selected technical outputs easy
-              to understand without exposing raw project files.
+              information. The public site focuses on the technical outputs TES
+              can show safely and clearly.
             </p>
           </div>
         </section>
@@ -29,12 +29,12 @@ export default function AboutPage() {
           <div>
             <p className="tes-eyebrow">Leadership</p>
             <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                A direct point of contact for every project conversation.
+              A direct point of contact for project conversations.
             </h2>
             <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-              TES presents verified leadership roles and supplied portraits only.
-              Additional biographies, credentials, and professional links are
-              added only when approved.
+              TES currently presents verified leadership roles and supplied
+              portraits only. Additional biographies, credentials, and
+              professional links will be added only when approved.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -54,7 +54,7 @@ export default function AboutPage() {
                 Markets
               </p>
               <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93]">
-                International support, held to one clear standard.
+                International project support.
               </h2>
             </div>
             <div className="grid gap-px bg-[var(--tes-surface-technical)] sm:grid-cols-2">
@@ -70,11 +70,11 @@ export default function AboutPage() {
             <div>
               <p className="tes-eyebrow">Work with TES</p>
               <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                Start with the scope and the information your team already holds.
+                Start with the scope and the information your team already has.
               </h2>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
-              Start a project{" "}
+              Request a quote{" "}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>

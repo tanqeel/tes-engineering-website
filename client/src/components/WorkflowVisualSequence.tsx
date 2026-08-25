@@ -90,7 +90,7 @@ export default function WorkflowVisualSequence() {
           />
         ))}
         <div
-          className="tes-sequence-backdrop absolute inset-0"
+          className="absolute inset-0 bg-gradient-to-t from-[oklch(0.09_0.02_246_/_0.96)] via-[oklch(0.09_0.02_246_/_0.25)] to-transparent"
           aria-hidden="true"
         />
 

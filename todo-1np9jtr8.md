@@ -65,10 +65,4 @@
 - [x] Identify every remaining no-cost SEO action that can be completed without paid tools or recurring automation.
 - [x] Implement and validate any evidence-supported no-cost on-site SEO improvements that preserve approved TES behavior.
 - [x] Create a free manual SEO monitoring and optimization workflow using Google Search Console, Bing Webmaster Tools, and on-demand review checkpoints.
-- [x] Publish verified zero-cost SEO workflow updates and provide the user the required free account-connection steps.
-- [x] Audit live TES page templates, rendered metadata, internal links, accessibility signals, and public search intent for zero-cost visibility opportunities.
-- [x] Implement only evidence-supported no-cost improvements to visible content, semantic structure, internal discovery, or structured data.
-- [x] Audit and document SEO-relevant accessibility signals on priority TES public routes.
-- [x] Perform and document a zero-cost public search-intent review for priority TES service pages.
-- [ ] Validate changed routes, crawler HTML, structured data, production build, and permanent public responses.
-- [ ] Publish and document the verified visibility-optimization update with realistic measurement limits.
+- [ ] Publish verified zero-cost SEO workflow updates and provide the user the required free account-connection steps.

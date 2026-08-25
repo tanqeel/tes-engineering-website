@@ -3,13 +3,13 @@ import BrandMark from "./BrandMark";
 
 export default function SiteFooter() {
   return (
-    <footer className="tes-site-footer border-t border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
+    <footer className="border-t border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
       <div className="container grid gap-10 py-10 sm:grid-cols-[1fr_auto] sm:items-end">
         <div>
           <BrandMark />
           <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-            Structural steel design, coordinated modeling and detailing,
-            fabrication drawings, and trade takeoffs for project teams worldwide.
+            Structural steel design, 3D modelling and detailing, fabrication and
+            shop drawings, and trade takeoffs for project teams worldwide.
           </p>
         </div>
         <div className="text-left sm:text-right">
@@ -20,7 +20,7 @@ export default function SiteFooter() {
             className="mt-2 inline-block text-sm font-semibold text-[var(--tes-on-surface)] transition-colors hover:text-[var(--tes-orange)]"
             href="/contact"
           >
-            Start a secure project discussion
+            Request a secure project quote
           </a>
         </div>
       </div>

@@ -23,24 +23,13 @@ describe("homepage hero brand hierarchy", () => {
     expect(source).toContain("tes-hero-media-control");
   });
 
-  it("uses the shared Bauhaus hero hierarchy for the refreshed homepage headline", () => {
+  it("uses the shared hover-only orange precision panel behavior for the homepage headline", () => {
     expect(source).toContain(
       'className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86]"'
     );
     expect(source).not.toContain(
       'className="tes-display mt-6 max-w-4xl bg-[var(--tes-orange)]'
     );
-    expect(source).toContain("Engineering detail, made tangible.");
-    expect(source).toContain("bg-[var(--tes-media-scrim)]");
-    expect(source).toContain("tes-home-hero-blue-block");
-    expect(source).toContain("tes-bauhaus-triangle--hero");
-  });
-
-  it("does not reintroduce retro-only marquee, counter, rainbow, or construction elements", () => {
-    expect(source).not.toContain("retro-marquee");
-    expect(source).not.toContain("retro-hot-badge");
-    expect(source).not.toContain("retro-rainbow");
-    expect(source).not.toContain("retro-hit-counter");
-    expect(source).not.toContain("retro-construction-panel");
+    expect(source).toContain("Engineering built on precision.");
   });
 });

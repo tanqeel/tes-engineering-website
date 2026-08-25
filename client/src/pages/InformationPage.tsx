@@ -5,9 +5,9 @@ import { useRoute } from "wouter";
 const content = {
   privacy: {
     eyebrow: "Privacy and enquiry handling",
-    title: "Project details stay on the private side of the boundary.",
+    title: "Project details stay on the project side of the boundary.",
     intro:
-      "TES uses information supplied through the project-enquiry path to understand and respond to the stated engineering scope with care.",
+      "TES uses information supplied through the project-enquiry path to understand and respond to the stated engineering scope.",
     sections: [
       [
         "What the form collects",
@@ -30,9 +30,9 @@ const content = {
   accessibility: {
     eyebrow: "Accessibility statement",
     title:
-      "Technical information should remain clear and usable across input methods and capabilities.",
+      "Technical information should remain usable across input methods and capabilities.",
     intro:
-      "TES aims to keep the public site clear, understandable, and operable with keyboard, pointer, touch, and assistive technologies.",
+      "TES aims to keep the public site understandable and operable with keyboard, pointer, touch, and assistive technologies.",
     sections: [
       [
         "Structure and controls",

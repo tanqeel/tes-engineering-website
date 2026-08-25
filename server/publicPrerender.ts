@@ -2,11 +2,7 @@ import {
   publicProjectSummary,
   type PublicLibraryProject,
 } from "@shared/publicProjectRegistry";
-import {
-  listPublishedProjectLinksByServiceSlug,
-  listPublishedProjects,
-  listPublishedServices,
-} from "./catalogue";
+import { listPublishedProjects, listPublishedServices } from "./catalogue";
 
 const DEFAULT_DESCRIPTION =
   "Structural steel design, 3D modelling and detailing, fabrication and shop drawings, and trade takeoff support from Top Engineering Solutions.";
@@ -228,18 +224,11 @@ export async function renderPublicFallback(
       item => item.slug === slug
     );
     if (!service) return unavailable(path);
-    const relatedProjects = await listPublishedProjectLinksByServiceSlug(slug);
-    const relatedProjectList = relatedProjects
-      .map(
-        project =>
-          `<li><a href="/projects/${encodeURIComponent(project.slug)}">${escapeHtml(project.title)}</a>${project.projectType ? ` — ${escapeHtml(project.projectType)}` : ""}</li>`
-      )
-      .join("");
     return {
       html: pageShell(
         service.name,
         service.summary,
-        `<p>This service is described through verified TES deliverable categories and structured project-service mappings. Project source files remain private.</p>${relatedProjectList ? `<h2>Relevant public projects</h2><ul>${relatedProjectList}</ul>` : ""}`
+        "<p>This service is described through verified TES deliverable categories and structured project-service mappings. Project source files remain private.</p>"
       ),
       title: `${service.name} | TES Engineering`,
       description: service.summary,

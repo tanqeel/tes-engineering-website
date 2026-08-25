@@ -9,9 +9,9 @@ const componentSource = readFileSync(
 
 describe("QuoteForm enquiry handoff", () => {
   it("uses a concise review-and-send confirmation without provider activation copy", () => {
-    expect(componentSource).toContain("Review the project details below.");
+    expect(componentSource).toContain("Check your details below.");
     expect(componentSource).toContain(
-      "Choose the handoff that suits your workflow"
+      "Choose how you would like to send your enquiry"
     );
     expect(componentSource).toContain("Open WhatsApp draft");
     expect(componentSource).toContain("Open email draft");
@@ -28,8 +28,5 @@ describe("QuoteForm enquiry handoff", () => {
     expect(componentSource).toContain('role="alert"');
     expect(componentSource).toContain("cloneElement(children");
     expect(componentSource).toContain('htmlFor={fieldId}');
-    expect(componentSource).toContain('className="tes-quote-form space-y-6"');
-    expect(componentSource).toContain("tes-recessed-field");
-    expect(componentSource).toContain("tes-status-panel");
   });
 });

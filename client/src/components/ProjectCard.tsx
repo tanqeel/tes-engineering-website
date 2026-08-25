@@ -87,7 +87,7 @@ export default function ProjectCard({
             />
           )}
           <div
-            className="tes-project-card__media-overlay absolute inset-0"
+            className="absolute inset-0 bg-gradient-to-t from-[oklch(0.1_0.018_247_/_0.58)] via-transparent to-[oklch(0.1_0.018_247_/_0.16)]"
             aria-hidden="true"
           />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
@@ -96,7 +96,7 @@ export default function ProjectCard({
             </span>
             {modelAvailable && (
               <span
-                className="tes-project-card__model-indicator grid size-9 place-items-center rounded-full border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)]"
+                className="grid size-9 place-items-center rounded-full border border-[var(--tes-line-on-inverse)] bg-[var(--tes-inverse-surface)] text-[var(--tes-on-inverse)]"
                 title="Interactive model available"
               >
                 <Boxes className="size-4" aria-hidden="true" />

@@ -1,18 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./catalogue", () => ({
-  listPublishedProjectLinksByServiceSlug: vi.fn(),
   listPublishedProjects: vi.fn(),
   listPublishedServices: vi.fn(),
 }));
 
 vi.mock("./publicProjectRegistry", () => ({ publicProjectSummary: vi.fn() }));
 
-import {
-  listPublishedProjectLinksByServiceSlug,
-  listPublishedProjects,
-  listPublishedServices,
-} from "./catalogue";
+import { listPublishedProjects, listPublishedServices } from "./catalogue";
 import { publicProjectSummary } from "./publicProjectRegistry";
 import {
   buildPublicHead,
@@ -37,7 +32,6 @@ const twelveServices = [
 
 describe("public semantic fallback helpers", () => {
   beforeEach(() => {
-    vi.mocked(listPublishedProjectLinksByServiceSlug).mockResolvedValue([]);
     vi.mocked(listPublishedProjects).mockResolvedValue([]);
     vi.mocked(listPublishedServices).mockResolvedValue(twelveServices);
     vi.mocked(publicProjectSummary).mockImplementation(
@@ -76,13 +70,6 @@ describe("public semantic fallback helpers", () => {
   });
 
   it("renders a newly added service detail as a successful public route", async () => {
-    vi.mocked(listPublishedProjectLinksByServiceSlug).mockResolvedValue([
-      {
-        slug: "tukwila-main-frame",
-        title: "Tukwila Main Frame",
-        projectType: "Structural steel",
-      },
-    ]);
     const fallback = await renderPublicFallback(
       "/services/connection-detailing",
       "https://tes.example"
@@ -91,8 +78,6 @@ describe("public semantic fallback helpers", () => {
     expect(fallback.status).toBe(200);
     expect(fallback.title).toBe("Connection Detailing | TES Engineering");
     expect(fallback.html).toContain("Connection support");
-    expect(fallback.html).toContain("Relevant public projects");
-    expect(fallback.html).toContain("/projects/tukwila-main-frame");
   });
 
   it("renders every static public page with an indexable response", async () => {

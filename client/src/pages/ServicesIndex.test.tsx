@@ -17,7 +17,7 @@ describe("ServicesIndex", () => {
     );
 
     expect(markup).toContain("TES services");
-    expect(markup).toContain("Choose the technical path that fits the scope.");
+    expect(markup).toContain("Choose a technical delivery path.");
     expect(markup).toContain('href="/services/structural-steel-detailing"');
     expect(markup).toContain('href="/services/3d-modeling"');
     expect(markup).toContain('href="/services/fabrication-ready-output"');

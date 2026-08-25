@@ -3,7 +3,6 @@ import {
   evidenceAssets,
   modelAssets,
   projectEvidence,
-  projectServices,
   projects,
   services,
 } from "../drizzle/schema";
@@ -27,31 +26,6 @@ export async function listPublishedServices() {
     .from(services)
     .where(eq(services.publicationStatus, published))
     .orderBy(asc(services.position));
-}
-
-export async function listPublishedProjectLinksByServiceSlug(
-  serviceSlug: string
-) {
-  const db = await getDb();
-  if (!db) return [];
-
-  return db
-    .select({
-      slug: projects.slug,
-      title: projects.title,
-      projectType: projects.projectType,
-    })
-    .from(projectServices)
-    .innerJoin(projects, eq(projects.id, projectServices.projectId))
-    .innerJoin(services, eq(services.id, projectServices.serviceId))
-    .where(
-      and(
-        eq(services.slug, serviceSlug),
-        eq(services.publicationStatus, published),
-        eq(projects.publicationStatus, published)
-      )
-    )
-    .orderBy(asc(projectServices.position), asc(projects.title));
 }
 
 export async function listFeaturedProjects() {

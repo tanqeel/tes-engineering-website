@@ -33,21 +33,21 @@ const servicePillars = [
   {
     number: "01",
     title: "Structural Steel Design",
-    body: "Clear structural-steel scope and coordinated design context, arranged for confident project decisions.",
+    body: "Clear structural-steel scope and coordinated design context for buildable project decisions.",
     href: "/services/structural-steel-detailing",
     visualSlug: "structural-steel-detailing",
   },
   {
     number: "02",
     title: "3D Steel Modeling & Detailing",
-    body: "Model-led steel detailing that gives project teams a clear technical view before production output.",
+    body: "Model-led steel detailing that gives project teams a coordinated technical view before production output.",
     href: "/services/3d-modeling",
     visualSlug: "3d-modeling",
   },
   {
     number: "03",
     title: "Steel Detailing & Shop Drawings",
-    body: "Drawing packages and fabrication context shaped around how steel information moves downstream.",
+    body: "Drawing packages and fabrication context shaped around how steel information is used downstream.",
     href: "/services/shop-drawing-production",
     visualSlug: "shop-drawing-production",
   },
@@ -181,7 +181,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <EngineeringStoryMotion>
-          <section className="tes-home-hero relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-[var(--tes-line)]">
+          <section className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-[var(--tes-line)]">
             <div
               className="absolute inset-0 overflow-hidden"
               aria-hidden="true"
@@ -200,11 +200,6 @@ export default function Home() {
               ))}
               <div className="tes-home-hero-overlay absolute inset-0" />
               <div className="tes-grid-surface absolute inset-0 opacity-55" />
-              <div className="tes-home-hero-blue-block absolute inset-y-0 right-0 hidden w-[42%] lg:block">
-                <span className="tes-bauhaus-orbit tes-bauhaus-orbit--large" />
-                <span className="tes-bauhaus-square tes-bauhaus-square--hero" />
-                <span className="tes-bauhaus-triangle tes-bauhaus-triangle--hero" />
-              </div>
             </div>
             <div className="container relative flex min-h-[calc(100svh-4.5rem)] items-end py-12 sm:py-16 lg:py-20">
               <div className="tes-inverse-copy max-w-4xl pb-2 lg:pb-7">
@@ -212,30 +207,30 @@ export default function Home() {
                   className="flex flex-wrap items-center gap-x-4 gap-y-2"
                   data-tes-hero-reveal
                 >
-                  <p className="tes-eyebrow">Structural steel, resolved with care</p>
+                  <p className="tes-eyebrow">Structural steel engineering</p>
                   <span className="tes-hero-coordinate">TES / INTL / 2026</span>
                 </div>
                 <h1
                   className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86]"
                   data-tes-hero-reveal
                 >
-                  Engineering detail, made tangible.
+                  Engineering built on precision.
                 </h1>
                 <p
                   className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-on-inverse)] sm:text-lg"
                   data-tes-hero-reveal
                 >
                   TES turns project inputs into coordinated models, detailing,
-                  fabrication drawings, and structured quantity information with
-                  a clear, steady path to delivery.
+                  fabrication drawings, and structured quantity information for
+                  steelwork teams worldwide.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3" data-tes-hero-reveal>
                   <a className="tes-button-primary" href="/projects">
-                    View the work{" "}
+                    Explore projects{" "}
                     <ArrowDownRight className="size-4" aria-hidden="true" />
                   </a>
                   <a className="tes-button-secondary" href="/contact">
-                    Start a project{" "}
+                    Request a quote{" "}
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -282,13 +277,13 @@ export default function Home() {
                   Core services
                 </p>
                 <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] sm:text-5xl">
-                  Technical clarity, shaped for delivery.
+                  Technical work, structured for delivery.
                 </h2>
               </div>
               <p className="max-w-xl text-sm leading-6 text-[oklch(0.31_0.03_246)] sm:text-base sm:leading-7">
-                TES brings modeling, detailing, drawings, and quantity
-                information into one readable system for fabrication,
-                construction, and project teams.
+                TES aligns technical modeling, detailing, drawings, and quantity
+                information around the real decisions that fabrication,
+                construction, and project teams need to make.
               </p>
             </div>
             <div className="mt-12 grid border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 xl:grid-cols-3">
@@ -310,7 +305,7 @@ export default function Home() {
                           loading="lazy"
                         />
                         <span
-                          className="absolute inset-0 -z-10 bg-[var(--tes-media-scrim)] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"
+                          className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,oklch(0.1_0.02_246_/_0.95),oklch(0.13_0.022_246_/_0.72))] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"
                           aria-hidden="true"
                         />
                       </>
@@ -338,8 +333,8 @@ export default function Home() {
         <section className="container scroll-mt-24 py-16 lg:py-24" id="process">
           <SectionIntro
             eyebrow="Our process"
-            title="A clear route from first input to project-ready output."
-            description="The workflow is structured around the practical information needs of a steelwork scope. Each stage is clear on its own and connected to the wider delivery path."
+            title="A clear route from input to project-ready output."
+            description="The workflow is structured around the practical information needs of a steelwork scope. Each stage can be reviewed independently while remaining connected to the wider delivery path."
           />
           <div className="mt-10">
             <WorkflowRail />
@@ -353,8 +348,8 @@ export default function Home() {
           <div className="container py-16 lg:py-24">
             <SectionIntro
               eyebrow="Selected work"
-              title="Real project outputs, arranged for clear technical understanding."
-              description="Explore a focused selection of TES work across structural frames, mezzanine structures, quantity-led scopes, and detailing outputs."
+              title="Real project outputs, curated for clear technical understanding."
+              description="Explore a focused selection of TES project work across structural frames, mezzanine structures, quantity-led scopes, and detailing outputs."
               action={
                 <a className="tes-button-secondary" href="/projects">
                   View all projects{" "}
@@ -384,8 +379,8 @@ export default function Home() {
         <section className="container py-16 lg:py-24">
           <SectionIntro
             eyebrow="Project outputs"
-              title="See the technical progression, not just the final image."
-              description="The project system connects drawing, structural model, detail, quantity, and delivery context whenever approved project material supports that story."
+            title="See the technical progression, not just the final image."
+            description="The project system connects drawing, structural model, detail, quantity, and delivery context whenever approved project material supports that progression."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
             <div className="tes-tech-card p-6 sm:p-8">
@@ -395,13 +390,13 @@ export default function Home() {
               />
               <p className="tes-eyebrow mt-10">Paul mezzanine</p>
               <h3 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)]">
-                From structural frame to detailing clarity.
+                From structural frame to detailing context.
               </h3>
               <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-                A supplied model set gives this project a clear view of the
-                platform, joist layout, stairs, supports, and detailed framing.
-                The public display stays focused on selected outputs rather than
-                raw source files.
+                A supplied model set gives this project a clearer view of the
+                platform, joist layout, stairs, supports, and detailed framing
+                context. The public display stays focused on selected outputs
+                rather than raw source files.
               </p>
               <figure className="tes-inverse-surface mt-7 overflow-hidden border border-[var(--tes-line)]">
                 <img
@@ -439,7 +434,7 @@ export default function Home() {
                       alt={output.altText}
                       loading="lazy"
                     />
-                    <figcaption className="tes-output-caption absolute inset-x-0 bottom-0 p-4 pt-14">
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.92)] to-transparent p-4 pt-14">
                       <p className="text-[0.6rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]">
                         {output.title.toUpperCase()}
                       </p>
@@ -488,11 +483,11 @@ export default function Home() {
             <div>
               <p className="tes-eyebrow">Leadership</p>
               <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                Direct expertise. Clear next steps.
+                Direct engineering leadership.
               </h2>
               <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
                 TES is led by an engineering-focused team with a clear point of
-                contact for every project conversation and delivery decision.
+                contact for every project conversation.
               </p>
               <a
                 className="mt-8 inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]"
@@ -515,12 +510,13 @@ export default function Home() {
             <div className="self-center">
               <p className="tes-eyebrow">Workflow visual</p>
               <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                From model to material clarity.
+                From model to deliverable.
               </h2>
               <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-                A paced visual sequence shows the relationship between
+                A paced visual sequence introduces the relationship between
                 structural context, coordinated models, technical detailing, and
-                fabrication-ready output without making a project-specific claim.
+                fabrication-ready output without making a project-specific
+                claim.
               </p>
             </div>
             <WorkflowVisualSequence />
@@ -539,24 +535,24 @@ export default function Home() {
             <div>
               <p className="tes-eyebrow">Start a project discussion</p>
               <h2 className="tes-display mt-4 max-w-3xl text-5xl font-semibold leading-[0.89] text-[var(--tes-on-surface)] sm:text-7xl">
-                Bring the scope. We will shape the next technical step.
+                Bring the scope. We will build the next technical step.
               </h2>
               <p className="mt-6 max-w-xl text-sm leading-6 text-[var(--tes-muted)]">
                 Tell TES about the project, required service, and delivery
                 timeline. Supporting files remain private within the secure
-                enquiry process from first brief to response.
+                enquiry process.
               </p>
               <div
                 className="tes-handoff-list mt-8"
                 aria-label="Enquiry preparation guide"
               >
-                <span>01 / PROJECT CONTEXT</span>
-                <span>02 / TECHNICAL INPUTS</span>
+                <span>01 / SERVICE ROUTE</span>
+                <span>02 / PROJECT INPUTS</span>
                 <span>03 / DELIVERY TIMING</span>
               </div>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
-              Start a project{" "}
+              Request a quote{" "}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>

@@ -48,7 +48,7 @@ export function EvidenceHero({
   return (
     <div className="relative mx-auto w-full max-w-2xl self-center lg:mx-0 lg:self-end">
       <div
-        className="tes-evidence-halo absolute -inset-6"
+        className="absolute -inset-6 bg-[radial-gradient(circle_at_70%_42%,oklch(0.7_0.1_205_/_0.2),transparent_58%)] blur-2xl"
         aria-hidden="true"
       />
       <div className="tes-tech-card relative overflow-hidden p-2 sm:p-3">
@@ -68,7 +68,7 @@ export function EvidenceHero({
                 : "No public drawing derivative is connected yet."}
             </div>
           )}
-          <div className="tes-media-caption-panel tes-inverse-copy absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 pt-16">
+          <div className="tes-inverse-copy absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 bg-gradient-to-t from-[oklch(0.125_0.018_247_/_0.94)] via-[oklch(0.125_0.018_247_/_0.54)] to-transparent p-5 pt-16">
             <div>
               <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
                 {project ? "REVIEWED PROJECT EVIDENCE" : "CATALOGUE CONNECTING"}

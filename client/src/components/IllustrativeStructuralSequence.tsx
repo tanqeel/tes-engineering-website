@@ -63,7 +63,7 @@ export default function IllustrativeStructuralSequence() {
             src={stage.imageUrl}
             alt={stage.altText}
           />
-          <div className="tes-media-caption-panel tes-inverse-copy absolute inset-x-0 bottom-0 p-6 sm:p-8">
+          <div className="tes-inverse-copy absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.16_0.025_246_/_0.96)] via-[oklch(0.16_0.025_246_/_0.62)] to-transparent p-6 sm:p-8">
             <p className="text-[0.61rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
               STRUCTURAL DELIVERY SEQUENCE
             </p>

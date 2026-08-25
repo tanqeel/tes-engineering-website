@@ -36,7 +36,7 @@ describe("SiteHeader", () => {
     expect(source).toContain("window.scrollTo({ top: 0, behavior:");
   });
 
-  it("includes Home and direct full-page destinations in the light industrial navigation shell", () => {
+  it("includes Home and direct full-page destinations in shared navigation", () => {
     const markup = renderToStaticMarkup(
       <ThemeProvider defaultTheme="dark" switchable>
         <Router ssrPath="/">
@@ -54,21 +54,26 @@ describe("SiteHeader", () => {
     expect(markup).toContain('href="/contact"');
     expect(markup).toContain("min-h-[4.75rem]");
     expect(markup).toContain("sm:min-h-20");
-    expect(markup).toContain("tes-header-status");
-    expect(markup).toContain("TES / STEEL");
-    expect(readFileSync(fileURLToPath(new URL("./SiteHeader.tsx", import.meta.url)), "utf8")).toContain("tes-mobile-nav-panel");
+    expect(markup).toContain('aria-label="Switch to light theme"');
+    expect(markup).not.toContain("Color theme");
+    expect(markup).not.toContain("Default");
   });
 
-  it("keeps navigation controls focused on routing and the quote action", () => {
+  it("uses one direct button toggle instead of a theme selection menu", () => {
     const source = readFileSync(
       fileURLToPath(new URL("./SiteHeader.tsx", import.meta.url)),
       "utf8"
     );
 
-    expect(source).toContain("tes-header-status");
-    expect(source).toContain("TES / STEEL");
-    expect(source).toContain('className="tes-icon-control lg:hidden"');
-    expect(source).not.toContain("ThemeToggle");
-    expect(source).not.toContain("useTheme");
+    expect(source).toContain("function ThemeToggle()");
+    expect(source).toContain("onClick={() => toggleTheme?.()}");
+    expect(source).toContain('const nextThemeLabel = isDark ? "light" : "dark"');
+    expect(source).toContain('<Sun className="size-[1.1rem]"');
+    expect(source).toContain('<Moon className="size-[1.05rem]"');
+    expect(source).not.toContain("DropdownMenu");
+    expect(source).not.toContain("Color theme");
+    expect(source).not.toContain("Dark Mode");
+    expect(source).not.toContain("Light Mode");
+    expect(source).not.toContain(">Default<");
   });
 });

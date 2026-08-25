@@ -7,17 +7,17 @@ const preparation = [
   [
     "01",
     "Project context",
-    "Share the steelwork scope and the context that will help TES understand the technical conversation.",
+    "Share the type of steelwork scope and the key project context that will help TES understand the enquiry.",
   ],
   [
     "02",
     "Required service",
-    "Select the technical need, from design support and modeling to drawings, fabrication data, takeoff, or estimation.",
+    "Select the current technical need, such as design support, modeling, drawings, fabrication data, takeoff, or estimation support.",
   ],
   [
     "03",
     "Delivery context",
-    "Use the project message to share the relevant scale, milestones, deliverables, and preferred next step.",
+    "Use the project message to explain relevant size, milestones, deliverables, and your preferred next step.",
   ],
 ] as const;
 
@@ -31,12 +31,12 @@ export default function ContactPage() {
             <div>
               <p className="tes-eyebrow">Request a quote</p>
               <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
-                Bring the scope into clear focus.
+                Bring the scope into focus.
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
-              Start with the project requirements, the required service, and the
-              delivery context. TES keeps the conversation direct, measured, and
+              Start with the project requirements, required service, and
+              delivery context. TES keeps the conversation direct, focused, and
               private.
             </p>
           </div>
@@ -45,7 +45,7 @@ export default function ContactPage() {
           <div>
             <p className="tes-eyebrow">Prepare the brief</p>
             <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-on-surface)]">
-              Practical input makes the technical path clearer.
+              Practical input makes a better technical conversation.
             </h2>
             <div className="mt-8 space-y-5">
               {preparation.map(([number, title, description]) => (
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 />
               }
               title="Structured intake"
-              body="The form collects only the project and delivery detail needed to understand the enquiry."
+              body="The form collects only the project and delivery details needed to understand the enquiry."
             />
             <InfoCard
               icon={

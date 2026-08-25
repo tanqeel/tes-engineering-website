@@ -334,8 +334,9 @@ export default function ServicePage() {
                   SERVICE DELIVERY
                 </p>
                 <p className="mt-3 text-sm leading-6 text-[var(--tes-muted)]">
-                  Each scope is shaped around agreed deliverables, real project
-                  inputs, and clear boundaries for public and private material.
+                  Each scope is shaped around the agreed deliverables, real
+                  project inputs, and clear boundaries for public or private
+                  material.
                 </p>
               </div>
             </div>
@@ -349,7 +350,7 @@ export default function ServicePage() {
             />
             <p className="tes-eyebrow mt-9">Main deliverables</p>
             <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-on-surface)]">
-              What this service can make clear.
+              What this service can include.
             </h2>
           </div>
           <ul className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-2">
@@ -372,12 +373,11 @@ export default function ServicePage() {
                 Process and tools
               </p>
               <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93]">
-                A calm, clear technical sequence.
+                A clear technical sequence.
               </h2>
               <p className="mt-5 max-w-md text-sm leading-6 text-[oklch(0.31_0.03_246)]">
                 The detailed route depends on the commissioned scope, but TES
-                keeps the core work visible and structured from first input to
-                agreed issue.
+                keeps the core work visible and structured from input to issue.
               </p>
             </div>
             <div className="grid gap-px bg-[var(--tes-surface-technical)] sm:grid-cols-2">
@@ -424,11 +424,11 @@ export default function ServicePage() {
         <section className="container py-14 lg:py-20">
           <SectionIntro
             eyebrow="Relevant projects"
-            title="Real project context, arranged for clear review."
-            description="The projects below come from the same controlled public library as the project field, using their published service and output tags."
+            title="Real project context for this service."
+            description="The projects below are drawn from the same controlled public library as the project field, using their published service and output tags."
             action={
               <Link className="tes-button-secondary" href="/projects">
-                View project work{" "}
+                Browse project field{" "}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             }
@@ -485,15 +485,15 @@ export default function ServicePage() {
             <div>
               <p className="tes-eyebrow !text-[var(--tes-deep)]">Next step</p>
               <h2 className="tes-display mt-4 max-w-3xl text-4xl font-semibold leading-[0.92]">
-                Bring the technical scope into focus before selecting the
-                deliverable path.
+                Discuss the technical scope before selecting the deliverable
+                path.
               </h2>
             </div>
             <a
               className="tes-button-primary w-fit"
               href={`/contact?service=${encodeURIComponent(detail.name)}`}
             >
-              Start a project{" "}
+              Request a quote{" "}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>

@@ -6,7 +6,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Menu, MoveUpRight } from "lucide-react";
+import { useTheme } from "@/contexts/ThemeContext";
+import { Menu, Moon, MoveUpRight, Sun } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import BrandMark from "./BrandMark";
@@ -23,7 +24,29 @@ const navigation = [
 
 type NavigationId = (typeof navigation)[number]["id"];
 
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+  const nextThemeLabel = isDark ? "light" : "dark";
+
+  return (
+    <button
+      aria-label={`Switch to ${nextThemeLabel} theme`}
+      className="tes-icon-control"
+      onClick={() => toggleTheme?.()}
+      type="button"
+    >
+      {isDark ? (
+        <Sun className="size-[1.1rem]" aria-hidden="true" />
+      ) : (
+        <Moon className="size-[1.05rem]" aria-hidden="true" />
+      )}
+    </button>
+  );
+}
+
 export default function SiteHeader() {
+  const { theme } = useTheme();
   const [location] = useLocation();
   const navRef = useRef<HTMLElement>(null);
   const linkRefs = useRef<Partial<Record<NavigationId, HTMLAnchorElement>>>({});
@@ -93,7 +116,7 @@ export default function SiteHeader() {
   }, [displayId]);
 
   return (
-    <header className="tes-site-header sticky top-0 z-40 text-[var(--tes-header-foreground)] backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[var(--tes-header-line)] bg-[var(--tes-header)] text-[var(--tes-header-foreground)] backdrop-blur-xl">
       <div className="container flex min-h-[4.75rem] items-center justify-between gap-5 sm:min-h-20">
         <a
           className="group inline-flex items-center gap-3"
@@ -143,11 +166,12 @@ export default function SiteHeader() {
           />
         </nav>
 
+        <div className="hidden min-[360px]:block md:hidden">
+          <ThemeToggle />
+        </div>
+
         <div className="hidden items-center gap-2 md:flex">
-          <span className="tes-header-status" aria-label="TES structural steel engineering">
-            <span className="tes-header-status__led" aria-hidden="true" />
-            TES / STEEL
-          </span>
+          <ThemeToggle />
           <Link
             className="tes-button-primary min-h-11 px-3.5 text-[0.65rem]"
             href="/contact"
@@ -168,12 +192,15 @@ export default function SiteHeader() {
             </button>
           </SheetTrigger>
           <SheetContent
-            className="tes-mobile-nav-panel w-[min(25rem,88vw)] p-0 text-[var(--tes-on-surface)]"
+            className="w-[min(25rem,88vw)] border-[var(--tes-line)] bg-[var(--tes-overlay)] p-0 text-[var(--tes-on-surface)]"
             side="right"
           >
             <SheetHeader className="border-b border-[var(--tes-line)] px-6 py-6">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <BrandMark tone="dark" />
+              <BrandMark tone={theme === "light" ? "dark" : "light"} />
+              <div className="mt-5 max-[359px]:block min-[360px]:hidden">
+                <ThemeToggle />
+              </div>
             </SheetHeader>
             <nav
               className="flex flex-col px-6 py-6"
@@ -182,7 +209,7 @@ export default function SiteHeader() {
               {navigation.map((item, index) => (
                 <SheetClose asChild key={item.id}>
                   <Link
-                    className="flex items-center justify-between border-b border-[var(--tes-line)] py-5 text-xl font-semibold tracking-[-0.04em] text-[var(--tes-on-surface)]"
+                    className="flex items-center justify-between border-b border-[var(--tes-line)] py-5 font-['Space_Grotesk'] text-xl tracking-[-0.04em] text-[var(--tes-on-surface)]"
                     href={item.route}
                   >
                     <span>{item.label}</span>

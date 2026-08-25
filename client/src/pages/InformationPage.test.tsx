@@ -11,10 +11,10 @@ describe("privacy and enquiry handling content", () => {
   it("retains the approved privacy statement without third-party delivery disclosure", () => {
     expect(pageSource).toContain("Privacy and enquiry handling");
     expect(pageSource).toContain(
-      "Project details stay on the private side of the boundary."
+      "Project details stay on the project side of the boundary."
     );
     expect(pageSource).toContain(
-      "TES uses information supplied through the project-enquiry path to understand and respond to the stated engineering scope with care."
+      "TES uses information supplied through the project-enquiry path to understand and respond to the stated engineering scope."
     );
     expect(pageSource).not.toContain("Free email delivery");
     expect(pageSource).not.toContain("FormSubmit");

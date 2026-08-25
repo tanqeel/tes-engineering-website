@@ -89,33 +89,3 @@ describe("TES mobile touch hardening", () => {
     expect(stylesheet).toContain('.tes-hero-media-control[data-active="true"]');
   });
 });
-
-describe("TES Bauhaus visual system", () => {
-  it("centralizes the supplied primary palette, geometric type, and square card language", () => {
-    expect(stylesheet).toContain("--tes-bauhaus-red: #d02020");
-    expect(stylesheet).toContain("--tes-bauhaus-blue: #1040c0");
-    expect(stylesheet).toContain("--tes-bauhaus-yellow: #f0c020");
-    expect(stylesheet).toContain("--tes-bauhaus-ink: #121212");
-    expect(stylesheet).toContain('font-family: "Outfit", Arial, sans-serif');
-    expect(stylesheet).toContain("border-radius: 0");
-  });
-
-  it("uses hard offset shadows, clear focus states, and a mechanical pressed response", () => {
-    expect(stylesheet).toContain("--tes-bauhaus-shadow: 6px 6px 0 0 var(--tes-bauhaus-ink)");
-    expect(stylesheet).toContain("box-shadow: var(--tes-bauhaus-shadow)");
-    expect(stylesheet).toContain("transform: translate(2px, 2px)");
-    expect(stylesheet).toContain("outline: 3px solid var(--tes-bauhaus-blue)");
-    expect(stylesheet).toContain(".tes-recessed-field:focus-within");
-  });
-
-  it("applies solid primary color blocks and honors the existing reduced-motion fallback", () => {
-    expect(stylesheet).toContain("#services {");
-    expect(stylesheet).toContain("#projects {");
-    expect(stylesheet).toContain("#reviews {");
-    expect(stylesheet).toContain("#contact {");
-    expect(stylesheet).toContain("@media (prefers-reduced-motion: reduce)");
-    expect(stylesheet).toContain(".tes-media-caption-panel");
-    expect(stylesheet).toContain(".tes-workflow-rail-backdrop");
-    expect(stylesheet).toContain(".tes-sequence-backdrop");
-  });
-});
