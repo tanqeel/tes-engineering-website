@@ -6,7 +6,7 @@
 - [x] Preserve all route behavior, forms, project archive access, accessibility affordances, and responsive navigation during the refresh.
 - [x] Add or update focused Vitest coverage for the revised content and visual-system contract.
 - [x] Run type checking, relevant tests, and desktop/mobile visual verification; resolve regressions found.
-- [ ] Save a production checkpoint and confirm the verified permanent TES website URL.
+- [x] Save a production checkpoint and confirm the verified permanent TES website URL.
 - [x] Refresh the remaining high-visibility route and shared-interface copy to use the clear, tactile, delivery-led TES voice without altering approved factual claims or enquiry behavior.
 - [x] Complete browser-level verification of the mobile navigation, key direct routes, and enquiry form interaction states using an available browser runtime.
 - [x] Reconcile the concurrent retro/90s restyle and ensure the attached cool-grey neumorphic brief governs all final TES visual decisions.
