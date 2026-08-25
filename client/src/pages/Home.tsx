@@ -179,22 +179,6 @@ export default function Home() {
     <div className="tes-site">
       <TesEntrance />
       <SiteHeader />
-      <div className="retro-marquee" aria-label="TES technical update">
-        <span className="sr-only">
-          TES provides structural steel design, 3D modelling, detailing,
-          fabrication drawings, and quantity takeoff support.
-        </span>
-        <div className="retro-marquee__track" aria-hidden="true">
-          <span className="retro-marquee__blue">TES TECHNICAL UPDATE //</span>
-          <span className="retro-marquee__yellow">STEEL MODELLING //</span>
-          <span className="retro-marquee__green">DRAWINGS READY //</span>
-          <span className="retro-marquee__red">PROJECT DESK //</span>
-          <span className="retro-marquee__blue">TES TECHNICAL UPDATE //</span>
-          <span className="retro-marquee__yellow">STEEL MODELLING //</span>
-          <span className="retro-marquee__green">DRAWINGS READY //</span>
-          <span className="retro-marquee__red">PROJECT DESK //</span>
-        </div>
-      </div>
       <main>
         <EngineeringStoryMotion>
           <section className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-[var(--tes-line)]">
@@ -225,17 +209,12 @@ export default function Home() {
                 >
                   <p className="tes-eyebrow">Structural steel engineering</p>
                   <span className="tes-hero-coordinate">TES / INTL / 2026</span>
-                  <span className="retro-hot-badge" aria-hidden="true">
-                    HOT!
-                  </span>
                 </div>
                 <h1
                   className="tes-display mt-6 max-w-4xl text-[clamp(3.35rem,8.2vw,7.85rem)] font-semibold leading-[0.86]"
                   data-tes-hero-reveal
                 >
-                  <span className="retro-rainbow">
-                    Engineering built on precision.
-                  </span>
+                  Engineering built on precision.
                 </h1>
                 <p
                   className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-on-inverse)] sm:text-lg"
@@ -260,10 +239,6 @@ export default function Home() {
                   <span>COORDINATION</span>
                   <span>DETAILING</span>
                   <span>DELIVERY</span>
-                </div>
-                <div className="retro-hit-counter mt-6" aria-label="TES project desk counter display">
-                  <span>TES / PROJECT DESK</span>
-                  <span aria-hidden="true">0000</span>
                 </div>
               </div>
               <div
@@ -290,7 +265,6 @@ export default function Home() {
             </div>
           </section>
         </EngineeringStoryMotion>
-        <hr className="retro-groove" aria-hidden="true" />
 
         <section
           className="scroll-mt-24 border-b border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]"
@@ -409,7 +383,7 @@ export default function Home() {
             description="The project system connects drawing, structural model, detail, quantity, and delivery context whenever approved project material supports that progression."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
-            <div className="tes-tech-card retro-window p-6 sm:p-8">
+            <div className="tes-tech-card p-6 sm:p-8">
               <Layers3
                 className="size-6 text-[var(--tes-orange)]"
                 aria-hidden="true"
@@ -550,7 +524,7 @@ export default function Home() {
         </section>
 
         <section
-          className="retro-construction-panel relative scroll-mt-24 overflow-hidden border-t border-[var(--tes-line)]"
+          className="relative scroll-mt-24 overflow-hidden border-t border-[var(--tes-line)]"
           id="contact"
         >
           <div
@@ -575,14 +549,6 @@ export default function Home() {
                 <span>01 / SERVICE ROUTE</span>
                 <span>02 / PROJECT INPUTS</span>
                 <span>03 / DELIVERY TIMING</span>
-              </div>
-              <div className="retro-colour-grid mt-7" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
               </div>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
