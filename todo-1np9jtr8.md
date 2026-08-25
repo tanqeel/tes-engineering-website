@@ -79,7 +79,9 @@
 - [x] Validate all 12 service cards on desktop, tablet, and mobile, including reduced-motion and image loading behavior.
 - [x] Publish the verified service visual redesign and provide the live TES URL.
 
-- [ ] Publish the service-visual redesign checkpoint permanently and verify the production domain serves it.
-- [ ] Independently verify the permanent TES site for updated service visuals on Home and /services, then return the live URL.
+- [x] Publish the service-visual redesign checkpoint permanently and verify the production domain serves it.
+- [x] Independently verify the permanent TES site for updated service visuals on Home and /services, then return the live URL.
 
-- [ ] If the permanent domain remains stale, trigger a fresh managed deployment without changing service behavior.
+- [x] If the permanent domain remains stale, trigger a fresh managed deployment without changing service behavior.
+
+- [x] Return the verified permanent TES live URL to the user after confirming the updated service visuals on Home and /services.
