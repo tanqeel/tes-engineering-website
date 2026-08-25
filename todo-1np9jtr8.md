@@ -95,5 +95,9 @@
 - [x] Apply a clear dark technical-sheet treatment to the remaining approved drawing assets so they read as full-card service visuals rather than white document pages.
 - [x] Publish the aligned service-visual update as a new permanent checkpoint.
 - [x] Verify the permanent TES Home and Services routes load all twelve updated visual cards without failed-image placeholders.
-- [ ] Return the verified live TES URL after the permanent-domain check passes.
+- [x] Return the verified live TES URL after the permanent-domain check passes.
 - [x] Add a behavior-neutral visual-release marker and republish because the permanent domain still serves the stale pre-repair frontend bundle.
+- [x] Ensure exactly one mobile service card can reveal its visual in the centered scroll focus band at a time.
+- [x] Validate the exclusive mobile visual behavior on both Home and Services without changing desktop hover behavior.
+- [ ] Publish and verify the exclusive mobile service-card activation correction on the permanent TES website.
+- [ ] Return the verified permanent TES URL for the mobile activation correction.

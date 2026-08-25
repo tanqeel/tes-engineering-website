@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { getCapabilityVisual } from "@/content/capabilityVisuals";
+import { isServiceCardInMobileFocus } from "@/lib/serviceVisualActivation";
 
 type ServiceVisualCardProps = {
   service: {
@@ -28,11 +29,14 @@ export default function ServiceVisualCard({ service }: ServiceVisualCardProps) {
 
     const card = cardRef.current;
     const observer = new IntersectionObserver(
-      ([entry]) => setMobileActive(entry?.isIntersecting ?? false),
+      ([entry]) =>
+        setMobileActive(
+          entry ? isServiceCardInMobileFocus(entry) : false
+        ),
       {
         root: null,
-        rootMargin: "-36% 0px -36% 0px",
-        threshold: 0.05,
+        rootMargin: "-49% 0px -49% 0px",
+        threshold: 0.01,
       },
     );
 

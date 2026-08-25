@@ -42,9 +42,11 @@ describe("TES cross-theme contrast system", () => {
     expect(serviceCard).toContain("tes-service-card__body");
     expect(serviceCard).toContain("data-mobile-active");
     expect(serviceCard).toContain("IntersectionObserver");
+    expect(serviceCard).toContain("isServiceCardInMobileFocus");
     expect(serviceIndexCard).toContain("tes-service-index-card__title");
     expect(serviceIndexCard).toContain("data-mobile-active");
     expect(serviceIndexCard).toContain("IntersectionObserver");
+    expect(serviceIndexCard).toContain("isServiceCardInMobileFocus");
     expect(home).not.toContain("--tes-mist");
   });
 
