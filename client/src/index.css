@@ -771,6 +771,11 @@ html {
     color: var(--tes-accent-on-inverse);
   }
 
+  .tes-service-visual--technical-sheet {
+    filter: invert(0.9) sepia(0.3) saturate(0.82) hue-rotate(142deg) brightness(0.78) contrast(1.28);
+    mix-blend-mode: screen;
+  }
+
   .tes-project-card {
     border: 1px solid var(--tes-line);
     background: linear-gradient(

@@ -59,7 +59,7 @@ export default function ServiceVisualCard({ service }: ServiceVisualCardProps) {
       {visual && (
         <>
           <img
-            className={`absolute inset-0 -z-10 size-full object-cover transition-[opacity,transform] duration-300 ease-out group-hover:scale-[1.025] group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none ${mobileActive ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 -z-10 size-full object-cover transition-[opacity,transform] duration-300 ease-out group-hover:scale-[1.025] group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none ${visual.visualTreatment === "technical-sheet" ? "tes-service-visual--technical-sheet" : ""} ${mobileActive ? "opacity-100" : "opacity-0"}`}
             src={visual.imageUrl}
             alt=""
             aria-hidden="true"
