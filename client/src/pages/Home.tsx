@@ -286,7 +286,7 @@ export default function Home() {
                 construction, and project teams need to make.
               </p>
             </div>
-            <div className="tes-mobile-service-grid mt-12 grid border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-12 grid border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 xl:grid-cols-3">
               {servicePillars.map(service => (
                 <ServiceVisualCard key={service.title} service={service} />
               ))}

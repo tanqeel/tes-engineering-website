@@ -888,18 +888,6 @@ html {
     }
   }
 
-  @media (max-width: 767px) {
-    .tes-mobile-service-grid {
-      grid-auto-rows: calc(100svh - 4.5rem);
-    }
-
-    .tes-mobile-service-grid > .tes-service-card,
-    .tes-mobile-service-grid > .tes-service-index-card {
-      min-height: calc(100svh - 4.5rem);
-      scroll-margin-top: 4.5rem;
-    }
-  }
-
   @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
     .tes-scroll-reveal-item {
       opacity: 0;

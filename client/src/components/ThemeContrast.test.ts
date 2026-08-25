@@ -11,7 +11,6 @@ function readSource(relativePath: string) {
 
 const stylesheet = readSource("../index.css");
 const home = readSource("../pages/Home.tsx");
-const servicesIndex = readSource("../pages/ServicesIndex.tsx");
 const serviceCard = readSource("./ServiceVisualCard.tsx");
 const serviceIndexCard = readSource("./ServiceIndexVisualCard.tsx");
 const workflowRail = readSource("./WorkflowRail.tsx");
@@ -48,9 +47,6 @@ describe("TES cross-theme contrast system", () => {
     expect(serviceIndexCard).toContain("data-mobile-active");
     expect(serviceIndexCard).toContain("IntersectionObserver");
     expect(serviceIndexCard).toContain("isServiceCardInMobileFocus");
-    expect(home).toContain("tes-mobile-service-grid");
-    expect(servicesIndex).toContain("tes-mobile-service-grid");
-    expect(stylesheet).toContain("grid-auto-rows: calc(100svh - 4.5rem)");
     expect(home).not.toContain("--tes-mist");
   });
 
