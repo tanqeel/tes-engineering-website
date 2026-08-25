@@ -65,16 +65,19 @@
 - [x] Identify every remaining no-cost SEO action that can be completed without paid tools or recurring automation.
 - [x] Implement and validate any evidence-supported no-cost on-site SEO improvements that preserve approved TES behavior.
 - [x] Create a free manual SEO monitoring and optimization workflow using Google Search Console, Bing Webmaster Tools, and on-demand review checkpoints.
-- [ ] Publish verified zero-cost SEO workflow updates and provide the user the required free account-connection steps.
+- [x] Publish verified zero-cost SEO workflow updates and provide the user the required free account-connection steps.
 
-- [ ] Replace reused service visuals with twelve distinct service-specific images whose subjects clearly communicate each service.
-- [ ] Improve service image clarity in light and dark themes without making text unreadable.
-- [ ] Preserve desktop hover/focus reveal behavior and add centered in-view activation on mobile with reset as the card leaves view.
-- [ ] Validate all 12 service cards on desktop, tablet, and mobile, including reduced-motion and image loading behavior.
-- [ ] Publish the verified service visual redesign and provide the live TES URL.
+- [x] Replace reused service visuals with twelve distinct service-specific images whose subjects clearly communicate each service.
+- [x] Improve service image clarity in light and dark themes without making text unreadable.
+- [x] Preserve desktop hover/focus reveal behavior and add centered in-view activation on mobile with reset as the card leaves view.
+- [x] Validate all 12 service cards on desktop, tablet, and mobile, including reduced-motion and image loading behavior.
+- [x] Publish the verified service visual redesign and provide the live TES URL.
 
-- [ ] Replace reused service visuals with twelve distinct service-specific images whose subjects clearly communicate each service.
-- [ ] Improve service image clarity in light and dark themes without making text unreadable.
-- [ ] Preserve desktop hover/focus reveal behavior and add centered in-view activation on mobile with reset as the card leaves view.
-- [ ] Validate all 12 service cards on desktop, tablet, and mobile, including reduced-motion and image loading behavior.
-- [ ] Publish the verified service visual redesign and provide the live TES URL.
+- [x] Replace reused service visuals with twelve distinct service-specific images whose subjects clearly communicate each service.
+- [x] Improve service image clarity in light and dark themes without making text unreadable.
+- [x] Preserve desktop hover/focus reveal behavior and add centered in-view activation on mobile with reset as the card leaves view.
+- [x] Validate all 12 service cards on desktop, tablet, and mobile, including reduced-motion and image loading behavior.
+- [x] Publish the verified service visual redesign and provide the live TES URL.
+
+- [ ] Publish the service-visual redesign checkpoint permanently and verify the production domain serves it.
+- [ ] Independently verify the permanent TES site for updated service visuals on Home and /services, then return the live URL.
