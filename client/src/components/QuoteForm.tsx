@@ -83,7 +83,7 @@ export default function QuoteForm() {
 
   return (
     <form
-      className="space-y-6"
+      className="tes-quote-form space-y-6"
       onSubmit={form.handleSubmit(onSubmit)}
       noValidate
       aria-busy={submitQuote.isPending}
@@ -152,7 +152,7 @@ export default function QuoteForm() {
 
       <label className="flex items-start gap-3 text-xs leading-5 text-[var(--tes-muted)]">
         <input
-          className="mt-1 size-4 accent-[var(--tes-orange)]"
+          className="tes-check-control mt-1 size-4 accent-[var(--tes-orange)]"
           type="checkbox"
           {...form.register("consentToPrivacy")}
         />
@@ -169,7 +169,7 @@ export default function QuoteForm() {
 
       {success && handoff && (
         <div
-          className="border border-[var(--tes-cyan)] bg-[oklch(0.3_0.05_205_/_0.25)] p-4 text-sm text-[var(--tes-on-surface)]"
+          className="tes-status-panel p-4 text-sm text-[var(--tes-on-surface)]"
           role="status"
           aria-live="polite"
         >
@@ -282,12 +282,12 @@ function Field({
   return (
     <div className={`block ${className}`}>
       <label
-        className="mb-2 block text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-muted)]"
+        className="tes-field-label mb-2 block text-[0.64rem] font-bold tracking-[0.12em] text-[var(--tes-muted)]"
         htmlFor={fieldId}
       >
         {label}
       </label>
-      <span className="block [&_input]:w-full [&_input]:border [&_input]:border-[var(--tes-line)] [&_input]:bg-[var(--tes-surface)] [&_input]:px-3 [&_input]:py-3 [&_input]:text-sm [&_input]:text-[var(--tes-on-surface)] [&_input]:outline-none [&_input:focus]:border-[var(--tes-cyan)] [&_select]:w-full [&_select]:border [&_select]:border-[var(--tes-line)] [&_select]:bg-[var(--tes-surface)] [&_select]:px-3 [&_select]:py-3 [&_select]:text-sm [&_select]:text-[var(--tes-on-surface)] [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:border [&_textarea]:border-[var(--tes-line)] [&_textarea]:bg-[var(--tes-surface)] [&_textarea]:px-3 [&_textarea]:py-3 [&_textarea]:text-sm [&_textarea]:leading-6 [&_textarea]:text-[var(--tes-on-surface)] [&_textarea]:outline-none [&_textarea:focus]:border-[var(--tes-cyan)]">
+      <span className="tes-recessed-field block [&_input]:w-full [&_input]:border [&_input]:border-[var(--tes-line)] [&_input]:bg-[var(--tes-surface)] [&_input]:px-3 [&_input]:py-3 [&_input]:text-sm [&_input]:text-[var(--tes-on-surface)] [&_input]:outline-none [&_input:focus]:border-[var(--tes-cyan)] [&_select]:w-full [&_select]:border [&_select]:border-[var(--tes-line)] [&_select]:bg-[var(--tes-surface)] [&_select]:px-3 [&_select]:py-3 [&_select]:text-sm [&_select]:text-[var(--tes-on-surface)] [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:border [&_textarea]:border-[var(--tes-line)] [&_textarea]:bg-[var(--tes-surface)] [&_textarea]:px-3 [&_textarea]:py-3 [&_textarea]:text-sm [&_textarea]:leading-6 [&_textarea]:text-[var(--tes-on-surface)] [&_textarea]:outline-none [&_textarea:focus]:border-[var(--tes-cyan)]">
         {cloneElement(children, {
           id: fieldId,
           "aria-describedby": error ? errorId : undefined,
