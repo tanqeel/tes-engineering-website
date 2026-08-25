@@ -66,3 +66,7 @@
 - [x] Implement and validate any evidence-supported no-cost on-site SEO improvements that preserve approved TES behavior.
 - [x] Create a free manual SEO monitoring and optimization workflow using Google Search Console, Bing Webmaster Tools, and on-demand review checkpoints.
 - [ ] Publish verified zero-cost SEO workflow updates and provide the user the required free account-connection steps.
+- [x] Identify the last verified pre-today TES checkpoint as `ec996f92` from 24 August 2026.
+- [x] Restore today’s TES visual copy and restyling changes to the pre-today version and validate tests, type checking, lint, and production build.
+- [ ] Checkpoint and permanently publish the restored pre-today TES version.
+- [ ] Synchronize the restored pre-today TES source to GitHub main and verify the final public URLs.
