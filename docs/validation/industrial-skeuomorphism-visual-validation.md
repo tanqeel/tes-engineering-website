@@ -53,3 +53,7 @@ After the dismissal transition, the menu dialog was absent from the document and
 ## Final Tablet Header Interaction Check — 768 × 1024
 
 After the retro-only artifacts were removed, the tablet header was rechecked at 768 × 1024. The visible **Request a quote** link measured approximately 160 × 44 px and displayed the same 2px safety-red focus outline with a 4px offset. The menu trigger opened the dialog through Enter, handed focus to **Close**, dismissed through Escape, and returned focus to **Open navigation menu**. This confirms the selected industrial visual treatment retains reachable, distinct header controls at tablet width.
+
+## Production Record
+
+The verified Industrial Skeuomorphism update was published through checkpoint `095cd192` and is available at [https://tesengineeri-nnc99nmy.manus.space](https://tesengineeri-nnc99nmy.manus.space). The checkpoint can also be opened through `manus-webdev://095cd192`.

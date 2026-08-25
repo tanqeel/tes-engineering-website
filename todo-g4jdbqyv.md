@@ -9,4 +9,5 @@
 - [x] Verify and document mobile-menu keyboard focus order, open/close behavior, and focus return after the industrial restyle.
 - [x] Repeat and document final mobile and tablet header interaction checks after removal of the retro-only artifacts.
 - [x] Re-run and document tablet-width header keyboard focus, reachable quote action, and menu-trigger behavior after removal of the retro-only artifacts.
-- [ ] Save a verified checkpoint that automatically publishes the completed TES update and record the live URL.
+- [x] Save a verified checkpoint that automatically publishes the completed TES update and record the live URL.
+- [x] Record the published TES URL and checkpoint reference in the production validation record and delivery response.
