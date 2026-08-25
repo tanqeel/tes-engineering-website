@@ -29,6 +29,10 @@ describe("ServicesIndex", () => {
     expect(markup).toContain('href="/services/as-built-drawings"');
     expect(markup).toContain('href="/services/bom-material-lists"');
     expect(markup).toContain('href="/services/full-trade-takeoffs"');
+    expect(markup).toContain("tes-service-index-card");
+    expect(markup).toContain("tes-service-structural-design-v2_dca9f5cf.jpg");
+    expect(markup).toContain("tes-service-full-trade-takeoffs-v2_49ab592f.jpg");
+    expect(markup.match(/data-mobile-active/g) ?? []).toHaveLength(0);
     expect(Object.keys(serviceDetails)).toHaveLength(12);
     expect(Object.values(serviceDetails).map(detail => detail.name)).toEqual([
       "Structural Steel Design",

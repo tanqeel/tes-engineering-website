@@ -13,6 +13,7 @@ import LeadershipCard from "@/components/LeadershipCard";
 import ProjectCard from "@/components/ProjectCard";
 import ReviewQuote from "@/components/ReviewQuote";
 import SectionIntro from "@/components/SectionIntro";
+import ServiceVisualCard from "@/components/ServiceVisualCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import TesEntrance from "@/components/TesEntrance";
@@ -22,7 +23,6 @@ import { approvedReviews } from "@/content/reviews";
 import { reviewPresentation } from "@/content/reviewPresentation";
 import { leadershipProfiles } from "@/content/leadership";
 import { illustrativeCoordinationVisual } from "@/content/illustrativeVisuals";
-import { getCapabilityVisual } from "@/content/capabilityVisuals";
 import {
   loadPublicProjectLibrary,
   type PublicLibraryProject,
@@ -287,45 +287,9 @@ export default function Home() {
               </p>
             </div>
             <div className="mt-12 grid border-l border-t border-[oklch(0.25_0.025_246_/_0.16)] sm:grid-cols-2 xl:grid-cols-3">
-              {servicePillars.map(service => {
-                const visual = getCapabilityVisual(service.visualSlug);
-                return (
-                  <a
-                    className="tes-service-card tes-mobile-motion-card group relative isolate overflow-hidden border-b border-r border-[oklch(0.25_0.025_246_/_0.16)] p-6 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--tes-orange)]"
-                    key={service.title}
-                    href={service.href}
-                  >
-                    {visual && (
-                      <>
-                        <img
-                          className="absolute inset-0 -z-10 size-full object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"
-                          src={visual.imageUrl}
-                          alt=""
-                          aria-hidden="true"
-                          loading="lazy"
-                        />
-                        <span
-                          className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,oklch(0.1_0.02_246_/_0.95),oklch(0.13_0.022_246_/_0.72))] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"
-                          aria-hidden="true"
-                        />
-                      </>
-                    )}
-                    <span className="tes-service-card__number text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-cyan)]">
-                      {service.number}
-                    </span>
-                    <h3 className="tes-service-card__title mt-10 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em]">
-                      {service.title}
-                    </h3>
-                    <p className="tes-service-card__body mt-4 text-sm leading-6 text-[oklch(0.31_0.03_246)]">
-                      {service.body}
-                    </p>
-                    <ArrowUpRight
-                      className="mt-8 size-4 text-[var(--tes-orange)] transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </a>
-                );
-              })}
+              {servicePillars.map(service => (
+                <ServiceVisualCard key={service.title} service={service} />
+              ))}
             </div>
           </div>
         </section>

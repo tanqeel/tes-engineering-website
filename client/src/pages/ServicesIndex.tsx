@@ -1,7 +1,7 @@
-import { ArrowUpRight, Layers3 } from "lucide-react";
+import { Layers3 } from "lucide-react";
 import React from "react";
-import { Link } from "wouter";
 import SectionIntro from "@/components/SectionIntro";
+import ServiceIndexVisualCard from "@/components/ServiceIndexVisualCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { serviceDetails } from "./ServicePage";
@@ -42,33 +42,12 @@ export default function ServicesIndex() {
           />
           <div className="mt-10 grid gap-px bg-[var(--tes-line)] lg:grid-cols-2">
             {services.map(([slug, detail], index) => (
-              <Link
-                className="tes-mobile-motion-card group bg-[var(--tes-surface)] p-6 transition-colors hover:bg-[var(--tes-surface-raised)] sm:p-8"
-                href={`/services/${slug}`}
+              <ServiceIndexVisualCard
+                detail={detail}
+                index={index}
                 key={slug}
-              >
-                <div className="flex items-start justify-between gap-5">
-                  <span className="text-[0.64rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <ArrowUpRight
-                    className="size-5 text-[var(--tes-muted)] transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="mt-12 text-[0.64rem] font-bold tracking-[0.13em] text-[var(--tes-muted)]">
-                  {detail.overline}
-                </p>
-                <h2 className="mt-3 font-['Space_Grotesk'] text-3xl font-semibold leading-[0.95] tracking-[-0.05em] text-[var(--tes-on-surface)] sm:text-4xl">
-                  {detail.name}
-                </h2>
-                <p className="mt-5 max-w-xl text-sm leading-6 text-[var(--tes-muted)]">
-                  {detail.summary}
-                </p>
-                <span className="mt-8 inline-flex text-[0.64rem] font-bold tracking-[0.14em] text-[var(--tes-on-surface)]">
-                  View service page
-                </span>
-              </Link>
+                slug={slug}
+              />
             ))}
           </div>
         </section>

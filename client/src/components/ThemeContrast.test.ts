@@ -11,6 +11,8 @@ function readSource(relativePath: string) {
 
 const stylesheet = readSource("../index.css");
 const home = readSource("../pages/Home.tsx");
+const serviceCard = readSource("./ServiceVisualCard.tsx");
+const serviceIndexCard = readSource("./ServiceIndexVisualCard.tsx");
 const workflowRail = readSource("./WorkflowRail.tsx");
 const workflowVisual = readSource("./WorkflowVisualSequence.tsx");
 const illustrativeSequence = readSource("./IllustrativeStructuralSequence.tsx");
@@ -35,9 +37,14 @@ describe("TES cross-theme contrast system", () => {
     expect(home).toContain("tes-inverse-copy max-w-4xl");
     expect(home).toContain("text-[var(--tes-on-inverse)]");
     expect(home).toContain("text-[var(--tes-muted-on-inverse)]");
-    expect(home).toContain("tes-service-card__number");
-    expect(home).toContain("tes-service-card__title");
-    expect(home).toContain("tes-service-card__body");
+    expect(serviceCard).toContain("tes-service-card__number");
+    expect(serviceCard).toContain("tes-service-card__title");
+    expect(serviceCard).toContain("tes-service-card__body");
+    expect(serviceCard).toContain("data-mobile-active");
+    expect(serviceCard).toContain("IntersectionObserver");
+    expect(serviceIndexCard).toContain("tes-service-index-card__title");
+    expect(serviceIndexCard).toContain("data-mobile-active");
+    expect(serviceIndexCard).toContain("IntersectionObserver");
     expect(home).not.toContain("--tes-mist");
   });
 
