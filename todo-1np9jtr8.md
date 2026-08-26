@@ -124,3 +124,4 @@
 - [x] Investigate the mobile Home hero screenshot state and confirm the settled headline has opaque, visible inverse text without changing approved hero imagery or desktop presentation.
 - [x] Validate the refined primary routes in both light and dark themes and re-check reduced-motion behavior on affected animation sections.
 - [ ] Publish the TES credibility refinement and verify all refined primary routes on the permanent domain.
+- [ ] Add a behavior-neutral refinement release marker and republish because the permanent domain currently serves mixed stale and updated route bundles.

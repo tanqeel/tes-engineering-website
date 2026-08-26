@@ -116,7 +116,10 @@ export default function SiteHeader() {
   }, [displayId]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--tes-header-line)] bg-[var(--tes-header)] text-[var(--tes-header-foreground)] backdrop-blur-xl">
+    <header
+      className="sticky top-0 z-40 border-b border-[var(--tes-header-line)] bg-[var(--tes-header)] text-[var(--tes-header-foreground)] backdrop-blur-xl"
+      data-refinement-release="tes-credibility-48fa3175"
+    >
       <div className="container flex min-h-[4.75rem] items-center justify-between gap-5 sm:min-h-20">
         <a
           className="group inline-flex items-center gap-3"
