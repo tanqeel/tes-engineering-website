@@ -6,9 +6,14 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
   loadPublicProjectLibrary,
+  publicProjectDisplayTitle,
   summarizePublicProjectLibrary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
+
+function hasGenericProjectTitle(project: PublicLibraryProject) {
+  return /^Selected Steel Project \d+$/.test(project.title);
+}
 
 function useProjectLibrary() {
   const [projects, setProjects] = useState<PublicLibraryProject[]>([]);
@@ -44,7 +49,7 @@ export default function ProjectsIndex() {
     () =>
       projects.filter(project => {
         const haystack =
-          `${project.title} ${project.projectType} ${project.services.join(" ")}`.toLowerCase();
+          `${publicProjectDisplayTitle(project)} ${project.projectType} ${project.services.join(" ")}`.toLowerCase();
         return (
           (service === "all" || project.services.includes(service)) &&
           (!modelOnly || Boolean(project.modelUrl)) &&
@@ -54,9 +59,12 @@ export default function ProjectsIndex() {
     [projects, modelOnly, query, service]
   );
   const featured = filtered.filter(project => project.tier === "flagship");
-  const representative = filtered.filter(
-    project => project.tier !== "flagship"
-  );
+  const representative = filtered
+    .filter(project => project.tier !== "flagship")
+    .sort(
+      (left, right) =>
+        Number(hasGenericProjectTitle(left)) - Number(hasGenericProjectTitle(right))
+    );
   const visibleRepresentative = representative.slice(0, representativeLimit);
 
   useEffect(() => setRepresentativeLimit(12), [query, modelOnly, service]);
@@ -68,16 +76,14 @@ export default function ProjectsIndex() {
         <section className="border-b border-[var(--tes-line)]">
           <div className="container grid gap-9 py-16 lg:grid-cols-[0.82fr_1.18fr] lg:py-24">
             <div>
-              <p className="tes-eyebrow">Project field</p>
+              <p className="tes-eyebrow">Projects</p>
               <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
-                Engineering work, made clear through selected outputs.
+                Selected engineering work, shown through approved outputs.
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
-              Explore the complete current approved public library of TES
-              projects. Every entry comes from the same controlled project
-              system used by services, project dossiers, technical outputs, and
-              search content.
+              Explore selected public project records that identify the project
+              type, linked TES services, and available technical output views.
             </p>
           </div>
         </section>
@@ -86,7 +92,7 @@ export default function ProjectsIndex() {
             <div className="container grid gap-5 py-6 lg:grid-cols-[auto_1fr] lg:items-center">
               <div className="border-l-2 border-[var(--tes-orange)] pl-4">
                 <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-                  APPROVED PUBLIC LIBRARY
+                  SELECTED PROJECT RECORDS
                 </p>
                 <p className="mt-1 font-['Space_Grotesk'] text-3xl font-semibold text-[var(--tes-on-surface)]">
                   {archiveCoverage.projectCount} records
@@ -94,11 +100,11 @@ export default function ProjectsIndex() {
               </div>
               <div>
                 <p className="max-w-3xl text-sm leading-6 text-[var(--tes-muted)]">
-                  The full current public project field includes{" "}
-                  {archiveCoverage.projectTypes.length} evidence-backed project
-                  types and {archiveCoverage.modelReadyCount} managed
-                  interactive models. Filters narrow the approved library; they
-                  never reveal archive-source files.
+                  The current public selection includes{" "}
+                  {archiveCoverage.projectTypes.length} project types and{" "}
+                  {archiveCoverage.modelReadyCount} interactive models. Filters
+                  narrow the published records; source files are not distributed
+                  through this site.
                 </p>
               </div>
             </div>
@@ -158,7 +164,7 @@ export default function ProjectsIndex() {
               INTERACTIVE MODELS · {archiveCoverage.modelReadyCount}
             </button>
             <p className="text-xs text-[var(--tes-muted)]">
-              Shows only projects with a controlled web-ready model derivative.
+              Shows only projects with an interactive web model.
             </p>
           </div>
         </section>
@@ -200,8 +206,8 @@ export default function ProjectsIndex() {
                 <div>
                   <SectionIntro
                     eyebrow="Project library"
-                    title="Representative scope across the public project field."
-                    description="A broader project index that keeps the same service mappings and controlled public derivatives as the featured work."
+                    title="More selected project records."
+                    description="A broader view of published project types, linked services, and selected technical outputs."
                   />
                   <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     {visibleRepresentative.map(project => (
@@ -240,8 +246,7 @@ export default function ProjectsIndex() {
             <div>
               <p className="tes-eyebrow">A project in mind?</p>
               <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                Use the project field to find relevant work, then tell us about
-                the next scope.
+                Find related work, then discuss the next scope.
               </h2>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">

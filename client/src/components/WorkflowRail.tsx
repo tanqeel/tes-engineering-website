@@ -5,52 +5,31 @@ import { getCapabilityVisual } from "@/content/capabilityVisuals";
 const stages = [
   {
     number: "01",
-    title: "Brief",
+    title: "Scope and inputs",
     description:
-      "Align scope, project inputs, service requirements, and delivery priorities before work begins.",
+      "Review the available drawings, specifications, models, required service, and agreed deliverables before technical work begins.",
     visualSlug: "structural-steel-detailing",
   },
   {
     number: "02",
-    title: "Model",
+    title: "Develop the information",
     description:
-      "Develop a coordinated structural-steel model that makes the scope visible and reviewable.",
+      "Develop the model, detail, drawings, quantities, or fabrication information that the commissioned scope requires.",
     visualSlug: "3d-modeling",
   },
   {
     number: "03",
-    title: "Detail",
+    title: "Review and revise",
     description:
-      "Resolve member, connection, and fabrication context through a disciplined detailing process.",
+      "Work through technical comments, coordination questions, and revisions as they apply to the agreed scope.",
     visualSlug: "shop-drawing-production",
   },
   {
     number: "04",
-    title: "Drawings",
+    title: "Issue agreed deliverables",
     description:
-      "Prepare clear shop, assembly, layout, and supporting drawing outputs for the agreed scope.",
+      "Prepare the applicable drawings, model views, schedules, material information, or fabrication data for the next project step.",
     visualSlug: "shop-drawing-production",
-  },
-  {
-    number: "05",
-    title: "Quantities",
-    description:
-      "Organize material, quantity, and takeoff information where it forms part of the commission.",
-    visualSlug: "quantity-takeoff-estimation",
-  },
-  {
-    number: "06",
-    title: "Estimate",
-    description:
-      "Support cost-estimation workflows with structured trade takeoff information when requested.",
-    visualSlug: "ifc-bim-coordination",
-  },
-  {
-    number: "07",
-    title: "Deliver",
-    description:
-      "Issue the agreed technical deliverables through a clear, accountable project communication path.",
-    visualSlug: "fabrication-ready-output",
   },
 ] as const;
 
@@ -79,7 +58,7 @@ export default function WorkflowRail() {
           </>
         )}
         <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-          ACTIVE STAGE / {activeStage.number}
+          CORE DELIVERY STEP / {activeStage.number}
         </p>
         <h3 className="tes-display mt-7 text-4xl font-semibold text-[var(--tes-on-inverse)]">
           {activeStage.title}
@@ -88,8 +67,8 @@ export default function WorkflowRail() {
           {activeStage.description}
         </p>
         <div className="mt-9 flex items-center gap-3 text-[0.66rem] font-bold tracking-[0.1em] text-[var(--tes-accent-on-inverse)]">
-          <CheckCircle2 className="size-4" aria-hidden="true" /> CONNECTED
-          DELIVERY FLOW
+          <CheckCircle2 className="size-4" aria-hidden="true" /> CORE DELIVERY
+          LOOP
         </div>
       </div>
       <div

@@ -17,7 +17,6 @@ import ServiceVisualCard from "@/components/ServiceVisualCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import TesEntrance from "@/components/TesEntrance";
-import WorkflowVisualSequence from "@/components/WorkflowVisualSequence";
 import WorkflowRail from "@/components/WorkflowRail";
 import { approvedReviews } from "@/content/reviews";
 import { reviewPresentation } from "@/content/reviewPresentation";
@@ -68,7 +67,7 @@ const servicePillars = [
   {
     number: "06",
     title: "Steel Cost Estimation & Procurement Support",
-    body: "Cost, material, and procurement-support context for clear steelwork decision-making.",
+    body: "Cost, material, and procurement information for clearer steelwork decision-making.",
     href: "/services/ifc-bim-coordination",
     visualSlug: "ifc-bim-coordination",
   },
@@ -220,9 +219,9 @@ export default function Home() {
                   className="mt-8 max-w-xl text-base leading-7 text-[var(--tes-on-inverse)] sm:text-lg"
                   data-tes-hero-reveal
                 >
-                  TES turns project inputs into coordinated models, detailing,
-                  fabrication drawings, and structured quantity information for
-                  steelwork teams worldwide.
+                  TES supports fabricators, contractors, engineers, estimators,
+                  and project teams with coordinated models, drawings, quantity
+                  information, and fabrication support for steelwork scopes.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3" data-tes-hero-reveal>
                   <a className="tes-button-primary" href="/projects">
@@ -277,7 +276,7 @@ export default function Home() {
                   Core services
                 </p>
                 <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] sm:text-5xl">
-                  Technical work, structured for delivery.
+                  Technical information for the next project decision.
                 </h2>
               </div>
               <p className="max-w-xl text-sm leading-6 text-[oklch(0.31_0.03_246)] sm:text-base sm:leading-7">
@@ -297,8 +296,8 @@ export default function Home() {
         <section className="container scroll-mt-24 py-16 lg:py-24" id="process">
           <SectionIntro
             eyebrow="Our process"
-            title="A clear route from input to project-ready output."
-            description="The workflow is structured around the practical information needs of a steelwork scope. Each stage can be reviewed independently while remaining connected to the wider delivery path."
+            title="From scope and inputs to agreed deliverables."
+            description="The core delivery loop begins with the available project information, develops the commissioned technical work, moves through review where required, and issues the deliverables agreed for that scope."
           />
           <div className="mt-10">
             <WorkflowRail />
@@ -312,8 +311,8 @@ export default function Home() {
           <div className="container py-16 lg:py-24">
             <SectionIntro
               eyebrow="Selected work"
-              title="Real project outputs, curated for clear technical understanding."
-              description="Explore a focused selection of TES project work across structural frames, mezzanine structures, quantity-led scopes, and detailing outputs."
+              title="Selected project work, shown through technical output views."
+              description="Explore published examples across structural frames, mezzanine structures, quantity-led scopes, and detailing work."
               action={
                 <a className="tes-button-secondary" href="/projects">
                   View all projects{" "}
@@ -343,8 +342,8 @@ export default function Home() {
         <section className="container py-16 lg:py-24">
           <SectionIntro
             eyebrow="Project outputs"
-            title="See the technical progression, not just the final image."
-            description="The project system connects drawing, structural model, detail, quantity, and delivery context whenever approved project material supports that progression."
+            title="See drawings, models, and details in context."
+            description="Selected project pages can show drawing views, structural models, details, and quantity information where those outputs are approved for public viewing."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
             <div className="tes-tech-card p-6 sm:p-8">
@@ -354,12 +353,12 @@ export default function Home() {
               />
               <p className="tes-eyebrow mt-10">Paul mezzanine</p>
               <h3 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)]">
-                From structural frame to detailing context.
+                From structural frame to drawing information.
               </h3>
               <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
                 A supplied model set gives this project a clearer view of the
                 platform, joist layout, stairs, supports, and detailed framing
-                context. The public display stays focused on selected outputs
+                information. The public display focuses on selected output views
                 rather than raw source files.
               </p>
               <figure className="tes-inverse-surface mt-7 overflow-hidden border border-[var(--tes-line)]">
@@ -469,24 +468,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-t border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
-          <div className="container grid gap-9 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
-            <div className="self-center">
-              <p className="tes-eyebrow">Workflow visual</p>
-              <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                From model to deliverable.
-              </h2>
-              <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-                A paced visual sequence introduces the relationship between
-                structural context, coordinated models, technical detailing, and
-                fabrication-ready output without making a project-specific
-                claim.
-              </p>
-            </div>
-            <WorkflowVisualSequence />
-          </div>
-        </section>
-
         <section
           className="relative scroll-mt-24 overflow-hidden border-t border-[var(--tes-line)]"
           id="contact"
@@ -499,12 +480,12 @@ export default function Home() {
             <div>
               <p className="tes-eyebrow">Start a project discussion</p>
               <h2 className="tes-display mt-4 max-w-3xl text-5xl font-semibold leading-[0.89] text-[var(--tes-on-surface)] sm:text-7xl">
-                Bring the scope. We will build the next technical step.
+                Tell TES what the next project needs.
               </h2>
               <p className="mt-6 max-w-xl text-sm leading-6 text-[var(--tes-muted)]">
-                Tell TES about the project, required service, and delivery
-                timeline. Supporting files remain private within the secure
-                enquiry process.
+                Share the project type, required service, available information,
+                intended deliverables, and target issue timing. Enquiry content
+                is not published through this website.
               </p>
               <div
                 className="tes-handoff-list mt-8"

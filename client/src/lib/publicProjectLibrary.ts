@@ -5,6 +5,7 @@ import {
 
 export {
   findPublicProject,
+  publicProjectDisplayTitle,
   publicProjectLibraryPath,
   publicProjectSummary,
   type PublicLibraryProject,

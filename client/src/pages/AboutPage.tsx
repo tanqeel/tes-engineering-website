@@ -18,10 +18,10 @@ export default function AboutPage() {
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
-              Top Engineering Solutions supports structural-steel project teams
-              with coordinated modeling, detailing, drawings, and quantity
-              information. The public site focuses on the technical outputs TES
-              can show safely and clearly.
+              TES, short for Top Engineering Solutions, supports structural
+              steel project teams with modeling, detailing, drawings, quantity
+              information, and fabrication support. This website shares selected
+              public examples of that work.
             </p>
           </div>
         </section>
@@ -32,9 +32,9 @@ export default function AboutPage() {
               A direct point of contact for project conversations.
             </h2>
             <p className="mt-6 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-              TES currently presents verified leadership roles and supplied
-              portraits only. Additional biographies, credentials, and
-              professional links will be added only when approved.
+              TES presents the leadership roles and supplied profiles available
+              for public viewing. Additional biographies, credentials, and
+              professional links are added only when they are approved.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">

@@ -50,8 +50,20 @@ export type PublicProjectLibrary = {
 export const publicProjectLibraryPath =
   "/manus-storage/tes-public-project-library-current_7f5bbc38.json";
 
+export function publicProjectDisplayTitle(project: PublicLibraryProject) {
+  if (!/^Selected Steel Project \d+$/.test(project.title)) {
+    return project.title;
+  }
+
+  const type = project.projectType?.trim() || "Structural steel";
+  const market = project.market?.trim();
+  return `Selected ${type} project${market ? ` — ${market}` : ""}`;
+}
+
 export function publicProjectSummary(project: PublicLibraryProject) {
-  return `${project.projectType} project context with selected public TES outputs.`;
+  const services = project.services.slice(0, 2).join(" and ");
+  const scope = services ? ` Linked TES services include ${services}.` : "";
+  return `Selected public outputs from a ${project.projectType} project.${scope}`;
 }
 
 export function findPublicProject(library: PublicProjectLibrary, slug: string) {

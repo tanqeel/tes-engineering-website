@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import {
   loadPublicProjectLibrary,
+  publicProjectDisplayTitle,
   publicProjectSummary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
@@ -151,7 +152,7 @@ export function metadataForPath(path: string): SeoMeta {
 
 export function dynamicProjectMeta(project: PublicLibraryProject): SeoMeta {
   return {
-    title: `${project.title} | TES Projects`,
+    title: `${publicProjectDisplayTitle(project)} | TES Projects`,
     description: publicProjectSummary(project),
     canonicalPath: `/projects/${project.slug}`,
   };

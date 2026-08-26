@@ -15,28 +15,28 @@ import WorkflowRail from "@/components/WorkflowRail";
 const sequence = [
   [
     "01",
-    "Inputs",
-    "Project information is reviewed against the agreed service scope.",
+    "Project inputs",
+    "Drawings, specifications, models, existing records, and required services establish the working starting point.",
   ],
   [
     "02",
-    "2D context",
-    "Approved layouts, reference drawings, or project inputs establish the spatial and technical baseline.",
+    "Model and detailing",
+    "Modeling, member coordination, connection work, and technical detailing are used where the commission requires them.",
   ],
   [
     "03",
-    "3D coordination",
-    "Structural members and relationships are inspected through model-led context where the project supports it.",
+    "Drawing production",
+    "Shop, assembly, fabrication, general arrangement, erection, and as-built drawings are prepared only when they form part of the scope.",
   ],
   [
     "04",
-    "Detail and drawings",
-    "Relevant shop, assembly, fabrication, or layout output is prepared for the agreed deliverable path.",
+    "Quantity information",
+    "Takeoffs, BOQs, BOMs, MTOs, and material lists are prepared where the project needs quantity or material information.",
   ],
   [
     "05",
-    "Quantity and delivery",
-    "Material and quantity information is organized when takeoff or estimation forms part of the commission.",
+    "Fabrication support",
+    "Fabrication data, CNC outputs, issue packages, and record updates are prepared when they are included in the agreed deliverables.",
   ],
 ] as const;
 
@@ -50,33 +50,49 @@ export default function ProcessPage() {
             <div>
               <p className="tes-eyebrow">Our process</p>
               <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
-                A connected technical delivery path.
+                From project brief to issue-ready steelwork information.
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
-              TES work is organized around a clear progression from project
-              information through model and detailing context to the outputs a
-              project team has agreed to receive.
+              TES supports fabricators, contractors, engineers, estimators, and
+              project teams with the drawings, models, quantities, material
+              information, and fabrication support that their scope requires.
             </p>
           </div>
         </section>
         <section className="container py-16 lg:py-24">
-          <WorkflowRail />
+          <div className="grid gap-7 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+            <div>
+              <p className="tes-eyebrow">How work progresses</p>
+              <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
+                A core delivery loop, adjusted to the scope.
+              </h2>
+            </div>
+            <p className="max-w-2xl text-sm leading-6 text-[var(--tes-muted)]">
+              Every commission begins by establishing what information is
+              available and what needs to be issued. The work then develops,
+              moves through review and revisions where required, and finishes
+              with the deliverables agreed for that project.
+            </p>
+          </div>
+          <div className="mt-10">
+            <WorkflowRail />
+          </div>
         </section>
         <section className="border-y border-[var(--tes-line)] bg-[var(--tes-surface-soft)] text-[var(--tes-deep)]">
           <div className="container py-16 lg:py-24">
             <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
                 <p className="tes-eyebrow !text-[var(--tes-deep)]">
-                  Engineering visualization
+                  Scope-specific technical work
                 </p>
                 <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] sm:text-5xl">
-                  2D, 3D, and extensible 4D context.
+                  Choose the modules the project actually needs.
                 </h2>
                 <p className="mt-6 max-w-md text-sm leading-6 text-[oklch(0.31_0.03_246)]">
-                  The visualization system scales from selected drawing views to
-                  interactive public models and stepwise assembly sequences.
-                  Each experience retains labels and static alternatives.
+                  Not every project needs every TES service. The work is shaped
+                  around the required technical information, review points, and
+                  agreed deliverables rather than a fixed product sequence.
                 </p>
               </div>
               <div className="grid gap-px bg-[var(--tes-surface-technical)] sm:grid-cols-2 lg:grid-cols-5">
@@ -123,44 +139,44 @@ export default function ProcessPage() {
           <div className="container py-16 lg:py-24">
             <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
               <div>
-                <p className="tes-eyebrow">TES demonstrations</p>
+                <p className="tes-eyebrow">See the work in context</p>
                 <h2 className="tes-display mt-4 max-w-md text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                  See the delivery path in full.
+                  See how steelwork information moves from inputs to issue.
                 </h2>
                 <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-                  Three complete demonstrations show how TES frames scope,
-                  develops technical context, and prepares information for the
-                  next project step.
+                  These demonstrations show how project inputs, coordination,
+                  drawings, quantity information, review, and issue work can
+                  come together across a steelwork commission.
                 </p>
               </div>
               <p className="max-w-2xl text-sm leading-6 text-[var(--tes-muted)]">
                 Use the built-in player controls to start audio, pause, seek,
                 adjust playback, or open fullscreen. These demonstrations
-                explain the TES delivery approach; project dossiers remain the
-                place for controlled project-specific evidence.
+                explain TES working methods. Project pages show the selected
+                public outputs available for individual commissions.
               </p>
             </div>
             <div className="mt-10 grid gap-6 xl:grid-cols-3">
               <VideoModule
                 variant="complete"
                 title="From inputs to issued outputs"
-                caption="A complete overview of design inputs, coordination, drawing and quantity context, quality review, and connection information."
+                caption="An overview of project inputs, coordination, drawing and quantity work, review, and connection information."
                 videoSrc="/manus-storage/tes-capability-overview_5921ff2b.mp4"
                 posterSrc="/manus-storage/demo-1-contact-sheet_1fd3b8c1.jpg"
                 durationLabel="4 min 52 sec"
               />
               <VideoModule
                 variant="complete"
-                title="A connected project workflow"
-                caption="A complete walkthrough of requirements, project inputs, drawings and takeoffs, review cycles, and final project delivery."
+                title="A practical project workflow"
+                caption="A walkthrough of requirements, project inputs, drawings and takeoffs, review cycles, and agreed deliverables."
                 videoSrc="/manus-storage/tes-process-walkthrough_ac940676.mp4"
                 posterSrc="/manus-storage/demo-2-contact-sheet_b2678e7d.jpg"
                 durationLabel="6 min 29 sec"
               />
               <VideoModule
                 variant="complete"
-                title="Documentation to delivery context"
-                caption="A complete overview of precision documentation, schedules, material information, and packaged technical deliverables."
+                title="Documentation to agreed deliverables"
+                caption="An overview of precision documentation, schedules, material information, and issued technical deliverables."
                 videoSrc="/manus-storage/tes-output-delivery-overview_efaeb5cc.mp4"
                 posterSrc="/manus-storage/demo-3-contact-sheet_0e371376.jpg"
                 durationLabel="1 min 11 sec"
@@ -173,8 +189,12 @@ export default function ProcessPage() {
             <div>
               <p className="tes-eyebrow">Discuss a project</p>
               <h2 className="tes-display mt-4 max-w-2xl text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)] sm:text-5xl">
-                The best starting point is the real project brief.
+                Bring the project brief into focus.
               </h2>
+              <p className="mt-5 max-w-xl text-sm leading-6 text-[var(--tes-muted)]">
+                Share the project type, required service, intended deliverables,
+                and target issue timing so the scope can be discussed clearly.
+              </p>
             </div>
             <a className="tes-button-primary w-fit" href="/contact">
               Request a quote{" "}

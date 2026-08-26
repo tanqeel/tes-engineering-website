@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import ProjectCard from "@/components/ProjectCard";
 import {
+  publicProjectDisplayTitle,
   summarizePublicProjectLibrary,
   type PublicLibraryProject,
 } from "@/lib/publicProjectLibrary";
@@ -80,11 +81,24 @@ describe("project index presentation states", () => {
     });
   });
 
+  it("uses an approved neutral descriptor when the registry carries a generic project label", () => {
+    expect(
+      publicProjectDisplayTitle({
+        ...publishedProject,
+        title: "Selected Steel Project 10",
+        market: "Australia",
+        projectType: "Commercial steelwork",
+      })
+    ).toBe("Selected Commercial steelwork project — Australia");
+  });
+
   it("keeps project filters touch-safe and announces narrowed results", () => {
     expect(projectIndexSource).toContain('role="search"');
     expect(projectIndexSource).toContain('aria-controls="project-library-results"');
     expect(projectIndexSource).toContain('role="status"');
     expect(projectIndexSource).toContain('aria-live="polite"');
     expect(projectIndexSource).toContain("min-h-11");
+    expect(projectIndexSource).toContain("hasGenericProjectTitle");
+    expect(projectIndexSource).toContain("Number(hasGenericProjectTitle(left))");
   });
 });

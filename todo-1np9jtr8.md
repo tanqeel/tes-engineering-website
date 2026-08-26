@@ -110,3 +110,17 @@
 
 - [x] User confirmed the prior compact mobile sizing should remain while preserving one-card-at-a-time visual activation.
 
+## Evidence-led website refinement
+
+- [x] Rebuild the Our Process page around a core delivery loop and scope-specific modules while retaining approved visual identity and interaction quality.
+- [x] Clarify the twelve service pages with distinct client-facing purpose, inputs, outputs, and supported scope boundaries.
+- [x] Refine the Projects, dossiers, reviews, About, and contact experience using only approved source material and concise privacy-boundary messaging.
+- [x] Improve Home hierarchy and sitewide copy so TES reads as a real engineering company rather than a system-explaining website.
+- [x] Preserve SEO, routes, theme behavior, responsive layouts, accessibility, reduced-motion support, and existing approved functionality.
+- [x] Add or update regression coverage for the rebuilt process and refined content components.
+- [x] Run full desktop, mobile, interaction, accessibility, test, type-check, lint, build, and permanent-domain verification.
+- [ ] Publish and verify the full TES credibility refinement on the permanent website.
+- [ ] Return the verified permanent TES URL and checkpoint for the full refinement.
+- [x] Investigate the mobile Home hero screenshot state and confirm the settled headline has opaque, visible inverse text without changing approved hero imagery or desktop presentation.
+- [x] Validate the refined primary routes in both light and dark themes and re-check reduced-motion behavior on affected animation sections.
+- [ ] Publish the TES credibility refinement and verify all refined primary routes on the permanent domain.

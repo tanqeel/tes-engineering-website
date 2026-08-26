@@ -1,7 +1,10 @@
 import { ArrowUpRight, Boxes } from "lucide-react";
 import React from "react";
 import { getProjectCapabilityVisual } from "@/content/capabilityVisuals";
-import type { PublicLibraryProject } from "@/lib/publicProjectLibrary";
+import {
+  publicProjectDisplayTitle,
+  type PublicLibraryProject,
+} from "@/lib/publicProjectLibrary";
 
 function stableVisualIndex(value: string, length: number) {
   let hash = 0;
@@ -53,6 +56,7 @@ export default function ProjectCard({
   const modelAvailable = Boolean(project.modelUrl);
   const visual = getProjectVisual(project);
   const outputCount = project.outputs.length;
+  const displayTitle = publicProjectDisplayTitle(project);
   return (
     <article className="tes-project-card tes-mobile-motion-card group overflow-hidden">
       <a
@@ -110,7 +114,7 @@ export default function ProjectCard({
             <span>{outputCount} PUBLIC OUTPUT{outputCount === 1 ? "" : "S"}</span>
           </div>
           <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
-            {project.title}
+            {displayTitle}
           </h3>
           <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--tes-muted)]">
             {project.services.slice(0, 3).join(" · ")}

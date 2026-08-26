@@ -6,18 +6,18 @@ import SiteHeader from "@/components/SiteHeader";
 const preparation = [
   [
     "01",
-    "Project context",
-    "Share the type of steelwork scope and the key project context that will help TES understand the enquiry.",
+    "Project information",
+    "Share the project type, available drawings or models, current revision status, and the steelwork context that will help TES understand the enquiry.",
   ],
   [
     "02",
     "Required service",
-    "Select the current technical need, such as design support, modeling, drawings, fabrication data, takeoff, or estimation support.",
+    "Select the current technical need, such as design support, modeling, drawings, fabrication data, takeoff, material information, or estimation support.",
   ],
   [
     "03",
-    "Delivery context",
-    "Use the project message to explain relevant size, milestones, deliverables, and your preferred next step.",
+    "Required deliverables",
+    "Use the project message to explain the intended drawings, models, schedules, fabrication information, target issue timing, and any review requirements.",
   ],
 ] as const;
 
@@ -31,13 +31,13 @@ export default function ContactPage() {
             <div>
               <p className="tes-eyebrow">Request a quote</p>
               <h1 className="tes-display mt-4 text-5xl font-semibold leading-[0.9] text-[var(--tes-on-surface)] sm:text-7xl">
-                Bring the scope into focus.
+                Start with the project information you have.
               </h1>
             </div>
             <p className="self-end max-w-xl text-base leading-7 text-[var(--tes-muted)]">
-              Start with the project requirements, required service, and
-              delivery context. TES keeps the conversation direct, focused, and
-              private.
+              Tell TES the project type, required service, available information,
+              intended deliverables, and target issue timing. The first
+              conversation can then focus on the scope that matters.
             </p>
           </div>
         </section>
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 />
               }
               title="Structured intake"
-              body="The form collects only the project and delivery details needed to understand the enquiry."
+              body="The form focuses on the project and service details needed to understand the enquiry."
             />
             <InfoCard
               icon={
@@ -89,8 +89,8 @@ export default function ContactPage() {
                   aria-hidden="true"
                 />
               }
-              title="Message-only enquiry"
-              body="Share the project context in one clear message. TES does not request document uploads through this public form."
+              title="Use the information you have"
+              body="Explain the available drawings, models, revision position, required deliverables, and project timing in one clear message."
             />
             <InfoCard
               icon={
@@ -99,8 +99,8 @@ export default function ContactPage() {
                   aria-hidden="true"
                 />
               }
-              title="Clear public boundary"
-              body="No submitted personal detail or enquiry content is published through the TES project field."
+              title="Private project discussion"
+              body="Submitted personal details and enquiry content are not published through the TES website."
             />
           </div>
         </section>

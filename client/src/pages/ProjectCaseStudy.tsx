@@ -15,6 +15,7 @@ import {
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   loadPublicProjectLibrary,
+  publicProjectDisplayTitle,
   publicProjectSummary,
   type PublicLibraryProject,
   type PublicProjectOutput,
@@ -77,10 +78,11 @@ export default function ProjectCaseStudy() {
 
   if (loading) return <ProjectLoading />;
   if (!project || failed) return <ProjectUnavailable />;
+  const displayTitle = publicProjectDisplayTitle(project);
   const activeOutput = visuals[0];
   const posterSrc = activeOutput?.imageUrl || project.imageUrl;
   const posterAlt =
-    activeOutput?.altText || `${project.title} selected project output`;
+    activeOutput?.altText || `${displayTitle} selected project output`;
   const verifiedPair = project.comparisonPairs[0];
   const comparable = verifiedPair
     ? [
@@ -114,8 +116,7 @@ export default function ProjectCaseStudy() {
               className="inline-flex items-center gap-2 text-[0.67rem] font-bold tracking-[0.12em] text-[var(--tes-muted)] transition-colors hover:text-[var(--tes-orange)]"
               href="/projects"
             >
-              <ArrowLeft className="size-3.5" aria-hidden="true" /> PROJECT
-              FIELD
+              <ArrowLeft className="size-3.5" aria-hidden="true" /> PROJECTS
             </Link>
             <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(22rem,0.88fr)] lg:items-end">
               <div>
@@ -125,7 +126,7 @@ export default function ProjectCaseStudy() {
                     : "Selected project"}
                 </p>
                 <h1 className="tes-display mt-5 max-w-3xl text-5xl font-semibold leading-[0.88] text-[var(--tes-on-surface)] sm:text-7xl">
-                  {project.title}
+                  {displayTitle}
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--tes-muted)]">
                   {publicProjectSummary(project)}
@@ -150,12 +151,12 @@ export default function ProjectCaseStudy() {
               </div>
               <div className="tes-tech-card p-5">
                 <p className="text-[0.64rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-                  PUBLIC PROJECT BOUNDARY
+                  PUBLIC OUTPUT NOTE
                 </p>
                 <p className="mt-3 text-sm leading-6 text-[var(--tes-muted)]">
-                  This dossier uses public-safe project derivatives. Original
-                  DWG, DXF, IFC, PDFs, archived source files, private client
-                  names, and address-led metadata are not made available here.
+                  Selected images and model views are shown for reference.
+                  Source files and private client information are not
+                  distributed through this site.
                 </p>
               </div>
             </div>
@@ -163,7 +164,7 @@ export default function ProjectCaseStudy() {
         </section>
         {visuals.length > 0 && (
           <ProjectOutputGallery
-            projectTitle={project.title}
+            projectTitle={displayTitle}
             outputs={visuals}
           />
         )}
@@ -178,21 +179,20 @@ export default function ProjectCaseStudy() {
         )}
         {sequenceSteps.length >= 3 && (
           <ProjectSequence
-            projectTitle={project.title}
+            projectTitle={displayTitle}
             steps={sequenceSteps}
             sequenceMode={project.sequenceMode || "static-output-sequence"}
           />
         )}
         <section className="container grid gap-8 py-14 lg:grid-cols-[0.72fr_1.28fr] lg:py-20">
           <div>
-            <p className="tes-eyebrow">Project context</p>
+            <p className="tes-eyebrow">TES involvement</p>
             <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)]">
-              Evidence-aware project storytelling.
+              Project type, linked services, and selected outputs.
             </h2>
             <p className="mt-5 max-w-md text-sm leading-6 text-[var(--tes-muted)]">
-              Story stages are displayed only when they are supported by the
-              project’s approved public record. This project currently publishes
-              its type, selected outputs, model availability, and service links.
+              This record shows the project type, the TES services linked to
+              it, and the selected public outputs available for review.
             </p>
           </div>
           <div className="grid gap-px bg-[var(--tes-line)] sm:grid-cols-2">
@@ -211,15 +211,15 @@ export default function ProjectCaseStudy() {
               <p className="tes-eyebrow mt-9">Interactive model</p>
               <h2 className="tes-display mt-4 text-3xl font-semibold leading-[0.94] text-[var(--tes-on-surface)]">
                 {model
-                  ? "Inspect the public GLB derivative."
-                  : "A public model is not available yet."}
+                  ? "Inspect the interactive project model."
+                  : "No interactive model is published for this project."}
               </h2>
               <p className="mt-5 text-sm leading-6 text-[var(--tes-muted)]">
                 {model
                   ? posterSrc
-                    ? "Load the optimized derivative when you choose to inspect it. The model experience keeps static output alternatives available."
-                    : "Load the optimized derivative when you choose to inspect it. This model-only dossier does not publish a separate drawing output."
-                  : "The approved public project record currently provides static selected outputs only. A model view is added only after separate geometry, metadata, and performance review."}
+                    ? "The interactive model is available alongside selected static output views."
+                    : "This model view is the selected public output available for this project."
+                  : "Selected static project outputs are available for this project."}
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -248,15 +248,14 @@ export default function ProjectCaseStudy() {
                   aria-hidden="true"
                 />
                 <p className="mt-16 text-[0.64rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-                  DELIVERABLE CONTEXT
+                  PUBLICLY SHOWN OUTPUTS
                 </p>
                 <h3 className="mt-2 font-['Space_Grotesk'] text-2xl font-semibold tracking-[-0.05em] text-[var(--tes-on-surface)]">
-                  Technical output with clear boundaries.
+                  Selected technical output views.
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-[var(--tes-muted)]">
-                  The displayed material communicates technical capability. It
-                  does not distribute source files, assert unverified metrics,
-                  or identify private clients.
+                  The material shown here is a selected view of the work. It
+                  does not replace source files or private project records.
                 </p>
               </div>
             </div>
@@ -268,13 +267,14 @@ export default function ProjectCaseStudy() {
         >
           <div className="container grid gap-10 py-14 lg:grid-cols-[0.64fr_1.36fr] lg:py-20">
             <div>
-              <p className="tes-eyebrow">Secure project enquiry</p>
+              <p className="tes-eyebrow">Discuss a similar scope</p>
               <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.92] text-[var(--tes-on-surface)]">
-                Bring the next scope into focus.
+                Tell TES what the next project needs.
               </h2>
               <p className="mt-5 text-sm leading-6 text-[var(--tes-muted)]">
-                Share the relevant service, project context, and delivery needs
-                in a direct message to TES.
+                Share the required service, available project information,
+                deliverables, and intended issue timing in a direct message to
+                TES.
               </p>
               <a
                 className="mt-7 inline-flex items-center gap-2 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]"
@@ -406,7 +406,7 @@ function ProjectUnavailable() {
             This public project record is not available.
           </h1>
           <Link className="tes-button-primary mt-7" href="/projects">
-            Return to project field{" "}
+            Return to projects{" "}
             <ArrowLeft className="size-4" aria-hidden="true" />
           </Link>
         </div>

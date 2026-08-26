@@ -117,7 +117,7 @@ describe("TES experience primitives", () => {
     expect(leadershipMarkup).toContain('rel="noreferrer"');
     expect(sectionMarkup).toContain("Selected project outputs");
     expect(sectionMarkup).toContain('href="/projects"');
-    expect(workflowMarkup).toContain("ACTIVE STAGE / 01");
+    expect(workflowMarkup).toContain("CORE DELIVERY STEP / 01");
     expect(workflowMarkup).toContain('aria-pressed="true"');
     expect(workflowMarkup).toContain(
       "/manus-storage/tes-service-structural-design-v2_dca9f5cf.jpg"

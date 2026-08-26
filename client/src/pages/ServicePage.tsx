@@ -27,6 +27,9 @@ export const serviceDetails: Record<
     name: string;
     overline: string;
     summary: string;
+    bestFor: string;
+    inputs: string;
+    scopeNote: string;
     deliverables: string[];
     process: string[];
     software: string[];
@@ -38,6 +41,12 @@ export const serviceDetails: Record<
     overline: "Define the steel system",
     summary:
       "Structural steel design support shaped around coordinated system information and agreed technical outputs for the next project decision.",
+    bestFor:
+      "Project teams that need coordinated steel-system information before downstream detailing or drawing issue.",
+    inputs:
+      "Available design information, member requirements, connection considerations, required outputs, and review contacts.",
+    scopeNote:
+      "The agreed design-support work, review route, and required outputs are defined for the commission.",
     deliverables: [
       "Structural steel design support",
       "Coordinated member and system information",
@@ -58,6 +67,12 @@ export const serviceDetails: Record<
     overline: "Coordinate in three dimensions",
     summary:
       "Model-led steel coordination and detailing to help project teams inspect spatial relationships, structural members, and technical decisions before downstream outputs.",
+    bestFor:
+      "Teams that need to inspect member relationships and steelwork coordination before drawings, quantities, or fabrication information are prepared.",
+    inputs:
+      "Reference drawings, available model information, member requirements, coordination questions, and required views.",
+    scopeNote:
+      "Model extent, coordination questions, and required views are set against the agreed project inputs.",
     deliverables: [
       "3D steel models",
       "Model-led detailing coordination",
@@ -78,6 +93,12 @@ export const serviceDetails: Record<
     overline: "Issue the production package",
     summary:
       "Steel detailing and drawing outputs organized around clear technical communication, approved revisions, and the information fabrication and site teams need to work from.",
+    bestFor:
+      "Fabricators and project teams that need clear production and erection drawing information for the agreed steelwork scope.",
+    inputs:
+      "Available reference drawings, current revision information, assembly and part requirements, and issue requirements.",
+    scopeNote:
+      "The drawing package, review stages, revision handling, and issue format are agreed before issue.",
     deliverables: [
       "Steel detailing",
       "Shop drawings and erection drawings",
@@ -98,6 +119,12 @@ export const serviceDetails: Record<
     overline: "Measure the scope",
     summary:
       "Quantity takeoff and material-estimation support that organizes drawing and model information into structured quantities and material intelligence for steelwork scopes.",
+    bestFor:
+      "Estimators, fabricators, and project teams that need measured steelwork quantities or organized material information.",
+    inputs:
+      "Relevant drawings or model information, measurement scope, material breakdown requirements, and required list format.",
+    scopeNote:
+      "Quantities, material categories, and list structure are limited to the agreed measurement scope.",
     deliverables: [
       "Steel quantity takeoff",
       "BOQ, MTO and BOM support",
@@ -118,6 +145,12 @@ export const serviceDetails: Record<
     overline: "Plan steelwork cost and supply",
     summary:
       "Steel cost-estimation and procurement support that brings quantity, material, and scope information into a clear decision-making context.",
+    bestFor:
+      "Teams preparing cost-estimation, material review, or procurement-support information for a defined steelwork scope.",
+    inputs:
+      "Quantity records, material information, scope limits, procurement questions, and the required decision format.",
+    scopeNote:
+      "The output supports the agreed estimation or procurement workflow and its defined information needs.",
     deliverables: [
       "Steel cost-estimation support",
       "Estimation support information",
@@ -137,6 +170,12 @@ export const serviceDetails: Record<
     overline: "Prepare fabrication data",
     summary:
       "Fabrication-ready data and approved material information organized to support downstream production planning and CNC-oriented workflows.",
+    bestFor:
+      "Fabrication teams that need agreed production data, material information, or CNC-oriented outputs after formats are confirmed.",
+    inputs:
+      "Approved fabrication reference information, part and assembly data, required formats, and production requirements.",
+    scopeNote:
+      "Data format, issue requirements, and production checks are set against the agreed fabrication scope.",
     deliverables: [
       "CNC and NC file support",
       "Fabrication-ready data",
@@ -156,6 +195,12 @@ export const serviceDetails: Record<
     overline: "Resolve the joint information",
     summary:
       "Connection-detailing support organized around the members, plates, bolts, welds, and coordinated information that define how steel components come together.",
+    bestFor:
+      "Project teams that need coordinated connection information around members, plates, bolts, welds, and related views.",
+    inputs:
+      "Connection requirements, available member and plate information, coordination questions, review comments, and required views.",
+    scopeNote:
+      "The required connection views, review path, and level of detail are agreed for the scope.",
     deliverables: [
       "Connection-detailing information",
       "Member, plate, bolt, and weld context",
@@ -176,6 +221,12 @@ export const serviceDetails: Record<
     overline: "Clarify layout and sequence",
     summary:
       "General-arrangement and erection drawing support that communicates layout, assembly relationships, references, and agreed steelwork information for site coordination.",
+    bestFor:
+      "Fabrication and site teams that need layout, member references, assembly relationships, or erection information.",
+    inputs:
+      "Available layouts, member-reference information, erection requirements, current revisions, and issue needs.",
+    scopeNote:
+      "The drawing set includes the layout views and references agreed for the commission.",
     deliverables: [
       "General arrangement drawings",
       "Erection drawing information",
@@ -196,6 +247,12 @@ export const serviceDetails: Record<
     overline: "Prepare the production information",
     summary:
       "Fabrication drawing support that organizes part, assembly, material, and connection context into clear outputs for production review.",
+    bestFor:
+      "Production teams that need part, assembly, material, and connection information for fabrication review.",
+    inputs:
+      "Fabrication scope, part and assembly requirements, available technical information, revisions, and issue format.",
+    scopeNote:
+      "Part, assembly, material, and connection references are prepared for the agreed production package.",
     deliverables: [
       "Fabrication drawing packages",
       "Part and assembly information",
@@ -216,6 +273,12 @@ export const serviceDetails: Record<
     overline: "Document the agreed completed condition",
     summary:
       "As-built drawing support that updates agreed technical records to reflect supplied completed-condition information for steelwork documentation.",
+    bestFor:
+      "Teams updating technical records to reflect supplied completed-condition information for steelwork documentation.",
+    inputs:
+      "Marked-up records, supplied completed-condition information, agreed drawing changes, revision notes, and required issue format.",
+    scopeNote:
+      "Updates reflect the completed-condition information supplied for the agreed records.",
     deliverables: [
       "As-built drawing updates",
       "Revised technical records",
@@ -236,6 +299,12 @@ export const serviceDetails: Record<
     overline: "Organize the material information",
     summary:
       "Bill-of-material and material-list support that turns agreed drawing or model information into organized steelwork material records.",
+    bestFor:
+      "Teams that need a reviewable breakdown of steelwork materials, members, plates, and related list information.",
+    inputs:
+      "Relevant drawings or model information, required material grouping, list structure, and intended review use.",
+    scopeNote:
+      "Material grouping and list structure are prepared for the agreed records and review needs.",
     deliverables: [
       "Bill of materials",
       "Material lists",
@@ -256,6 +325,12 @@ export const serviceDetails: Record<
     overline: "Measure the full trade scope",
     summary:
       "Full trade takeoff support that organizes agreed steelwork quantities into structured, reviewable information for estimating and scope decisions.",
+    bestFor:
+      "Teams that need organized steelwork quantities across a defined trade scope for estimating or scope review.",
+    inputs:
+      "Relevant drawings or model information, trade-scope definition, measurement requirements, and schedule format.",
+    scopeNote:
+      "Measurement rules, quantity categories, and schedule structure follow the agreed trade scope.",
     deliverables: [
       "Full trade takeoff information",
       "Structured quantity schedules",
@@ -331,15 +406,31 @@ export default function ServicePage() {
               </div>
               <div className="tes-tech-card p-5">
                 <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
-                  SERVICE DELIVERY
+                  BEST FOR
                 </p>
                 <p className="mt-3 text-sm leading-6 text-[var(--tes-muted)]">
-                  Each scope is shaped around the agreed deliverables, real
-                  project inputs, and clear boundaries for public or private
-                  material.
+                  {detail.bestFor}
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+        <section className="border-b border-[var(--tes-line)] bg-[var(--tes-surface-raised)]">
+          <div className="container grid gap-px py-0 md:grid-cols-3 md:bg-[var(--tes-line)]">
+            {[
+              ["TES needs", detail.inputs],
+              ["What TES produces", detail.deliverables.slice(0, 2).join(" and ")],
+              ["Scope note", detail.scopeNote],
+            ].map(([label, body]) => (
+              <article className="bg-[var(--tes-surface-raised)] px-6 py-8" key={label}>
+                <p className="text-[0.62rem] font-bold tracking-[0.14em] text-[var(--tes-orange)]">
+                  {label}
+                </p>
+                <p className="mt-4 text-sm leading-6 text-[var(--tes-muted)]">
+                  {body}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
         <section className="container grid gap-8 py-14 lg:grid-cols-[0.65fr_1.35fr] lg:py-20">
@@ -370,14 +461,14 @@ export default function ServicePage() {
           <div className="container grid gap-8 py-14 lg:grid-cols-[0.76fr_1.24fr] lg:py-20">
             <div>
               <p className="tes-eyebrow !text-[var(--tes-deep)]">
-                Process and tools
+                How this scope moves forward
               </p>
               <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93]">
-                A clear technical sequence.
+                Technical work shaped to the agreed service.
               </h2>
               <p className="mt-5 max-w-md text-sm leading-6 text-[oklch(0.31_0.03_246)]">
-                The detailed route depends on the commissioned scope, but TES
-                keeps the core work visible and structured from input to issue.
+                The exact steps depend on the service, available information,
+                review needs, and the deliverables required by the project team.
               </p>
             </div>
             <div className="grid gap-px bg-[var(--tes-surface-technical)] sm:grid-cols-2">
@@ -423,12 +514,12 @@ export default function ServicePage() {
         </section>
         <section className="container py-14 lg:py-20">
           <SectionIntro
-            eyebrow="Relevant projects"
-            title="Real project context for this service."
-            description="The projects below are drawn from the same controlled public library as the project field, using their published service and output tags."
+            eyebrow="Selected related projects"
+            title="Project work related to this service."
+            description="These selected public project records are associated with this service through their published service and output tags."
             action={
               <Link className="tes-button-secondary" href="/projects">
-                Browse project field{" "}
+                Browse selected projects{" "}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             }
@@ -460,7 +551,7 @@ export default function ServicePage() {
               <div>
                 <p className="tes-eyebrow">Client perspective</p>
                 <h2 className="tes-display mt-4 text-4xl font-semibold leading-[0.93] text-[var(--tes-on-surface)]">
-                  Service experience, independently stated.
+                  Client experience, in their words.
                 </h2>
                 <Link
                   className="mt-7 inline-flex items-center gap-2 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--tes-orange)]"
@@ -485,9 +576,13 @@ export default function ServicePage() {
             <div>
               <p className="tes-eyebrow !text-[var(--tes-deep)]">Next step</p>
               <h2 className="tes-display mt-4 max-w-3xl text-4xl font-semibold leading-[0.92]">
-                Discuss the technical scope before selecting the deliverable
-                path.
+                Discuss the scope and required deliverables.
               </h2>
+              <p className="mt-5 max-w-xl text-sm leading-6 text-[oklch(0.31_0.03_246)]">
+                Share the available project information, required service,
+                revision status, and intended issue timing to begin the
+                technical discussion.
+              </p>
             </div>
             <a
               className="tes-button-primary w-fit"
