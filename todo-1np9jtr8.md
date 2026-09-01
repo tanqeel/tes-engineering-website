@@ -125,3 +125,9 @@
 - [x] Validate the refined primary routes in both light and dark themes and re-check reduced-motion behavior on affected animation sections.
 - [ ] Publish the TES credibility refinement and verify all refined primary routes on the permanent domain.
 - [ ] Add a behavior-neutral refinement release marker and republish because the permanent domain currently serves mixed stale and updated route bundles.
+
+## GitHub synchronization
+
+- [ ] Inspect the verified TES repository status and connected GitHub remote before pushing.
+- [ ] Commit and push the verified TES refinement to the connected GitHub repository.
+- [ ] Verify the remote branch and commit after the push, then return the repository status.
