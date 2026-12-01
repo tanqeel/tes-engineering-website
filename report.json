@@ -1,0 +1,464 @@
+{
+  "seed_url": "https://topengineeringsolutions.surge.sh",
+  "pages_archived": 6,
+  "assets_downloaded": 72,
+  "tech": {
+    "detected": [
+      "Surge.sh"
+    ],
+    "meta": {},
+    "script_count": 4,
+    "stylesheet_count": 3,
+    "scripts": [
+      "/_astro/ModelViewer.astro_astro_type_script_index_0_lang.DrDnS3xP.js",
+      "/_astro/QuoteForm.astro_astro_type_script_index_0_lang.zN2gZAbq.js",
+      "/_astro/Base.astro_astro_type_script_index_1_lang.911cxp_1.js",
+      "/_astro/Base.astro_astro_type_script_index_2_lang.CfhsYYwk.js"
+    ],
+    "stylesheets": [
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap",
+      "/_astro/Base.Bs_y83Bl.css",
+      "/_astro/index.B6C7quW3.css"
+    ]
+  },
+  "server_headers": {
+    "server": "Surge"
+  },
+  "colors": [
+    {
+      "color": "#261d26",
+      "uses": 41
+    },
+    {
+      "color": "#f6f7f3",
+      "uses": 26
+    },
+    {
+      "color": "#000000",
+      "uses": 14
+    },
+    {
+      "color": "#140f14",
+      "uses": 11
+    },
+    {
+      "color": "#6fe45d",
+      "uses": 10
+    },
+    {
+      "color": "#171b20",
+      "uses": 8
+    },
+    {
+      "color": "#ffffff",
+      "uses": 3
+    },
+    {
+      "color": "#5c5560",
+      "uses": 3
+    },
+    {
+      "color": "#8f0013",
+      "uses": 3
+    },
+    {
+      "color": "#0a080a",
+      "uses": 2
+    },
+    {
+      "color": "#b00020",
+      "uses": 2
+    },
+    {
+      "color": "#ebede8",
+      "uses": 1
+    }
+  ],
+  "fonts": {
+    "webfont_links": [
+      {
+        "provider": "Google Fonts",
+        "families": [],
+        "href": "https://fonts.googleapis.com"
+      },
+      {
+        "provider": "Google Fonts",
+        "families": [],
+        "href": "https://fonts.gstatic.com"
+      },
+      {
+        "provider": "Google Fonts",
+        "families": [
+          "Archivo",
+          "Inter",
+          "JetBrains+Mono"
+        ],
+        "href": "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wg"
+      }
+    ],
+    "declared_families": [
+      "Archivo",
+      "Inter",
+      "JetBrains Mono",
+      "sans-serif",
+      "system-ui",
+      "var(--font-body)",
+      "var(--font-display)",
+      "var(--font-mono)"
+    ]
+  },
+  "images": [
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-ink.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-cream.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-structural-steel-detailing.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-3d-modeling.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-connection-detailing.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-shop-drawings.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-cnc.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-ga-erection.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-structural-steel-detailing.jpg",
+      "alt": "Representative sample of Structural Steel Design output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-3d-modeling.jpg",
+      "alt": "Representative sample of 3D Steel Modeling & Detailing output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-shop-drawings.jpg",
+      "alt": "Representative sample of Steel Detailing & Shop Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-connection-detailing.webp",
+      "alt": "Representative sample of Connection Detailing output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-ga-erection.webp",
+      "alt": "Representative sample of General Arrangement & Erection Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-drawings.webp",
+      "alt": "Representative sample of Fabrication Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-cnc.jpg",
+      "alt": "Representative sample of Fabrication Data & CNC Outputs output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-as-built.webp",
+      "alt": "Representative sample of As-Built Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-quantity-takeoff.jpg",
+      "alt": "Representative sample of Quantity Takeoff, BOQ & Material Estimation output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-bom.webp",
+      "alt": "Representative sample of Steel Cost Estimation & Procurement Support output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/ai/services-steel-model-bg.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-structural-steel-detailing.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-3d-modeling.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-shop-drawings.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-connection-detailing.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-ga-erection.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-fabrication-drawings.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-fabrication-cnc.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-as-built.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-quantity-takeoff.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/preview/svc-bom.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-structural-steel-detailing.jpg",
+      "alt": "Representative sample of Structural Steel Design output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-3d-modeling.jpg",
+      "alt": "Representative sample of 3D Steel Modeling & Detailing output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-shop-drawings.jpg",
+      "alt": "Representative sample of Steel Detailing & Shop Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-connection-detailing.webp",
+      "alt": "Representative sample of Connection Detailing output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-ga-erection.webp",
+      "alt": "Representative sample of General Arrangement & Erection Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-drawings.webp",
+      "alt": "Representative sample of Fabrication Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-cnc.jpg",
+      "alt": "Representative sample of Fabrication Data & CNC Outputs output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-as-built.webp",
+      "alt": "Representative sample of As-Built Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-quantity-takeoff.jpg",
+      "alt": "Representative sample of Quantity Takeoff, BOQ & Material Estimation output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-bom.webp",
+      "alt": "Representative sample of Steel Cost Estimation & Procurement Support output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/ai/steel-connection-macro.webp",
+      "alt": "Close-up photograph of a bolted structural steel connection"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-1.webp",
+      "alt": "Conceptual visualization of a multi-storey structural steel frame."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-5.webp",
+      "alt": "Conceptual visualization of an industrial warehouse portal frame with mezzanine steel."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-2.webp",
+      "alt": "Conceptual visualization of heavy industrial plant steelwork with bracing and equipment supports."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-4.webp",
+      "alt": "Conceptual visualization of existing steelwork being surveyed for strengthening."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-3.webp",
+      "alt": "Conceptual visualization of raked grandstand steel framing with long-span rafters."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-6.webp",
+      "alt": "Conceptual visualization of mission-critical facility steelwork with long-span roof framing."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-coordination.png",
+      "alt": "Conceptual 3D model render of a steel mezzanine platform."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-mezzanine-drawing.webp",
+      "alt": "Conceptual blueprint-style shop drawing of the same steel mezzanine."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-1.webp",
+      "alt": "Conceptual visualization of a multi-storey structural steel frame."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-5.webp",
+      "alt": "Conceptual visualization of an industrial warehouse portal frame with mezzanine steel."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-2.webp",
+      "alt": "Conceptual visualization of heavy industrial plant steelwork with bracing and equipment supports."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-4.webp",
+      "alt": "Conceptual visualization of existing steelwork being surveyed for strengthening."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-3.webp",
+      "alt": "Conceptual visualization of raked grandstand steel framing with long-span rafters."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/projects/proj-6.webp",
+      "alt": "Conceptual visualization of mission-critical facility steelwork with long-span roof framing."
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/ai/steel-connection-photo.webp",
+      "alt": "Conceptual visualization photograph of a bolted beam-to-column steel connection \u2014 high-strength bolts, welds and end pla"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/team/ceo.webp",
+      "alt": "Portrait of Engr. Muhammad Imran, Chief Executive Officer at Top Engineering Solutions"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/team/director.webp",
+      "alt": "Portrait of Engr. Aqeel Arif, Director at Top Engineering Solutions"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-cream.webp",
+      "alt": "Top Engineering Solutions logo"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-ink.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-cream.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-cream.webp",
+      "alt": "Top Engineering Solutions logo"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-ink.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/logo-cream.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-structural-steel-detailing.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-3d-modeling.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-connection-detailing.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-shop-drawings.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-cnc.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-ga-erection.webp",
+      "alt": ""
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-structural-steel-detailing.jpg",
+      "alt": "Representative sample of Structural Steel Design output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-3d-modeling.jpg",
+      "alt": "Representative sample of 3D Steel Modeling & Detailing output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-shop-drawings.jpg",
+      "alt": "Representative sample of Steel Detailing & Shop Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-connection-detailing.webp",
+      "alt": "Representative sample of Connection Detailing output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-ga-erection.webp",
+      "alt": "Representative sample of General Arrangement & Erection Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-drawings.webp",
+      "alt": "Representative sample of Fabrication Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-fabrication-cnc.jpg",
+      "alt": "Representative sample of Fabrication Data & CNC Outputs output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-as-built.webp",
+      "alt": "Representative sample of As-Built Drawings output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-quantity-takeoff.jpg",
+      "alt": "Representative sample of Quantity Takeoff, BOQ & Material Estimation output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/services/svc-bom.webp",
+      "alt": "Representative sample of Steel Cost Estimation & Procurement Support output"
+    },
+    {
+      "src": "https://topengineeringsolutions.surge.sh/img/ai/services-steel-model-bg.webp",
+      "alt": ""
+    }
+  ],
+  "forms": [
+    {
+      "action": "",
+      "method": "GET",
+      "inputs": [
+        "text",
+        "email",
+        "tel",
+        "text",
+        "text"
+      ]
+    },
+    {
+      "action": "",
+      "method": "GET",
+      "inputs": [
+        "text",
+        "email",
+        "tel",
+        "text",
+        "text"
+      ]
+    }
+  ],
+  "failed": [],
+  "not_captured": [
+    "Server-side source code (PHP/Python/Node backends, databases) \u2014 never sent to browsers; no tool can extract it from a URL.",
+    "Content behind logins, paywalls, or auth walls.",
+    "Data loaded at runtime from private/authenticated APIs.",
+    "User-specific or real-time dynamic content (carts, dashboards, live feeds)."
+  ],
+  "files_root": "/home/hatch/workspace/site-archives/topengineeringsolutions.surge.sh"
+}
